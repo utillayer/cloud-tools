@@ -1,0 +1,36 @@
+// The tools listed on the home page. To launch a tool, add its page folder
+// (web/<slug>/index.html) and set `live: true` here.
+
+export interface ToolEntry {
+  slug: string;
+  name: string;
+  /** The error or question people search for, shown in monospace. */
+  problem: string;
+  summary: string;
+  live: boolean;
+}
+
+export const TOOLS: ToolEntry[] = [
+  {
+    slug: "github-oidc-aws",
+    name: "GitHub Actions OIDC trust lab",
+    problem: "Not authorized to perform sts:AssumeRoleWithWebIdentity",
+    summary:
+      "Build the exact sub values and trust policy for your repository, classic or immutable, and paste a policy to see why AWS refuses your role.",
+    live: true,
+  },
+  {
+    slug: "bedrock-model-id",
+    name: "Bedrock model ID resolver",
+    problem: "Invocation of model ID ... with on-demand throughput isn't supported",
+    summary: "Find the model ID or inference profile to call from your region, and the IAM permissions it needs.",
+    live: true,
+  },
+  {
+    slug: "cloudfront-behavior",
+    name: "CloudFront path and header tester",
+    problem: "CloudFront path pattern not matching",
+    summary: "See which behavior a request hits and what reaches your origin.",
+    live: true,
+  },
+];

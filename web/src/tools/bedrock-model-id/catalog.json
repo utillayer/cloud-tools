@@ -1,0 +1,6794 @@
+{
+ "schemaVersion": 1,
+ "checkedOn": "2026-12-06",
+ "sourceIndex": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html",
+ "note": "Generated from the AWS Bedrock model cards (markdown source). Route tables marked routesInferred use the most common documented destinations for that prefix and source Region because the model card has no table. See docs/bedrock-facts.md.",
+ "prefixes": {
+  "us": "United States",
+  "us-gov": "AWS GovCloud (US)",
+  "ca": "Canada",
+  "eu": "Europe",
+  "apac": "Asia Pacific",
+  "jp": "Japan",
+  "au": "Australia and New Zealand",
+  "in": "India",
+  "global": "Global (all commercial Regions)"
+ },
+ "defaultRoutes": {
+  "us": "r1",
+  "eu": "r2",
+  "jp": "r3",
+  "ca": "r4",
+  "apac": "r5",
+  "au": "r6",
+  "in": "r7",
+  "us-gov": "r8"
+ },
+ "routeTables": {
+  "r1": {
+   "ca-central-1": [
+    "ca-central-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "ca-west-1": [
+    "ca-west-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-gov-east-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-gov-west-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r2": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-central-2": [
+    "eu-central-1",
+    "eu-central-2",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "il-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-3",
+    "il-central-1"
+   ]
+  },
+  "r3": {
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-3"
+   ],
+   "ap-northeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-3"
+   ]
+  },
+  "r4": {
+   "ca-central-1": [
+    "ca-central-1",
+    "ca-west-1"
+   ],
+   "ca-west-1": [
+    "ca-central-1",
+    "ca-west-1"
+   ]
+  },
+  "r5": {
+   "ap-east-2": [
+    "ap-east-2",
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-northeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-northeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-south-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-south-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-4": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-5": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-5"
+   ],
+   "ap-southeast-7": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-7"
+   ],
+   "me-central-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "me-central-1"
+   ]
+  },
+  "r6": {
+   "ap-southeast-2": [
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-4": [
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-6": [
+    "ap-southeast-2",
+    "ap-southeast-4",
+    "ap-southeast-6"
+   ]
+  },
+  "r7": {
+   "ap-south-1": [
+    "ap-south-1",
+    "ap-south-2"
+   ],
+   "ap-south-2": [
+    "ap-south-1",
+    "ap-south-2"
+   ]
+  },
+  "r8": {
+   "us-gov-east-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-gov-west-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  "r9": {
+   "us-east-1": [
+    "us-east-2"
+   ],
+   "us-east-2": [
+    "us-east-2"
+   ],
+   "us-west-1": [
+    "us-east-2"
+   ],
+   "us-west-2": [
+    "us-east-2"
+   ]
+  },
+  "r10": {
+   "ca-central-1": [
+    "ca-central-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "ca-west-1": [
+    "ca-west-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r11": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ]
+  },
+  "r12": {
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-3"
+   ]
+  },
+  "r13": {
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r14": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "il-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-3",
+    "il-central-1"
+   ]
+  },
+  "r15": {
+   "ap-east-2": [
+    "ap-east-2",
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-northeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-south-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-4": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-5": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-5"
+   ],
+   "ap-southeast-7": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-7"
+   ]
+  },
+  "r16": {
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r17": {
+   "ap-east-2": [
+    "ap-east-2",
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-northeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-south-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ],
+   "ap-southeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-4": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-5": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-5"
+   ],
+   "ap-southeast-7": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-7"
+   ],
+   "me-central-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "me-central-1"
+   ]
+  },
+  "r18": {
+   "us-east-1": [
+    "us-east-1",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-gov-east-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-west-2"
+   ]
+  },
+  "r19": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-3"
+   ]
+  },
+  "r20": {
+   "ca-central-1": [
+    "ca-central-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r21": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-central-2": [
+    "eu-central-1",
+    "eu-central-2",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ]
+  },
+  "r22": {
+   "ap-southeast-2": [
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-4": [
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ]
+  },
+  "r23": {
+   "ca-central-1": [
+    "ca-central-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-gov-east-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-gov-west-1": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r24": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-south-2": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "il-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3",
+    "il-central-1"
+   ]
+  },
+  "r25": {
+   "ap-northeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-northeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-northeast-3": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-south-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-south-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-1": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ],
+   "ap-southeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ]
+  },
+  "r26": {
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r27": {
+   "us-east-1": [
+    "us-east-1",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-west-2"
+   ]
+  },
+  "r28": {
+   "eu-central-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-north-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ],
+   "eu-west-3": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-west-1",
+    "eu-west-3"
+   ]
+  },
+  "r29": {
+   "us-gov-east-1": [
+    "us-gov-east-1"
+   ],
+   "us-gov-west-1": [
+    "us-gov-east-1"
+   ]
+  },
+  "r30": {
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r31": {
+   "eu-west-1": [
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-3"
+   ]
+  },
+  "r32": {
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ]
+  },
+  "r33": {
+   "us-east-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-east-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "us-west-1": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ],
+   "us-west-2": [
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  "r34": {
+   "ap-northeast-2": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-4"
+   ]
+  }
+ },
+ "models": [
+  {
+   "id": "ai21.jamba-1-5-large-v1:0",
+   "name": "Jamba 1.5 Large",
+   "provider": "AI21 Labs",
+   "lifecycle": "Legacy",
+   "eolDate": "2026-11-26",
+   "runtime": true,
+   "inRegion": [
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-ai21-labs-jamba-1-5-large.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "ai21.jamba-1-5-mini-v1:0",
+   "name": "Jamba 1.5 Mini",
+   "provider": "AI21 Labs",
+   "lifecycle": "Legacy",
+   "eolDate": "2026-11-26",
+   "runtime": true,
+   "inRegion": [
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-ai21-labs-jamba-1-5-mini.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.ergo-1.0",
+   "name": "Amazon Ergo-1.0",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.amazon.ergo-1.0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r9"
+    },
+    {
+     "id": "global.amazon.ergo-1.0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-2-5-sonic",
+   "name": "Nova 2.5 Sonic",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-north-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-2-lite-v1:0",
+   "name": "Nova 2 Lite",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.amazon.nova-2-lite-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.amazon.nova-2-lite-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r11"
+    },
+    {
+     "id": "jp.amazon.nova-2-lite-v1:0",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r12"
+    },
+    {
+     "id": "global.amazon.nova-2-lite-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-south-1",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-2-multimodal-embeddings-v1:0",
+   "name": "Amazon Nova Multimodal Embeddings",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-amazon-nova-multimodal-embeddings.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-2-sonic-v1:0",
+   "name": "Nova 2 Sonic",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-north-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-canvas-v1:0",
+   "name": "Nova Canvas",
+   "provider": "Amazon",
+   "lifecycle": "EOL: 2026-09-30",
+   "eolDate": "2026-09-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-west-1",
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-lite-v1:0",
+   "name": "Nova Lite",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-north-1",
+    "eu-west-2",
+    "me-central-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.amazon.nova-lite-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    },
+    {
+     "id": "ca.amazon.nova-lite-v1:0",
+     "kind": "geo",
+     "prefix": "ca",
+     "routes": "r4"
+    },
+    {
+     "id": "eu.amazon.nova-lite-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r14"
+    },
+    {
+     "id": "apac.amazon.nova-lite-v1:0",
+     "kind": "geo",
+     "prefix": "apac",
+     "routes": "r15"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-micro-v1:0",
+   "name": "Nova Micro",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-southeast-2",
+    "eu-west-2",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.amazon.nova-micro-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    },
+    {
+     "id": "eu.amazon.nova-micro-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r14"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ]
+  },
+  {
+   "id": "amazon.nova-pro-v1:0",
+   "name": "Nova Pro",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-west-2",
+    "me-central-1",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.amazon.nova-pro-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    },
+    {
+     "id": "eu.amazon.nova-pro-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r14"
+    },
+    {
+     "id": "apac.amazon.nova-pro-v1:0",
+     "kind": "geo",
+     "prefix": "apac",
+     "routes": "r17"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-pro.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.nova-reel-v1:0",
+   "name": "Nova Reel",
+   "provider": "Amazon",
+   "lifecycle": "EOL: 2026-09-30",
+   "eolDate": "2026-09-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-west-1",
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-reel.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.titan-embed-g1-text-02",
+   "name": "Titan Embeddings G1 - Text v2",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2-2.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.titan-embed-image-v1",
+   "name": "Titan Multimodal Embeddings G1",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-multimodal-embeddings-g1.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.titan-embed-text-v1",
+   "name": "Titan Embeddings G1 - Text",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-central-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-embeddings-g1---text.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "amazon.titan-embed-text-v2:0",
+   "name": "Titan Text Embeddings V2",
+   "provider": "Amazon",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-northeast-3",
+    "ap-south-1",
+    "ap-south-2",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-central-2",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-south-2",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-3-haiku-20240307-v1:0",
+   "name": "Claude 3 Haiku",
+   "provider": "Anthropic",
+   "lifecycle": "EOL: 2026-09-10 (certain regions)",
+   "eolDate": "2026-09-10",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-central-2",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-3-haiku-20240307-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r18"
+    },
+    {
+     "id": "eu.anthropic.claude-3-haiku-20240307-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r19"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-3-haiku.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2"
+   ]
+  },
+  {
+   "id": "anthropic.claude-fable-5",
+   "name": "Claude Fable 5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-fable-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.anthropic.claude-fable-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-fable-5",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-fable-5-1",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.anthropic.claude-fable-5-1",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-1.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-fable-5-1",
+   "mantleRegions": [
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-fable-5-2",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.anthropic.claude-fable-5-2",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+   "name": "Claude Haiku 4.5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r20"
+    },
+    {
+     "id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r6"
+    },
+    {
+     "id": "jp.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-4-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-haiku-4-5",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-haiku-5-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "ca.anthropic.claude-haiku-5-5",
+     "kind": "geo",
+     "prefix": "ca",
+     "routes": "r4"
+    },
+    {
+     "id": "eu.anthropic.claude-haiku-5-5",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-haiku-5-5",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "jp.anthropic.claude-haiku-5-5",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "global.anthropic.claude-haiku-5-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-haiku-5-5",
+   "mantleRegions": [
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-mythos-5",
+   "name": "Claude Mythos 5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": false,
+   "inRegion": [],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-mythos-5",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-mythos-5-1",
+   "name": "Claude Mythos 5.1",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-mythos-5-1",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.anthropic.claude-mythos-5-1",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-1.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-mythos-5-2",
+   "name": "Claude Mythos 5.2",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-mythos-5-2",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.anthropic.claude-mythos-5-2",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-opus-4-1-20250805-v1:0",
+   "name": "Claude Opus 4.1",
+   "provider": "Anthropic",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-01-08",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-1.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-opus-4-5-20251101-v1:0",
+   "name": "Claude Opus 4.5",
+   "provider": "Anthropic",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-05-23",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-4-5-20251101-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r20"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-4-5-20251101-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "global.anthropic.claude-opus-4-5-20251101-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-5.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-opus-4-6-v1",
+   "name": "Claude Opus 4.6",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "eu-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-4-6-v1",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-4-6-v1",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-opus-4-6-v1",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r6"
+    },
+    {
+     "id": "global.anthropic.claude-opus-4-6-v1",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-6.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-4-7",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-4-7",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "jp.anthropic.claude-opus-4-7",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "au.anthropic.claude-opus-4-7",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "global.anthropic.claude-opus-4-7",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-7.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-opus-4-7",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-1",
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-opus-4-8",
+   "name": "Claude Opus 4.8",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-4-8",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-4-8",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "jp.anthropic.claude-opus-4-8",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "au.anthropic.claude-opus-4-8",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "global.anthropic.claude-opus-4-8",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-4-8.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-opus-4-8",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-1",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-opus-5",
+   "name": "Claude Opus 5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-5",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-opus-5",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "in.anthropic.claude-opus-5",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "global.anthropic.claude-opus-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-opus-5",
+   "mantleRegions": [
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-1",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "eu-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-opus-5-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-opus-5-5",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-opus-5-5",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "jp.anthropic.claude-opus-5-5",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "global.anthropic.claude-opus-5-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-opus-5-5",
+   "mantleRegions": [
+    "ap-southeast-4",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-sonnet-4-20250514-v1:0",
+   "name": "Claude Sonnet 4",
+   "provider": "Anthropic",
+   "lifecycle": "EOL: 2026-10-14",
+   "eolDate": "2026-10-14",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    },
+    {
+     "id": "eu.anthropic.claude-sonnet-4-20250514-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r24"
+    },
+    {
+     "id": "apac.anthropic.claude-sonnet-4-20250514-v1:0",
+     "kind": "geo",
+     "prefix": "apac",
+     "routes": "r25"
+    },
+    {
+     "id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "ap-northeast-1",
+      "eu-west-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "ap-east-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "ap-southeast-5",
+    "ap-southeast-7"
+   ]
+  },
+  {
+   "id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+   "name": "Claude Sonnet 4.5",
+   "provider": "Anthropic",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-04-08",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r23"
+    },
+    {
+     "id": "eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-sonnet-4-5-20250929-v1:0",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r6"
+    },
+    {
+     "id": "jp.anthropic.claude-sonnet-4-5-20250929-v1:0",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-sonnet-4-6",
+   "name": "Claude Sonnet 4.6",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "eu-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-sonnet-4-6",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-sonnet-4-6",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-sonnet-4-6",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r6"
+    },
+    {
+     "id": "jp.anthropic.claude-sonnet-4-6",
+     "kind": "geo",
+     "prefix": "jp",
+     "routes": "r3"
+    },
+    {
+     "id": "global.anthropic.claude-sonnet-4-6",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-6.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "anthropic.claude-sonnet-5",
+   "name": "Claude Sonnet 5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-2",
+    "ap-southeast-1",
+    "eu-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-sonnet-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "eu.anthropic.claude-sonnet-5",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-sonnet-5",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "in.anthropic.claude-sonnet-5",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "global.anthropic.claude-sonnet-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-sonnet-5",
+   "mantleRegions": [
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-1",
+    "us-east-1",
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "anthropic.claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "provider": "Anthropic",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.anthropic.claude-sonnet-5-5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "ca.anthropic.claude-sonnet-5-5",
+     "kind": "geo",
+     "prefix": "ca",
+     "routes": "r4"
+    },
+    {
+     "id": "eu.anthropic.claude-sonnet-5-5",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "au.anthropic.claude-sonnet-5-5",
+     "kind": "geo",
+     "prefix": "au",
+     "routes": "r22"
+    },
+    {
+     "id": "global.anthropic.claude-sonnet-5-5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "anthropic.claude-sonnet-5-5",
+   "mantleRegions": [
+    "us-gov-west-1"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "cohere.command-r-plus-v1:0",
+   "name": "Command R\\+",
+   "provider": "Cohere",
+   "lifecycle": "EOL: 2026-08-19",
+   "eolDate": "2026-08-19",
+   "runtime": true,
+   "inRegion": [
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-command-r-plus.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "cohere.command-r-v1:0",
+   "name": "Command R",
+   "provider": "Cohere",
+   "lifecycle": "EOL: 2026-08-19",
+   "eolDate": "2026-08-19",
+   "runtime": true,
+   "inRegion": [
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-command-r.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "cohere.embed-english-v3",
+   "name": "Embed English",
+   "provider": "Cohere",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-english.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "cohere.embed-multilingual-v3",
+   "name": "Embed Multilingual",
+   "provider": "Cohere",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-multilingual.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "cohere.embed-v4:0",
+   "name": "Embed v4",
+   "provider": "Cohere",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "eu-west-1",
+    "us-east-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.cohere.embed-v4:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    },
+    {
+     "id": "eu.cohere.embed-v4:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "global.cohere.embed-v4:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ca-central-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-v4.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "cohere.rerank-v3-5:0",
+   "name": "Rerank 3.5",
+   "provider": "Cohere",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ca-central-1",
+    "eu-central-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-rerank-3-5.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "deepseek.r1-v1:0",
+   "name": "DeepSeek-R1",
+   "provider": "DeepSeek",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.deepseek.r1-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-r1.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "deepseek.v3-v1:0",
+   "name": "DeepSeek-V3.1",
+   "provider": "DeepSeek",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-1.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "deepseek.v3.1",
+   "mantleRegions": []
+  },
+  {
+   "id": "deepseek.v3.2",
+   "name": "DeepSeek V3.2",
+   "provider": "DeepSeek",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-deepseek-deepseek-v3-2.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "deepseek.v3.2",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-3-12b-it",
+   "name": "Gemma 3 12B IT",
+   "provider": "Google",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-3-12b-it.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-3-12b-it",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-3-27b-it",
+   "name": "Gemma 3 27B PT",
+   "provider": "Google",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-3-27b-pt.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-3-27b-it",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-3-4b-it",
+   "name": "Gemma 3 4B IT",
+   "provider": "Google",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-3-4b-it.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-3-4b-it",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-4-26b-a4b",
+   "name": "Gemma 4 26B-A4B",
+   "provider": "Google",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": false,
+   "inRegion": [],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-4-26b-a4b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-4-26b-a4b",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-4-31b",
+   "name": "Gemma 4 31B",
+   "provider": "Google",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": false,
+   "inRegion": [],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-4-31b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-4-31b",
+   "mantleRegions": []
+  },
+  {
+   "id": "google.gemma-4-e2b",
+   "name": "Gemma 4 E2B",
+   "provider": "Google",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": false,
+   "inRegion": [],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-google-gemma-4-e2b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "google.gemma-4-e2b",
+   "mantleRegions": []
+  },
+  {
+   "id": "luma.ray-v2:0",
+   "name": "Ray2",
+   "provider": "Luma AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-luma-ai-ray2.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-1-405b-instruct-v1:0",
+   "name": "Llama 3.1 405B Instruct",
+   "provider": "Meta",
+   "lifecycle": "EOL: 2026-07-07",
+   "eolDate": "2026-07-07",
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-1-405b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r26"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-405b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-1-70b-instruct-v1:0",
+   "name": "Llama 3.1 70B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-1-70b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-70b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-1-8b-instruct-v1:0",
+   "name": "Llama 3.1 8B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-1-8b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-1-8b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-2-11b-instruct-v1:0",
+   "name": "Llama 3.2 11B Instruct",
+   "provider": "Meta",
+   "lifecycle": "EOL: 2026-07-07",
+   "eolDate": "2026-07-07",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-2-11b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r27"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-11b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-2-1b-instruct-v1:0",
+   "name": "Llama 3.2 1B Instruct",
+   "provider": "Meta",
+   "lifecycle": "EOL: 2026-07-07",
+   "eolDate": "2026-07-07",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-2-1b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r27"
+    },
+    {
+     "id": "eu.meta.llama3-2-1b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r19"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-1b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-2-3b-instruct-v1:0",
+   "name": "Llama 3.2 3B Instruct",
+   "provider": "Meta",
+   "lifecycle": "EOL: 2026-07-07",
+   "eolDate": "2026-07-07",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-2-3b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r27"
+    },
+    {
+     "id": "eu.meta.llama3-2-3b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r19"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-3b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-2-90b-instruct-v1:0",
+   "name": "Llama 3.2 90B Instruct",
+   "provider": "Meta",
+   "lifecycle": "EOL: 2026-07-07",
+   "eolDate": "2026-07-07",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-2-90b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r27"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-90b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-3-70b-instruct-v1:0",
+   "name": "Llama 3.3 70B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "us-east-2"
+   ],
+   "profiles": [
+    {
+     "id": "us.meta.llama3-3-70b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-3-70b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-70b-instruct-v1:0",
+   "name": "Llama 3 70B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ca-central-1",
+    "eu-west-2",
+    "us-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-70b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama3-8b-instruct-v1:0",
+   "name": "Llama 3 8B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ca-central-1",
+    "eu-west-2",
+    "us-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-8b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama4-maverick-17b-instruct-v1:0",
+   "name": "Llama 4 Maverick 17B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama4-maverick-17b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "meta.llama4-scout-17b-instruct-v1:0",
+   "name": "Llama 4 Scout 17B Instruct",
+   "provider": "Meta",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.meta.llama4-scout-17b-instruct-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-scout-17b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "minimax.minimax-m2",
+   "name": "MiniMax M2",
+   "provider": "MiniMax",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-minimax-minimax-m2.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "minimax.minimax-m2",
+   "mantleRegions": []
+  },
+  {
+   "id": "minimax.minimax-m2.1",
+   "name": "MiniMax M2.1",
+   "provider": "MiniMax",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-minimax-minimax-m2-1.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "minimax.minimax-m2.1",
+   "mantleRegions": []
+  },
+  {
+   "id": "minimax.minimax-m2.5",
+   "name": "MiniMax M2.5",
+   "provider": "MiniMax",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-minimax-minimax-m2-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "minimax.minimax-m2.5",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.devstral-2-123b",
+   "name": "Devstral 2 123B",
+   "provider": "Mistral AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-devstral-2-123b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.devstral-2-123b",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.magistral-small-2509",
+   "name": "Magistral Small 2509",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-magistral-small-2509.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.magistral-small-2509",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.ministral-3-14b-instruct",
+   "name": "Ministral 14B 3.0",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-14b-3-0.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.ministral-3-14b-instruct",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.ministral-3-3b-instruct",
+   "name": "Ministral 3B",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.ministral-3-3b-instruct",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.ministral-3-8b-instruct",
+   "name": "Ministral 3 8B",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-ministral-3-8b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.ministral-3-8b-instruct",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.mistral-7b-instruct-v0:2",
+   "name": "Mistral 7B Instruct",
+   "provider": "Mistral AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-7b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "mistral.mistral-large-2402-v1:0",
+   "name": "Mistral Large",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-large.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "mistral.mistral-large-3-675b-instruct",
+   "name": "Mistral Large 3",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-large-3.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.mistral-large-3-675b-instruct",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.mistral-small-2402-v1:0",
+   "name": "Mistral Small",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-small.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "mistral.mixtral-8x7b-instruct-v0:1",
+   "name": "Mixtral 8x7B Instruct",
+   "provider": "Mistral AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-south-1",
+    "ap-southeast-2",
+    "ca-central-1",
+    "eu-west-1",
+    "eu-west-2",
+    "eu-west-3",
+    "sa-east-1",
+    "us-east-1",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mixtral-8x7b-instruct.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "mistral.pixtral-large-2502-v1:0",
+   "name": "Pixtral Large",
+   "provider": "Mistral AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.mistral.pixtral-large-2502-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    },
+    {
+     "id": "eu.mistral.pixtral-large-2502-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r28"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-pixtral-large.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "mistral.voxtral-mini-3b-2507",
+   "name": "Voxtral Mini 3B 2507",
+   "provider": "Mistral AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-voxtral-mini-3b-2507.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.voxtral-mini-3b-2507",
+   "mantleRegions": []
+  },
+  {
+   "id": "mistral.voxtral-small-24b-2507",
+   "name": "Voxtral Small 24B 2507",
+   "provider": "Mistral AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-voxtral-small-24b-2507.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "mistral.voxtral-small-24b-2507",
+   "mantleRegions": []
+  },
+  {
+   "id": "moonshot.kimi-k2-thinking",
+   "name": "Kimi K2 Thinking",
+   "provider": "Moonshot AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k2-thinking.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "moonshotai.kimi-k2-thinking",
+   "mantleRegions": []
+  },
+  {
+   "id": "moonshotai.kimi-k2.5",
+   "name": "Kimi K2.5",
+   "provider": "Moonshot AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k2-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "moonshotai.kimi-k2.5",
+   "mantleRegions": []
+  },
+  {
+   "id": "moonshotai.kimi-k3",
+   "name": "Kimi K3",
+   "provider": "Moonshot AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.moonshotai.kimi-k3",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "in.moonshotai.kimi-k3",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "global.moonshotai.kimi-k3",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "moonshotai.kimi-k3.1",
+   "name": "Kimi K3.1 Pro - Highspeed",
+   "provider": "Moonshot AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.moonshotai.kimi-k3.1",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "in.moonshotai.kimi-k3.1",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "global.moonshotai.kimi-k3.1",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "nvidia.nemotron-nano-12b-v2",
+   "name": "NVIDIA Nemotron Nano 12B v2 VL BF16",
+   "provider": "NVIDIA",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.nvidia.nemotron-nano-12b-v2",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-12b-v2-vl-bf16.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "nvidia.nemotron-nano-12b-v2",
+   "mantleRegions": []
+  },
+  {
+   "id": "nvidia.nemotron-nano-3-30b",
+   "name": "Nemotron Nano 3 30B",
+   "provider": "NVIDIA",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.nvidia.nemotron-nano-3-30b",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-nano-3-30b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "nvidia.nemotron-nano-3-30b",
+   "mantleRegions": []
+  },
+  {
+   "id": "nvidia.nemotron-nano-9b-v2",
+   "name": "NVIDIA Nemotron Nano 9B v2",
+   "provider": "NVIDIA",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.nvidia.nemotron-nano-9b-v2",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-9b-v2.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "nvidia.nemotron-nano-9b-v2",
+   "mantleRegions": []
+  },
+  {
+   "id": "nvidia.nemotron-super-3-120b",
+   "name": "NVIDIA Nemotron 3 Super 120B",
+   "provider": "NVIDIA",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.nvidia.nemotron-super-3-120b",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nemotron-super-3-120b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "nvidia.nemotron-super-3-120b",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-5.4",
+   "name": "GPT-5.4",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.4",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r1",
+     "routesInferred": true
+    },
+    {
+     "id": "us-gov.openai.gpt-5.4",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    },
+    {
+     "id": "global.openai.gpt-5.4",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-54.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.4",
+   "mantleRegions": [
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "geoWithoutRoutes": [
+    "ca-central-1",
+    "ca-west-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-1",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-5.5",
+   "name": "GPT-5.5",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.5",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r1",
+     "routesInferred": true
+    },
+    {
+     "id": "global.openai.gpt-5.5",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.5",
+   "mantleRegions": [
+    "us-east-1",
+    "us-east-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-5.6-cyber",
+   "name": "Daybreak Red: GPT-5.6 Cyber",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.6-cyber",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "us-gov.openai.gpt-5.6-cyber",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r29"
+    },
+    {
+     "id": "global.openai.gpt-5.6-cyber",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-cyber.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.6-cyber",
+   "mantleRegions": [
+    "us-east-2",
+    "us-gov-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-5.6-luna",
+   "name": "GPT-5.6 Luna",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.6-luna",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "in.openai.gpt-5.6-luna",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "us-gov.openai.gpt-5.6-luna",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    },
+    {
+     "id": "global.openai.gpt-5.6-luna",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.6-luna",
+   "mantleRegions": [
+    "us-east-1",
+    "us-east-2",
+    "us-gov-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-5.6-sol",
+   "name": "GPT-5.6 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.6-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-5.6-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.6-sol",
+   "mantleRegions": [
+    "us-east-1",
+    "us-east-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-5.6-terra",
+   "name": "GPT-5.6 Terra",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-5.6-terra",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "in.openai.gpt-5.6-terra",
+     "kind": "geo",
+     "prefix": "in",
+     "routes": "r7"
+    },
+    {
+     "id": "us-gov.openai.gpt-5.6-terra",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    },
+    {
+     "id": "global.openai.gpt-5.6-terra",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-terra.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-5.6-terra",
+   "mantleRegions": [
+    "us-east-1",
+    "us-east-2",
+    "us-gov-east-1",
+    "us-gov-west-1",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6-astra",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6-astra",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-north-1",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-astra.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6-astra",
+   "mantleRegions": [
+    "us-east-1",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-6-cyber",
+   "name": "Daybreak Red: GPT-6 Cyber",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6-cyber",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6-cyber",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6-cyber",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-east-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6-luna",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6-luna",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "us-east-1"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-luna.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6-luna",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-6-sol",
+   "name": "GPT-6 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-east-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "us-east-1"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6-sol",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-6.1-sol",
+   "name": "GPT-6.1 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6.1-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6.1-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": null
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6.1-sol",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-6.1-terra",
+   "name": "GPT-6.1 Terra",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6.1-terra",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6.1-terra",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6.1-terra",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-6.2-astra",
+   "name": "GPT-6.2 Astra",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6.2-astra",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6.2-astra",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-astra.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6.2-astra",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-6.2-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-6.2-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-2-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-6.2-sol",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-daybreak-blue-5.6-sol",
+   "name": "Daybreak Blue: GPT-5.6 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-daybreak-blue-5.6-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-daybreak-blue-5.6-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-56-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-daybreak-blue-5.6-sol",
+   "mantleRegions": [
+    "us-east-2"
+   ]
+  },
+  {
+   "id": "openai.gpt-daybreak-blue-6-luna",
+   "name": "Daybreak Blue: GPT-6 Luna",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-daybreak-blue-6-luna",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-daybreak-blue-6-luna",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-daybreak-blue-6-luna",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-daybreak-blue-6-sol",
+   "name": "Daybreak Blue: GPT-6 Sol",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.openai.gpt-daybreak-blue-6-sol",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.openai.gpt-daybreak-blue-6-sol",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-daybreak-blue-6-sol",
+   "mantleRegions": [
+    "us-east-1"
+   ]
+  },
+  {
+   "id": "openai.gpt-oss-120b-1:0",
+   "name": "gpt-oss-120b",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.openai.gpt-oss-120b-1:0",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-oss-120b",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-oss-20b-1:0",
+   "name": "gpt-oss-20b",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-gov-west-1",
+    "us-west-2"
+   ],
+   "profiles": [
+    {
+     "id": "us-gov.openai.gpt-oss-20b-1:0",
+     "kind": "geo",
+     "prefix": "us-gov",
+     "routes": "r8"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-20b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-oss-20b",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-120b",
+   "name": "GPT OSS Safeguard 120B",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-safeguard-120b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-oss-safeguard-120b",
+   "mantleRegions": []
+  },
+  {
+   "id": "openai.gpt-oss-safeguard-20b",
+   "name": "GPT OSS Safeguard 20B",
+   "provider": "OpenAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-safeguard-20b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "openai.gpt-oss-safeguard-20b",
+   "mantleRegions": []
+  },
+  {
+   "id": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "name": "Qwen3 235B A22B 2507",
+   "provider": "Qwen",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-2",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-235b-a22b-2507.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-235b-a22b-2507",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-32b-v1:0",
+   "name": "Qwen3 32B",
+   "provider": "Qwen",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-32b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-32b",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-coder-30b-a3b-v1:0",
+   "name": "Qwen3-Coder-30B-A3B-Instruct",
+   "provider": "Qwen",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-30b-a3b-instruct.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-coder-30b-a3b-instruct",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-coder-480b-a35b-v1:0",
+   "name": "Qwen3 Coder 480B A35B Instruct",
+   "provider": "Qwen",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "eu-north-1",
+    "eu-west-2",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-480b-a35b-instruct.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-coder-480b-a35b-instruct",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-coder-next",
+   "name": "Qwen3 Coder Next",
+   "provider": "Qwen",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-southeast-2",
+    "eu-west-2",
+    "us-east-1"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-coder-next.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-coder-next",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-next-80b-a3b",
+   "name": "Qwen3 Next 80B A3B",
+   "provider": "Qwen",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-next-80b-a3b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-next-80b-a3b-instruct",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "qwen.qwen3-vl-235b-a22b",
+   "name": "Qwen3 VL 235B A22B",
+   "provider": "Qwen",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-southeast-2",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-vl-235b-a22b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "qwen.qwen3-vl-235b-a22b-instruct",
+   "mantleRegions": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ]
+  },
+  {
+   "id": "stability.sd3-5-large-v1:0",
+   "name": "Stable Diffusion 3.5 Large",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-diffusion-3-5-large.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-conservative-upscale-v1:0",
+   "name": "Stable Image Conservative Upscale",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-conservative-upscale-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-conservative-upscale.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-creative-upscale-v1:0",
+   "name": "Stable Image Creative Upscale",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-creative-upscale-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-creative-upscale.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-fast-upscale-v1:0",
+   "name": "Stable Image Fast Upscale",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-fast-upscale-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-fast-upscale.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-control-sketch-v1:0",
+   "name": "Stable Image Control Sketch",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-control-sketch-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-control-sketch.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-control-structure-v1:0",
+   "name": "Stable Image Control Structure",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-control-structure-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-control-structure.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-core-v1:1",
+   "name": "Stable Image Core 1.0",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-core-1-0.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-erase-object-v1:0",
+   "name": "Stable Image Erase Object",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-erase-object-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-erase-object.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-inpaint-v1:0",
+   "name": "Stable Image Inpaint",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-inpaint-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-inpaint.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-remove-background-v1:0",
+   "name": "Stable Image Remove Background",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-remove-background-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-remove-background.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-search-recolor-v1:0",
+   "name": "Stable Image Search and Recolor",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-search-recolor-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-search-and-recolor.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-search-replace-v1:0",
+   "name": "Stable Image Search and Replace",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-search-replace-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-search-and-replace.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-style-guide-v1:0",
+   "name": "Stable Image Style Guide",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-image-style-guide-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-style-guide.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-image-ultra-v1:1",
+   "name": "Stable Image Ultra 1.0",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-ultra-1-0.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-outpaint-v1:0",
+   "name": "Stable Image Outpaint",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-outpaint-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-outpaint.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "stability.stable-style-transfer-v1:0",
+   "name": "Stable Image Style Transfer",
+   "provider": "Stability AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.stability.stable-style-transfer-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r16"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-style-transfer.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "twelvelabs.marengo-embed-2-7-v1:0",
+   "name": "Marengo Embed v2.7",
+   "provider": "TwelveLabs",
+   "lifecycle": "Legacy",
+   "eolDate": "2026-11-30",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.twelvelabs.marengo-embed-2-7-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r32"
+    },
+    {
+     "id": "eu.twelvelabs.marengo-embed-2-7-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r31"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-marengo-embed-v2-7.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "twelvelabs.marengo-embed-3-0-v1:0",
+   "name": "Marengo Embed 3.0",
+   "provider": "TwelveLabs",
+   "lifecycle": "Legacy in ap-northeast-2; Active in other Regions",
+   "eolDate": "2027-03-22",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-2",
+    "eu-west-1",
+    "us-east-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.twelvelabs.marengo-embed-3-0-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r30"
+    },
+    {
+     "id": "eu.twelvelabs.marengo-embed-3-0-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r31"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-marengo-embed-3-0.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "twelvelabs.pegasus-1-2-v1:0",
+   "name": "Pegasus v1.2",
+   "provider": "TwelveLabs",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-22",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-2",
+    "us-east-1"
+   ],
+   "profiles": [
+    {
+     "id": "us.twelvelabs.pegasus-1-2-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r33"
+    },
+    {
+     "id": "eu.twelvelabs.pegasus-1-2-v1:0",
+     "kind": "geo",
+     "prefix": "eu",
+     "routes": "r21"
+    },
+    {
+     "id": "apac.twelvelabs.pegasus-1-2-v1:0",
+     "kind": "geo",
+     "prefix": "apac",
+     "routes": "r34"
+    },
+    {
+     "id": "global.twelvelabs.pegasus-1-2-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-pegasus-v1-2.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "twelvelabs.pegasus-1-5-v1:0",
+   "name": "Pegasus v1.5",
+   "provider": "TwelveLabs",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.twelvelabs.pegasus-1-5-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r1",
+     "routesInferred": true
+    },
+    {
+     "id": "global.twelvelabs.pegasus-1-5-v1:0",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-pegasus-v1-5.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "writer.palmyra-vision-7b",
+   "name": "Palmyra Vision 7B",
+   "provider": "Writer",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-vision-7b.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "writer.palmyra-vision-7b",
+   "mantleRegions": []
+  },
+  {
+   "id": "writer.palmyra-x4-v1:0",
+   "name": "Palmyra X4",
+   "provider": "Writer",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-09",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.writer.palmyra-x4-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-x4.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "writer.palmyra-x5-v1:0",
+   "name": "Palmyra X5",
+   "provider": "Writer",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-21",
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.writer.palmyra-x5-v1:0",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r13"
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-writer-palmyra-x5.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "xai.grok-4.3",
+   "name": "Grok 4.3",
+   "provider": "xAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": false,
+   "inRegion": [],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "xai.grok-4.3",
+   "mantleRegions": []
+  },
+  {
+   "id": "xai.grok-4.6",
+   "name": "Grok 4.6",
+   "provider": "xAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.xai.grok-4.6",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.xai.grok-4.6",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "me-south-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-6.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "xai.grok-4.6",
+   "mantleRegions": [
+    "us-gov-east-1",
+    "us-west-2"
+   ],
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "xai.grok-4.7",
+   "name": "Grok 4.7",
+   "provider": "xAI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.xai.grok-4.7",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r10"
+    },
+    {
+     "id": "global.xai.grok-4.7",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-7",
+      "ca-central-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "me-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-7.html",
+   "checkedOn": "2026-12-06",
+   "geoWithoutRoutes": [
+    "us-gov-east-1",
+    "us-gov-west-1"
+   ]
+  },
+  {
+   "id": "zai.glm-4.7",
+   "name": "GLM 4.7",
+   "provider": "Z.AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-4-7.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "zai.glm-4.7",
+   "mantleRegions": []
+  },
+  {
+   "id": "zai.glm-4.7-flash",
+   "name": "GLM 4.7 Flash",
+   "provider": "Z.AI",
+   "lifecycle": "Legacy",
+   "eolDate": "2027-03-30",
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-central-1",
+    "eu-north-1",
+    "eu-south-1",
+    "eu-west-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-4-7-flash.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "zai.glm-4.7-flash",
+   "mantleRegions": []
+  },
+  {
+   "id": "zai.glm-5",
+   "name": "GLM 5",
+   "provider": "Z.AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [
+    "ap-northeast-1",
+    "ap-northeast-2",
+    "ap-south-1",
+    "ap-southeast-1",
+    "ap-southeast-2",
+    "ap-southeast-3",
+    "ap-southeast-4",
+    "eu-north-1",
+    "eu-west-2",
+    "sa-east-1",
+    "us-east-1",
+    "us-east-2",
+    "us-west-2"
+   ],
+   "profiles": [],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5.html",
+   "checkedOn": "2026-12-06",
+   "mantleId": "zai.glm-5",
+   "mantleRegions": []
+  },
+  {
+   "id": "zai.glm-5.3",
+   "name": "GLM 5.3",
+   "provider": "Z.AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.zai.glm-5.3",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r1",
+     "routesInferred": true
+    },
+    {
+     "id": "global.zai.glm-5.3",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-3.html",
+   "checkedOn": "2026-12-06"
+  },
+  {
+   "id": "zai.glm-5.4",
+   "name": "GLM 5.4",
+   "provider": "Z.AI",
+   "lifecycle": "Active",
+   "eolDate": null,
+   "runtime": true,
+   "inRegion": [],
+   "profiles": [
+    {
+     "id": "us.zai.glm-5.4",
+     "kind": "geo",
+     "prefix": "us",
+     "routes": "r1",
+     "routesInferred": true
+    },
+    {
+     "id": "global.zai.glm-5.4",
+     "kind": "global",
+     "prefix": "global",
+     "sources": [
+      "af-south-1",
+      "ap-east-2",
+      "ap-northeast-1",
+      "ap-northeast-2",
+      "ap-northeast-3",
+      "ap-south-1",
+      "ap-south-2",
+      "ap-southeast-1",
+      "ap-southeast-2",
+      "ap-southeast-3",
+      "ap-southeast-4",
+      "ap-southeast-5",
+      "ap-southeast-6",
+      "ap-southeast-7",
+      "ca-central-1",
+      "ca-west-1",
+      "eu-central-1",
+      "eu-central-2",
+      "eu-north-1",
+      "eu-south-1",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-west-2",
+      "eu-west-3",
+      "il-central-1",
+      "mx-central-1",
+      "sa-east-1",
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+     ]
+    }
+   ],
+   "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+   "checkedOn": "2026-12-06"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Cloud tools by UtilLayer</title>
+  <meta name="description" content="Who builds Cloud tools, how each tool decides what's right, and how to report a mistake.">
+  <link rel="canonical" href="https://cloud.utillayer.com/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="About Cloud tools by UtilLayer">
+  <meta property="og:description" content="Who builds Cloud tools, how each tool decides what's right, and how to report a mistake.">
+  <meta property="og:url" content="https://cloud.utillayer.com/about/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/shared/main.ts"></script>
+</head>
+<body>
+<!--@render header about-->
+
+<main id="main">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <h1>About</h1>
+      <p class="lead">Cloud tools is a small set of free pages for AWS errors that eat an afternoon. It's built by <a href="https://utillayer.com">UtilLayer</a>.</p>
+    </header>
+    <div class="prose">
+      <h2>Why these exist</h2>
+      <p>Some AWS errors have one right answer that's hard to find. The message doesn't say which value is wrong, the docs are spread over several pages, and search results are often out of date. Each tool here handles one of those errors and shows the exact fix.</p>
+
+      <h2>How a tool decides what's right</h2>
+      <p>Every tool has a facts file in its source repository. It lists the rules the tool applies, each with a link to the AWS or GitHub page it comes from and the date it was checked. If something isn't in the facts file, the tool doesn't assume it. Where a tool has to infer a rule, it says so on the page.</p>
+
+      <h2>What runs where</h2>
+      <p>The pages are static files. All the checking happens in your browser, so nothing you paste is uploaded. The details are on the <a href="/privacy/">privacy page</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Found a wrong answer, a missing case or a broken page? Write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>. A pasted error message and what you expected helps most. Please remove account IDs and secrets first.</p>
+    </div>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

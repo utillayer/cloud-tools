@@ -1,0 +1,178 @@
+{
+  "checkedOn": "2026-12-06",
+  "facts": "docs/cloudfront-facts.md",
+  "sources": {
+    "cachePolicies": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html",
+    "originRequestPolicies": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html",
+    "responseHeadersPolicies": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-response-headers-policies.html"
+  },
+  "cachePolicies": [
+    {
+      "name": "Amplify",
+      "id": "2e54312d-136d-493c-8eb9-b001f22f67d2",
+      "minTTL": 2, "defaultTTL": 2, "maxTTL": 600,
+      "headers": { "behavior": "whitelist", "items": ["Authorization", "CloudFront-Viewer-Country", "Host"] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "enableAcceptEncodingGzip": true, "enableAcceptEncodingBrotli": true,
+      "note": "For AWS Amplify web app origins."
+    },
+    {
+      "name": "CachingDisabled",
+      "id": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+      "minTTL": 0, "defaultTTL": 0, "maxTTL": 0,
+      "headers": { "behavior": "none", "items": [] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "enableAcceptEncodingGzip": false, "enableAcceptEncodingBrotli": false,
+      "note": "Disables caching. For dynamic content."
+    },
+    {
+      "name": "CachingOptimized",
+      "id": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+      "minTTL": 1, "defaultTTL": 86400, "maxTTL": 31536000,
+      "headers": { "behavior": "none", "items": [] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "enableAcceptEncodingGzip": true, "enableAcceptEncodingBrotli": true,
+      "note": "No query strings or cookies in the cache key; only the normalized Accept-Encoding header."
+    },
+    {
+      "name": "CachingOptimizedForUncompressedObjects",
+      "id": "b2884449-e4de-46a7-ac36-70bc7f1ddd6d",
+      "minTTL": 1, "defaultTTL": 86400, "maxTTL": 31536000,
+      "headers": { "behavior": "none", "items": [] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "enableAcceptEncodingGzip": false, "enableAcceptEncodingBrotli": false,
+      "note": "Same as CachingOptimized with compression caching disabled."
+    },
+    {
+      "name": "Elemental-MediaPackage",
+      "id": "08627262-05a9-4f76-9ded-b50ca2e3a84f",
+      "minTTL": 0, "defaultTTL": 86400, "maxTTL": 31536000,
+      "headers": { "behavior": "whitelist", "items": ["Origin"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "whitelist", "items": ["aws.manifestfilter", "start", "end", "m"] },
+      "enableAcceptEncodingGzip": true, "enableAcceptEncodingBrotli": false,
+      "note": "For AWS Elemental MediaPackage endpoints."
+    },
+    {
+      "name": "UseOriginCacheControlHeaders",
+      "id": "83da9c7e-98b4-4e11-a168-04f0df8e2c65",
+      "minTTL": 0, "defaultTTL": 0, "maxTTL": 31536000,
+      "headers": { "behavior": "whitelist", "items": ["Host", "Origin", "X-HTTP-Method-Override", "X-HTTP-Method", "X-Method-Override"] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "enableAcceptEncodingGzip": true, "enableAcceptEncodingBrotli": true,
+      "note": "For origins that return Cache-Control and don't vary by query string."
+    },
+    {
+      "name": "UseOriginCacheControlHeaders-QueryStrings",
+      "id": "4cc15a8a-d715-48a4-82b8-cc0b614638fe",
+      "minTTL": 0, "defaultTTL": 0, "maxTTL": 31536000,
+      "headers": { "behavior": "whitelist", "items": ["Host", "Origin", "X-HTTP-Method-Override", "X-HTTP-Method", "X-Method-Override"] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "enableAcceptEncodingGzip": true, "enableAcceptEncodingBrotli": true,
+      "note": "For origins that return Cache-Control and vary by query string."
+    }
+  ],
+  "amplifyHostingCachePolicies": [
+    { "name": "Amplify-Default", "id": "4d1d2f1d-3a71-49ad-9e08-7ea5d843a556" },
+    { "name": "Amplify-DefaultNoCookies", "id": "a6bad946-36c3-4c33-aa98-362c74a7fb13" },
+    { "name": "Amplify-ImageOptimization", "id": "1c6db51a-a33f-469a-8245-dae26771f530" },
+    { "name": "Amplify-StaticContent", "id": "7e5fad67-ee98-4ad0-b05a-394999eefc1a" }
+  ],
+  "originRequestPolicies": [
+    {
+      "name": "AllViewer",
+      "id": "216adef6-5c7f-47e4-b989-5492eafa07d3",
+      "headers": { "behavior": "allViewer", "items": [] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "dropsS3ResponseQueryStrings": true,
+      "note": "All headers, cookies and query strings from the viewer request."
+    },
+    {
+      "name": "AllViewerAndCloudFrontHeaders-2022-06",
+      "id": "33f36d7e-f396-46d9-90e0-52428a34d9dc",
+      "headers": { "behavior": "allViewerAndWhitelistCloudFront", "items": [
+        "CloudFront-Forwarded-Proto", "CloudFront-Is-Android-Viewer", "CloudFront-Is-Desktop-Viewer",
+        "CloudFront-Is-IOS-Viewer", "CloudFront-Is-Mobile-Viewer", "CloudFront-Is-SmartTV-Viewer",
+        "CloudFront-Is-Tablet-Viewer", "CloudFront-Viewer-Address", "CloudFront-Viewer-ASN",
+        "CloudFront-Viewer-City", "CloudFront-Viewer-Country", "CloudFront-Viewer-Country-Name",
+        "CloudFront-Viewer-Country-Region", "CloudFront-Viewer-Country-Region-Name",
+        "CloudFront-Viewer-Http-Version", "CloudFront-Viewer-Latitude", "CloudFront-Viewer-Longitude",
+        "CloudFront-Viewer-Metro-Code", "CloudFront-Viewer-Postal-Code", "CloudFront-Viewer-Time-Zone",
+        "CloudFront-Viewer-TLS"
+      ] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "dropsS3ResponseQueryStrings": true,
+      "note": "All viewer values plus the CloudFront headers released through June 2022."
+    },
+    {
+      "name": "AllViewerExceptHostHeader",
+      "id": "b689b0a8-53d0-40ab-baf2-68738e2966ac",
+      "headers": { "behavior": "allExcept", "items": ["Host"] },
+      "cookies": { "behavior": "all", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "dropsS3ResponseQueryStrings": true,
+      "addsUnlistedCloudFrontHeaders": "CloudFront headers for HTTP protocol, HTTP version, TLS version, and all device type and viewer location headers (AWS does not list them by name).",
+      "note": "For API Gateway, Lambda function URL and Lambda Web Function origins. CloudFront adds a new Host with the origin's domain name."
+    },
+    {
+      "name": "CORS-CustomOrigin",
+      "id": "59781a5b-3903-41f3-afcb-af62929ccde1",
+      "headers": { "behavior": "whitelist", "items": ["Origin"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "dropsS3ResponseQueryStrings": false,
+      "note": "CORS for custom origins."
+    },
+    {
+      "name": "CORS-S3Origin",
+      "id": "88a5eaf4-2fd4-4709-b370-b4c650ea3fcf",
+      "headers": { "behavior": "whitelist", "items": ["Origin", "Access-Control-Request-Headers", "Access-Control-Request-Method"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "dropsS3ResponseQueryStrings": false,
+      "note": "CORS for S3 origins."
+    },
+    {
+      "name": "Elemental-MediaTailor-PersonalizedManifests",
+      "id": "775133bc-15f2-49f9-abea-afb2e0bf67d2",
+      "headers": { "behavior": "whitelist", "items": ["Origin", "Access-Control-Request-Headers", "Access-Control-Request-Method", "User-Agent", "X-Forwarded-For"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "all", "items": [] },
+      "dropsS3ResponseQueryStrings": true,
+      "note": "For AWS Elemental MediaTailor endpoints."
+    },
+    {
+      "name": "HostHeaderOnly",
+      "id": "bf0718e1-ba1e-49d1-88b1-f726733018ae",
+      "headers": { "behavior": "whitelist", "items": ["Host"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "dropsS3ResponseQueryStrings": false,
+      "note": "Only the viewer's Host header."
+    },
+    {
+      "name": "UserAgentRefererHeaders",
+      "id": "acba4595-bd28-49b8-b9fe-13317c0390fa",
+      "headers": { "behavior": "whitelist", "items": ["User-Agent", "Referer"] },
+      "cookies": { "behavior": "none", "items": [] },
+      "queryStrings": { "behavior": "none", "items": [] },
+      "dropsS3ResponseQueryStrings": false,
+      "note": "Only User-Agent and Referer."
+    }
+  ],
+  "responseHeadersPolicies": [
+    { "name": "CORS-and-SecurityHeadersPolicy", "id": "e61eb60c-9c35-4d20-a928-2b84e02af89c", "summary": "Access-Control-Allow-Origin: * plus security headers." },
+    { "name": "CORS-With-Preflight", "id": "5cc3b908-e619-4b99-88e5-2cf7f45965bd", "summary": "CORS from any origin including preflight (Allow-Methods, Allow-Origin, Expose-Headers)." },
+    { "name": "CORS-with-preflight-and-SecurityHeadersPolicy", "id": "eaab4381-ed33-4a86-88ca-d9558dc6cd63", "summary": "CORS-With-Preflight plus security headers." },
+    { "name": "SecurityHeadersPolicy", "id": "67f7725c-6f97-4210-82d7-5512b31e9d03", "summary": "Referrer-Policy, Strict-Transport-Security, X-Content-Type-Options (overrides origin), X-Frame-Options, X-XSS-Protection." },
+    { "name": "SimpleCORS", "id": "60669652-455b-4ae9-85a4-c4c02393f86c", "summary": "Access-Control-Allow-Origin: * for simple CORS requests." }
+  ]
+}

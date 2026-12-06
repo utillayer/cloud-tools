@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud tools: free fixes for AWS errors, by UtilLayer</title>
+  <meta name="description" content="Free tools for AWS errors you'd otherwise search for an hour. Paste the error or the config and get the exact fix. Everything runs in your browser.">
+  <link rel="canonical" href="https://cloud.utillayer.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="Cloud tools: free fixes for AWS errors, by UtilLayer">
+  <meta property="og:description" content="Free tools for AWS errors you'd otherwise search for an hour. Paste the error or the config and get the exact fix. Everything runs in your browser.">
+  <meta property="og:url" content="https://cloud.utillayer.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/shared/main.ts"></script>
+</head>
+<body>
+<!--@render header home-->
+
+<main id="main">
+  <div class="wrap">
+    <section class="home-hero">
+      <h1>Free tools for AWS errors you'd otherwise search for an hour</h1>
+      <p class="lead">Each tool takes one error people get stuck on and gives you the exact value or policy that fixes it.</p>
+    </section>
+
+    <section class="home-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="sr-only">Tools</h2>
+      <!--@render tool-list-->
+    </section>
+
+    <section class="home-note" aria-labelledby="note-title">
+      <h2 id="note-title">Everything runs in your browser</h2>
+      <div class="home-note-body">
+        <p>The tools are plain web pages. Policies, ARNs and error messages you paste are checked on your device and never sent anywhere. There are no accounts, no cookies and no analytics.</p>
+        <p>The rules each tool applies come from a facts file that cites AWS and GitHub documentation. When something changes, the facts file changes first. <a href="/about/">How the tools are built</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

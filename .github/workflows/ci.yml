@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform and Terragrunt checks
+    runs-on: ubuntu-latest
+    env:
+      TERRAFORM_VERSION: 1.16.1
+      TERRAGRUNT_VERSION: v0.67.15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+      - name: terraform fmt
+        run: terraform fmt -check -recursive infra/modules
+      - name: terraform validate
+        working-directory: infra/modules/static-site
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+      - name: Install Terragrunt
+        run: |
+          curl -sSfL -o /usr/local/bin/terragrunt \
+            "https://github.com/gruntwork-io/terragrunt/releases/download/${TERRAGRUNT_VERSION}/terragrunt_linux_amd64"
+          chmod +x /usr/local/bin/terragrunt
+      - name: terragrunt hclfmt
+        working-directory: infra/live
+        run: terragrunt hclfmt --terragrunt-check
+      - name: deploy script syntax
+        run: bash -n scripts/deploy.sh
+
+  web:
+    name: Site typecheck, tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build

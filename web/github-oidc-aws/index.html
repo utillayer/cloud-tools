@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix "Not authorized to perform sts:AssumeRoleWithWebIdentity" in GitHub Actions</title>
+  <meta name="description" content="Build the exact GitHub OIDC sub claim and AWS trust policy, including GitHub's immutable subject format, and see why AWS refuses your role. Runs in your browser.">
+  <link rel="canonical" href="https://cloud.utillayer.com/github-oidc-aws/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="Fix sts:AssumeRoleWithWebIdentity errors in GitHub Actions">
+  <meta property="og:description" content="Generate a trust policy that matches the sub claim GitHub sends, classic or immutable, and check why AWS refuses yours.">
+  <meta property="og:url" content="https://cloud.utillayer.com/github-oidc-aws/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/tools/github-oidc-aws/page.ts"></script>
+</head>
+<body>
+<!--@render header tool-->
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> GitHub Actions OIDC</p>
+      <h1>Fix <span class="h1-err">"Not authorized to perform sts:AssumeRoleWithWebIdentity"</span> in GitHub Actions</h1>
+      <p class="lead">This error almost always means your role's trust policy doesn't match the <code>sub</code> claim GitHub sends. Since July 15, 2026, new repositories send an immutable subject with numeric IDs, like <code>repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code>, and a <code>token.actions.githubusercontent.com:sub</code> condition written for the old format won't match it.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#generate">Generate a trust policy</a>
+        <a href="#check">Check why AWS refuses</a>
+        <a href="#explainer">What changed</a>
+      </nav>
+    </header>
+
+    <noscript>
+      <div class="callout callout-warn"><p>The generator and checker need JavaScript. The rest of the page, including example output and the full explanation, works without it.</p></div>
+    </noscript>
+
+    <section class="tool-section" id="generate" aria-labelledby="generate-title">
+      <div class="section-head">
+        <h2 id="generate-title">Generate a trust policy</h2>
+        <p>Fill in your repository and account. The output updates as you type. The values shown are GitHub's documented example.</p>
+      </div>
+
+      <div class="gen-grid">
+        <form id="gen-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>Repository</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="owner">Owner</label>
+                <input id="owner" name="owner" type="text" value="octo-org" autocomplete="off" spellcheck="false" aria-describedby="err-owner">
+                <p class="field-error" id="err-owner" data-error-for="owner"></p>
+              </div>
+              <div class="field">
+                <label for="repo">Repository</label>
+                <input id="repo" name="repo" type="text" value="octo-repo" autocomplete="off" spellcheck="false" aria-describedby="err-repo">
+                <p class="field-error" id="err-repo" data-error-for="repo"></p>
+              </div>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="ownerId">Owner ID <span class="opt">optional</span></label>
+                <input id="ownerId" name="ownerId" type="text" inputmode="numeric" value="123456" autocomplete="off" aria-describedby="ids-hint err-ownerId">
+                <p class="field-error" id="err-ownerId" data-error-for="ownerId"></p>
+              </div>
+              <div class="field">
+                <label for="repoId">Repository ID <span class="opt">optional</span></label>
+                <input id="repoId" name="repoId" type="text" inputmode="numeric" value="456789" autocomplete="off" aria-describedby="ids-hint err-repoId">
+                <p class="field-error" id="err-repoId" data-error-for="repoId"></p>
+              </div>
+            </div>
+            <div class="hint" id="ids-hint">
+              <p>The immutable format needs both IDs. Find them with <code>gh api repos/OWNER/REPO --jq '.id, .owner.id'</code> (repository ID first).</p>
+            </div>
+            <div class="fetch js-only">
+              <button type="button" class="btn" id="fetch-ids">Fetch IDs from GitHub</button>
+              <p class="fine">Public repositories only. This sends the owner and repository name to api.github.com, the only request this site makes.</p>
+              <p class="fetch-status" id="fetch-status" role="status"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What may assume the role</legend>
+            <ul class="rows" id="rows"><!--@render oidc-rows--></ul>
+            <p class="field-error" data-error-for="rows"></p>
+            <p class="hint" id="row-pr-hint">Pull request runs all get the same subject, so that row has no name. Branch and tag names accept <code>*</code> as a wildcard.</p>
+            <button type="button" class="btn btn-quiet js-only" id="add-row">Add a row</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Subject format</legend>
+            <div class="segmented" role="radiogroup" aria-describedby="format-hint">
+              <label><input type="radio" name="format" value="both" checked> Both</label>
+              <label><input type="radio" name="format" value="classic"> Classic</label>
+              <label><input type="radio" name="format" value="immutable"> Immutable</label>
+            </div>
+            <p class="hint" id="format-hint">Picked for you until you choose: both when the IDs are filled in, classic otherwise. Listing both keeps the role working before and after a repository switches format.</p>
+            <p class="field-error" data-error-for="format"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>AWS</legend>
+            <div class="field">
+              <label for="accountId">Account ID</label>
+              <input id="accountId" name="accountId" type="text" inputmode="numeric" value="123456789012" autocomplete="off" aria-describedby="err-accountId">
+              <p class="field-error" id="err-accountId" data-error-for="accountId"></p>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="roleName">Role name</label>
+                <input id="roleName" name="roleName" type="text" value="github-actions-deploy" autocomplete="off" spellcheck="false" aria-describedby="err-roleName">
+                <p class="field-error" id="err-roleName" data-error-for="roleName"></p>
+              </div>
+              <div class="field">
+                <label for="region">Region</label>
+                <input id="region" name="region" type="text" value="us-east-1" autocomplete="off" spellcheck="false" aria-describedby="err-region">
+                <p class="field-error" id="err-region" data-error-for="region"></p>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="providerExists"> The account already has the GitHub OIDC provider</label>
+          </fieldset>
+        </form>
+
+        <div class="gen-out" id="gen-output"><!--@render oidc-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="check" aria-labelledby="check-title">
+      <div class="section-head">
+        <h2 id="check-title">Check why AWS refuses your role</h2>
+        <p>Paste the role's trust policy and the <code>sub</code> GitHub sent. The check runs on this page, so nothing is uploaded.</p>
+      </div>
+
+      <div class="check-grid">
+        <form id="check-form" class="panel form" novalidate>
+          <div class="field">
+            <label for="check-policy">Trust policy JSON</label>
+            <p class="hint" id="policy-hint">From the IAM console under Trust relationships, or <code>aws iam get-role --role-name NAME</code>. Either shape works.</p>
+            <textarea id="check-policy" rows="13" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="policy-hint"></textarea>
+          </div>
+          <div class="field">
+            <label for="check-sub">The sub GitHub sent</label>
+            <p class="hint" id="sub-hint">In CloudTrail, open the <code>AssumeRoleWithWebIdentity</code> event in the region of the STS endpoint your workflow used. The value is <code>userIdentity.userName</code>. Failed attempts show it too, with <code>errorCode: AccessDenied</code>.</p>
+            <input id="check-sub" type="text" autocomplete="off" spellcheck="false" aria-describedby="sub-hint" placeholder="repo:OWNER/REPO:ref:refs/heads/main">
+          </div>
+          <div class="field">
+            <label for="check-aud">Audience (aud)</label>
+            <input id="check-aud" type="text" value="sts.amazonaws.com" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Check policy</button>
+            <button type="button" class="btn btn-quiet js-only" id="check-clear">Clear</button>
+            <span class="kbd-hint">or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> in the policy box</span>
+          </div>
+          <div class="examples js-only">
+            <span>Try an example:</span>
+            <button type="button" class="link-btn" data-example="immutable">classic policy, immutable token</button>
+            <button type="button" class="link-btn" data-example="environment">environment job, branch policy</button>
+          </div>
+        </form>
+
+        <div class="check-out" id="check-output" tabindex="-1" aria-label="Check result">
+          <div class="empty">
+            <p class="empty-title">The result shows up here</p>
+            <p>You'll get allowed or refused, what each statement and condition did, and the exact value to add when something doesn't match.</p>
+          </div>
+        </div>
+        <template id="check-empty-template">
+          <div class="empty">
+            <p class="empty-title">The result shows up here</p>
+            <p>You'll get allowed or refused, what each statement and condition did, and the exact value to add when something doesn't match.</p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section class="explainer" id="explainer" aria-labelledby="explainer-title">
+      <aside class="toc" aria-label="Explainer sections">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#what-changed">What changed</a></li>
+          <li><a href="#who">Who is affected</a></li>
+          <li><a href="#find-sub">Find what GitHub sends</a></li>
+          <li><a href="#migration">A policy that accepts both</a></li>
+          <li><a href="#environment">The environment gotcha</a></li>
+          <li><a href="#other-clouds">Azure and Google Cloud</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <h2 id="explainer-title">GitHub's immutable subject claims, explained</h2>
+
+        <h3 id="what-changed">What changed</h3>
+        <p>GitHub Actions OIDC tokens identify the job in the <code>sub</code> claim. The classic format names the repository: <code>repo:octo-org/octo-repo:ref:refs/heads/main</code>. The immutable format adds the numeric owner and repository IDs to that part, joined with <code>@</code>:</p>
+        <p class="sub-example"><code>repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code></p>
+        <p>Only the repository part changes. The job context after it stays the same. The delimiter is <code>@</code>: an earlier announcement used <code>-</code>, and GitHub changed it on June 10, 2026. A trust pinned to the IDs can't be taken over by a renamed or recreated organization or repository that reuses the name.</p>
+
+        <h3 id="who">Who is affected</h3>
+        <ul>
+          <li>Repositories created after July 15, 2026 use the immutable format by default.</li>
+          <li>Repositories renamed or transferred after that date switch to it.</li>
+          <li>Older repositories keep the classic format unless the organization or repository opts in.</li>
+          <li>This applies to github.com, not GitHub Enterprise Server.</li>
+        </ul>
+        <p>The setting lives in the REST API at <code>/orgs/{org}/actions/oidc/customization/sub</code> and <code>/repos/{owner}/{repo}/actions/oidc/customization/sub</code>, as the boolean <code>use_immutable_subject</code>. The repository-level PUT also needs <code>use_default</code>, and the repository GET returns <code>sub_claim_prefix</code>. With the immutable format, the IDs always stay in the repository part, even with a custom <code>include_claim_keys</code> template. They can't be removed.</p>
+
+        <h3 id="find-sub">How to find what GitHub sends</h3>
+        <p>AWS CloudTrail records the subject on every attempt. Open the <code>AssumeRoleWithWebIdentity</code> event and read <code>userIdentity.userName</code>. Look in the region of the STS endpoint the action called. Refused attempts are logged too, with <code>errorCode: AccessDenied</code>.</p>
+        <p>To get the IDs for the immutable form, run <code>gh api repos/OWNER/REPO --jq '.id, .owner.id'</code>, or read the <code>id</code> and <code>owner.id</code> fields of <code>https://api.github.com/repos/OWNER/REPO</code>. Public repositories need no login. The token itself also carries <code>repository_id</code> and <code>repository_owner_id</code> claims.</p>
+
+        <h3 id="migration">A safe migration policy that accepts both formats</h3>
+        <p>A condition with a list of values matches if any one of them matches. Listing the classic and the immutable subject keeps the role working before and after the switch, and you can drop the classic one later.</p>
+        <!--@render oidc-migration-policy-->
+        <p>Use <code>StringEquals</code> for exact values and <code>StringLike</code> when a value contains <code>*</code> or <code>?</code>. If you need a wildcard, pin the numeric owner ID instead of wildcarding it, for example <code>repo:my-org@123456/*</code>. That way a renamed or recreated organization or repository can't take over the trust. Keep the audience check: <code>aws-actions/configure-aws-credentials</code> requests <code>sts.amazonaws.com</code>.</p>
+
+        <h3 id="environment">The <code>environment:</code> gotcha</h3>
+        <p>A job that sets <code>environment:</code> gets the environment form of the subject, not the branch form, even when it runs on <code>main</code>:</p>
+        <ul>
+          <li>Without an environment: <code>repo:octo-org/octo-repo:ref:refs/heads/main</code></li>
+          <li>With <code>environment: production</code>: <code>repo:octo-org/octo-repo:environment:production</code></li>
+        </ul>
+        <p>So a policy that only allows <code>ref:refs/heads/main</code> refuses the environment job. This is the most common mismatch after the format change. Either add the environment value to the policy or remove <code>environment:</code> from the job.</p>
+
+        <h3 id="other-clouds">Azure and Google Cloud</h3>
+        <p>The same subject reaches every cloud. In Azure, a federated credential's subject is matched as an exact string, for example <code>repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch</code>. The default audience of <code>azure/login</code> is <code>api://AzureADTokenExchange</code>.</p>
+        <p>In Google Cloud workload identity federation, the attribute condition compares the subject directly: <code>assertion.sub=='repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch'</code>. Update both when a repository moves to the immutable format.</p>
+
+        <h3 id="sources">Sources</h3>
+        <p>Every rule this tool applies comes from these pages, checked on December 6, 2026.</p>
+        <ul class="sources">
+          <li><a href="https://github.blog/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens">GitHub changelog: Immutable subject claims for GitHub Actions OIDC tokens</a></li>
+          <li><a href="https://docs.github.com/en/actions/reference/security/oidc">GitHub Docs: OIDC reference, section "Immutable subject claims"</a></li>
+          <li><a href="https://docs.github.com/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect">GitHub Docs: About security hardening with OpenID Connect</a></li>
+          <li><a href="https://docs.github.com/en/rest/actions/oidc">GitHub Docs: REST API endpoints for GitHub Actions OIDC</a></li>
+          <li><a href="https://dev.to/aws-builders/github-changed-its-oidc-subject-claims-and-broke-my-aws-deploys-for-new-repos-2cfp">GitHub changed its OIDC subject claims and broke my AWS deploys for new repos</a> <span class="third">third party</span></li>
+        </ul>
+        <p>Found something wrong or out of date? Write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

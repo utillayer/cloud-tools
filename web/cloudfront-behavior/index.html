@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudFront path pattern not matching? Test behavior order and origin headers</title>
+  <meta name="description" content="Test which CloudFront cache behavior serves a path, find patterns shadowed by earlier ones, and see what your cache and origin request policies send to S3, Lambda function URLs and custom origins.">
+  <link rel="canonical" href="https://cloud.utillayer.com/cloudfront-behavior/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="CloudFront path and header tester">
+  <meta property="og:description" content="Which cache behavior matches this path, and what reaches your origin. Runs in your browser.">
+  <meta property="og:url" content="https://cloud.utillayer.com/cloudfront-behavior/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/tools/cloudfront-behavior/page.ts"></script>
+</head>
+<body>
+<!--@render header tool-->
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> CloudFront behaviors</p>
+      <h1>CloudFront path pattern not matching? Test behavior order and what reaches your origin</h1>
+      <p class="lead">CloudFront uses the first cache behavior whose path pattern matches, in order, so a broad pattern above a narrow one silently wins. List your behaviors and test real paths below. Then check what your cache and origin request policies send: forwarding the viewer's <code>Host</code> to S3 or a Lambda function URL, <code>x-amz-content-sha256</code> in an origin request policy, and a 403 from a Lambda function URL with OAC are the usual traps.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#paths">Test path matching</a>
+        <a href="#origin">Check what reaches the origin</a>
+        <a href="#cf-paths">How matching works</a>
+      </nav>
+    </header>
+
+    <noscript>
+      <div class="callout callout-warn"><p>The tester needs JavaScript. The worked examples below and the explanations work without it.</p></div>
+    </noscript>
+
+    <section class="tool-section" id="paths" aria-labelledby="paths-title">
+      <div class="section-head">
+        <h2 id="paths-title">Which behavior serves this path?</h2>
+        <p>List the cache behaviors in the same order as your distribution, then type request paths. The default behavior is always checked last.</p>
+      </div>
+
+      <div class="gen-grid">
+        <form id="cf-paths-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>Cache behaviors, in order</legend>
+            <div class="brow-head" aria-hidden="true"><span></span><span>Path pattern</span><span>Origin</span></div>
+            <ol class="brows" id="cf-rows"><!--@render cf-rows--></ol>
+            <button type="button" class="btn btn-quiet js-only" id="cf-add-row">Add a behavior</button>
+            <div class="field default-row">
+              <label for="cf-default-origin">Default behavior (*) origin</label>
+              <input id="cf-default-origin" type="text" value="site" autocomplete="off" spellcheck="false">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Request paths</legend>
+            <div class="field">
+              <label for="cf-test-paths">Paths to test, one per line</label>
+              <textarea id="cf-test-paths" rows="5" spellcheck="false" autocomplete="off" wrap="off"><!--@render cf-example-paths--></textarea>
+              <p class="hint">Full URLs work. The query string and fragment are ignored for matching.</p>
+            </div>
+          </fieldset>
+          <details class="config js-only" id="cf-config">
+            <summary>Load behaviors from <code>aws cloudfront get-distribution-config</code></summary>
+            <div class="field">
+              <label for="cf-config-json">Paste the JSON output</label>
+              <textarea id="cf-config-json" rows="6" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="cf-config-hint"></textarea>
+              <p class="hint" id="cf-config-hint">Run <code>aws cloudfront get-distribution-config --id DISTRIBUTION_ID</code>. The JSON is read on this page and never uploaded.</p>
+            </div>
+            <button type="button" class="btn" id="cf-load">Load behaviors</button>
+            <div id="cf-config-status" class="config-status" aria-live="polite"></div>
+          </details>
+        </form>
+
+        <div class="gen-out" id="cf-paths-output" aria-live="polite"><!--@render cf-paths-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="origin" aria-labelledby="origin-title">
+      <div class="section-head">
+        <h2 id="origin-title">What reaches the origin?</h2>
+        <p>Pick the policies on one behavior and the origin type. You'll see the cache key, what CloudFront forwards, and the known traps.</p>
+      </div>
+
+      <div class="gen-grid">
+        <form id="cf-policy-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>Cache policy</legend>
+            <div class="field">
+              <label for="cf-cache">Cache policy</label>
+              <select id="cf-cache" name="cachePolicy"><!--@render cf-cache-options--></select>
+            </div>
+            <div id="cf-custom-cache" class="subfields" hidden>
+              <div class="field">
+                <label for="cf-cache-headers">Headers in the cache key</label>
+                <input id="cf-cache-headers" name="cacheHeaders" type="text" autocomplete="off" spellcheck="false" placeholder="Authorization, Origin" aria-describedby="cf-list-hint">
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="cf-cache-cookies-b">Cookies</label>
+                  <select id="cf-cache-cookies-b" name="cacheCookiesBehavior"><option value="none">None</option><option value="whitelist">Include these</option><option value="allExcept">All except these</option><option value="all">All</option></select>
+                </div>
+                <div class="field">
+                  <label for="cf-cache-cookies">Cookie names</label>
+                  <input id="cf-cache-cookies" name="cacheCookies" type="text" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="cf-cache-qs-b">Query strings</label>
+                  <select id="cf-cache-qs-b" name="cacheQueryBehavior"><option value="none">None</option><option value="whitelist">Include these</option><option value="allExcept">All except these</option><option value="all">All</option></select>
+                </div>
+                <div class="field">
+                  <label for="cf-cache-qs">Query string names</label>
+                  <input id="cf-cache-qs" name="cacheQuery" type="text" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="field-triple">
+                <div class="field"><label for="cf-min">Min TTL</label><input id="cf-min" name="minTTL" type="text" inputmode="numeric" value="1"></div>
+                <div class="field"><label for="cf-def">Default TTL</label><input id="cf-def" name="defaultTTL" type="text" inputmode="numeric" value="86400"></div>
+                <div class="field"><label for="cf-max">Max TTL</label><input id="cf-max" name="maxTTL" type="text" inputmode="numeric" value="31536000"></div>
+              </div>
+              <label class="check"><input type="checkbox" name="gzip" checked> Cache Gzip-compressed objects</label>
+              <label class="check"><input type="checkbox" name="brotli" checked> Cache Brotli-compressed objects</label>
+              <p class="hint" id="cf-list-hint">Separate names with commas.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Origin request policy</legend>
+            <div class="field">
+              <label for="cf-orp">Origin request policy</label>
+              <select id="cf-orp" name="originRequestPolicy"><!--@render cf-orp-options--></select>
+            </div>
+            <div id="cf-custom-orp" class="subfields" hidden>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="cf-orp-headers-b">Headers</label>
+                  <select id="cf-orp-headers-b" name="orpHeadersBehavior"><option value="none">None</option><option value="whitelist" selected>Include these</option><option value="allViewer">All viewer headers</option><option value="allViewerAndWhitelistCloudFront">All viewer headers and these CloudFront headers</option><option value="allExcept">All viewer headers except these</option></select>
+                </div>
+                <div class="field">
+                  <label for="cf-orp-headers">Header names</label>
+                  <input id="cf-orp-headers" name="orpHeaders" type="text" autocomplete="off" spellcheck="false" placeholder="x-amz-content-sha256">
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="cf-orp-cookies-b">Cookies</label>
+                  <select id="cf-orp-cookies-b" name="orpCookiesBehavior"><option value="none">None</option><option value="whitelist">Include these</option><option value="allExcept">All except these</option><option value="all">All</option></select>
+                </div>
+                <div class="field">
+                  <label for="cf-orp-cookies">Cookie names</label>
+                  <input id="cf-orp-cookies" name="orpCookies" type="text" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="cf-orp-qs-b">Query strings</label>
+                  <select id="cf-orp-qs-b" name="orpQueryBehavior"><option value="none">None</option><option value="whitelist">Include these</option><option value="allExcept">All except these</option><option value="all">All</option></select>
+                </div>
+                <div class="field">
+                  <label for="cf-orp-qs">Query string names</label>
+                  <input id="cf-orp-qs" name="orpQuery" type="text" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Origin</legend>
+            <div class="field">
+              <label for="cf-origin-type">Origin type</label>
+              <select id="cf-origin-type" name="originType"><!--@render cf-origin-options--></select>
+            </div>
+            <div class="field" id="cf-oac-field">
+              <label for="cf-oac">OAC signing behavior</label>
+              <select id="cf-oac" name="oacSigning"><option value="always" selected>Sign requests (recommended)</option><option value="no-override">Do not override authorization header</option><option value="never">Do not sign requests</option></select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Viewer request <span class="opt">optional</span></legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="cf-method">Method</label>
+                <select id="cf-method" name="method"><option value="">Any</option><option>GET</option><option>HEAD</option><option>OPTIONS</option><option selected>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+              </div>
+              <div class="field">
+                <label for="cf-viewer-headers">Headers the viewer sends</label>
+                <input id="cf-viewer-headers" name="viewerHeaders" type="text" value="Content-Type, Authorization" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="gen-out" id="cf-policy-output" aria-live="polite"><!--@render cf-policy-output--></div>
+      </div>
+    </section>
+
+    <section class="explainer" aria-labelledby="cf-explainer-title">
+      <aside class="toc" aria-label="Explainer sections">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#cf-paths">How path matching works</a></li>
+          <li><a href="#cf-policies">Cache key vs origin request</a></li>
+          <li><a href="#cf-host">The Host header</a></li>
+          <li><a href="#cf-lambda">Lambda URLs and x-amz-content-sha256</a></li>
+          <li><a href="#cf-authorization">Authorization</a></li>
+          <li><a href="#cf-headers">Headers CloudFront adds or refuses</a></li>
+          <li><a href="#cf-s3">S3 origins</a></li>
+          <li><a href="#cf-managed">Managed policies</a></li>
+          <li><a href="#cf-sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <h2 id="cf-explainer-title">CloudFront behaviors and origin requests, explained</h2>
+        <p class="checked">Rules checked against the CloudFront Developer Guide on December 6, 2026. Managed policy data checked on <!--@render cf-checked-->.</p>
+
+        <h3 id="cf-paths">How path matching works</h3>
+        <p class="rule-ids">Rules P1 to P17</p>
+        <ul>
+          <li>CloudFront compares the path with each behavior's pattern in the order they're listed, and the first match wins. A later pattern isn't used even if it also matches.</li>
+          <li>The default behavior is always processed last. Its pattern is <code>*</code> and can't be changed.</li>
+          <li>The leading <code>/</code> is optional: <code>/images/*.jpg</code> and <code>images/*.jpg</code> are the same.</li>
+          <li>Patterns are case-sensitive: <code>*.jpg</code> doesn't match <code>LOGO.JPG</code>.</li>
+          <li><code>*</code> matches zero or more characters, including <code>/</code>, so <code>images/*.jpg</code> also matches <code>images/product1/x.jpg</code>. <code>?</code> matches exactly one character.</li>
+          <li>Query strings and cookies are not part of the match.</li>
+          <li>CloudFront normalizes the path first: repeated slashes and <code>..</code> segments are removed. The origin still receives the raw path.</li>
+          <li>Patterns are up to 255 characters, from <code>A-Z a-z 0-9 _ - . * $ / ~ " ' @ : + &amp;</code>. The default quota is 75 cache behaviors per distribution.</li>
+        </ul>
+        <p>Order also matters for security. If a path matches a behavior without signed URLs before one that requires them, viewers get the content without signing. Put narrower patterns above broader ones.</p>
+        <p>The tester flags a behavior as never used only when it can prove an earlier pattern matches every path the later one does, for example <code>/api/*</code> above <code>/api/v2/*</code>. That check is the tool's own reading of the order rule, so it's marked Inferred.</p>
+
+        <h3 id="cf-policies">Cache key vs origin request</h3>
+        <p class="rule-ids">Rules C1 to C12</p>
+        <p>Everything in the cache key, set by the cache policy, is also sent to the origin. An origin request policy adds more values to the origin request without putting them in the cache key. It only works together with a cache policy. With no origin request policy, the origin gets what's in the cache key and nothing more, plus the path, the body and the headers CloudFront always adds.</p>
+        <p>A cache policy can include specific headers but never all headers. Cookies and query strings can be none, all, a list, or all except a list. When a cache policy caches Gzip or Brotli objects, CloudFront puts a normalized <code>Accept-Encoding</code> in the key and the origin request, and listing <code>Accept-Encoding</code> in an origin request policy has no effect. If the minimum, default and maximum TTL are all 0, caching is off. Each policy holds up to 10 headers, 10 cookies and 10 query strings.</p>
+        <p>The managed CachingOptimized policy keeps all query strings out of the cache key. Without an origin request policy that adds them, your origin never sees <code>?page=2</code>.</p>
+
+        <h3 id="cf-host">The Host header</h3>
+        <p class="rule-ids">Rules H1, H2, O4, O7</p>
+        <p>If <code>Host</code> isn't forwarded, CloudFront sets it to the origin's domain name. You can't cache based on <code>Host</code> for S3 origins. API Gateway, Lambda function URL and Lambda Web Function origins expect <code>Host</code> to be their own domain, and AWS says forwarding the viewer's <code>Host</code> "can prevent them from working". That's why the managed AllViewerExceptHostHeader policy exists: it forwards all viewer headers except <code>Host</code>, and CloudFront adds a new one with the origin's domain.</p>
+        <p>S3 REST endpoints also find the bucket by <code>Host</code>, so the tester warns when the viewer's <code>Host</code> reaches an S3 origin. That warning is marked Inferred.</p>
+
+        <h3 id="cf-lambda">Lambda function URLs, OAC and x-amz-content-sha256</h3>
+        <p class="rule-ids">Rules O1 to O3, O5, H13, H14</p>
+        <p>For OAC in front of a Lambda function URL, the function URL's auth type must be <code>AWS_IAM</code>. For <code>PUT</code> and <code>POST</code>, the viewer must compute the SHA256 of the body and send it in <code>x-amz-content-sha256</code>, because Lambda doesn't accept unsigned payloads. Without it, the request fails.</p>
+        <p>You can't fix that in a policy. Creating an origin request policy that lists <code>x-amz-content-sha256</code> fails with "The parameter Headers contains x-amz-content-sha256 that is not allowed". AWS docs don't list this, but it has been observed, so the tester treats it as an error and warns about other <code>X-Amz-*</code> names. The hash has to come from the client.</p>
+        <p>Lambda Web Function origins are different: they need an origin request policy without <code>Host</code> (otherwise 404), support only the <code>always-amz-auth</code> signing behavior, and sign bodies as <code>UNSIGNED-PAYLOAD</code>, so viewers don't need the hash there.</p>
+
+        <h3 id="cf-authorization">Authorization</h3>
+        <p class="rule-ids">Rules H5 to H8</p>
+        <p>If you don't configure it, CloudFront removes <code>Authorization</code> from GET and HEAD requests, and from OPTIONS when OPTIONS responses are cached. It keeps it for DELETE, PATCH, POST and PUT. To forward it, put it in the cache policy, add it by name in an origin request policy, or forward all viewer headers. If it's forwarded but not in the cache key, CloudFront can serve the same cached response to authorized and unauthorized viewers.</p>
+        <p>Older versions of AWS's page said you couldn't add <code>Authorization</code> individually in an origin request policy. The current page allows it. With OAC set to "Do not override authorization header", the viewer's <code>Authorization</code> must be in the cache policy of every behavior using that origin. With the recommended "Sign requests" setting, CloudFront signs every origin request itself.</p>
+
+        <h3 id="cf-headers">Headers CloudFront adds or refuses</h3>
+        <p class="rule-ids">Rules H3, H4, H9 to H12</p>
+        <p>CloudFront always adds <code>X-Amz-Cf-Id</code> and adds or appends <code>X-Forwarded-For</code>. If <code>User-Agent</code> isn't forwarded, it becomes <code>Amazon CloudFront</code>. It can also add CloudFront headers for device type, viewer location, header order and TLS details. <code>CloudFront-Viewer-Address</code>, <code>-ASN</code>, <code>-ISP</code> and the TLS headers can go only in an origin request policy, not a cache policy.</p>
+        <p>You can't cache on <code>Cache-Control</code>, <code>Connection</code>, <code>Content-Length</code>, <code>Cookie</code>, <code>Max-Forwards</code>, <code>Pragma</code>, the <code>Proxy-*</code> headers, <code>Request-Range</code>, <code>TE</code>, <code>Trailer</code>, <code>Transfer-Encoding</code>, <code>Upgrade</code>, <code>X-Amz-Cf-Id</code>, <code>X-Edge-*</code>, <code>X-Forwarded-Proto</code> or <code>X-Real-IP</code>.</p>
+
+        <h3 id="cf-s3">S3 origins</h3>
+        <p class="rule-ids">Rules O6, O8, O9</p>
+        <p>OAC works with a regular S3 bucket endpoint, not a website endpoint; website endpoints are custom origins. OAC supports SSE-KMS and <code>PUT</code> and <code>DELETE</code>. S3 doesn't process cookies, so forwarding them only lowers the cache hit ratio. The managed AllViewer, AllViewerAndCloudFrontHeaders-2022-06, AllViewerExceptHostHeader and Elemental-MediaTailor-PersonalizedManifests policies don't forward <code>response-content-type</code>, <code>response-content-disposition</code> or <code>response-content-encoding</code> to S3.</p>
+
+        <h3 id="cf-legacy">Legacy cache settings</h3>
+        <p class="rule-ids">Rule L1</p>
+        <p>A behavior can still use legacy settings (<code>ForwardedValues</code> and TTLs on the behavior) instead of policies. AWS recommends cache and origin request policies. The tester doesn't model legacy behaviors; it labels them when you load a distribution config.</p>
+
+        <h3 id="cf-managed">AWS managed policies</h3>
+        <!--@render cf-managed-tables-->
+
+        <h3 id="cf-sources">Sources</h3>
+        <ul class="sources">
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html">Cache behavior settings: path pattern, path normalization</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html">Understand cache policies</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html">Control origin requests with a policy</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.html">How origin request policies and cache policies work together</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-request-understand-origin-request-policy.html">Understand origin request policies</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html">Use managed cache policies</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html">Use managed origin request policies</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html">Request and response behavior for custom origins</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html">Add custom headers to origin requests</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-cloudfront-headers.html">Add CloudFront request headers</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html">Restrict access to a Lambda function URL origin</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda-web.html">Restrict access to a Lambda Web Function origin</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html">Restrict access to an Amazon S3 origin</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorS3Origin.html">Request and response behavior for Amazon S3 origins</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html">Quotas</a></li>
+          <li><a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_OriginRequestPolicyHeadersConfig.html">API reference: OriginRequestPolicyHeadersConfig</a></li>
+          <li><a href="https://github.com/awsdocs/amazon-cloudfront-developer-guide/blob/main/doc_source/add-origin-custom-headers.md">Archived copy of the custom headers page (older Authorization wording)</a> <span class="third">archive</span></li>
+        </ul>
+        <p>Found something wrong or out of date? Write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "cloud-tools",
+  "private": true,
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "check": "npm run check --workspace web",
+    "build": "npm run build --workspace web"
+  }
+}
