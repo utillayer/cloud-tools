@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/github-oidc-aws/">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/tools/github-oidc-aws/page.ts"></script>
@@ -28,12 +28,15 @@
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> GitHub Actions OIDC</p>
       <h1>Fix <span class="h1-err">"Not authorized to perform sts:AssumeRoleWithWebIdentity"</span> in GitHub Actions</h1>
       <p class="lead">This error almost always means your role's trust policy doesn't match the <code>sub</code> claim GitHub sends. Since July 15, 2026, new repositories send an immutable subject with numeric IDs, like <code>repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code>, and a <code>token.actions.githubusercontent.com:sub</code> condition written for the old format won't match it.</p>
-      <nav class="jump" aria-label="On this page">
-        <a href="#generate">Generate a trust policy</a>
-        <a href="#check">Check why AWS refuses</a>
-        <a href="#explainer">What changed</a>
-      </nav>
     </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#generate">Generate a trust policy</a></li>
+        <li><a href="#check">Check why AWS refuses</a></li>
+        <li><a href="#explainer">What changed</a></li>
+      </ol>
+    </nav>
 
     <noscript>
       <div class="callout callout-warn"><p>The generator and checker need JavaScript. The rest of the page, including example output and the full explanation, works without it.</p></div>

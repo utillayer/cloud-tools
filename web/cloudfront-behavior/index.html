@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/cloudfront-behavior/">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/tools/cloudfront-behavior/page.ts"></script>
@@ -28,12 +28,15 @@
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> CloudFront behaviors</p>
       <h1>CloudFront path pattern not matching? Test behavior order and what reaches your origin</h1>
       <p class="lead">CloudFront uses the first cache behavior whose path pattern matches, in order, so a broad pattern above a narrow one silently wins. List your behaviors and test real paths below. Then check what your cache and origin request policies send: forwarding the viewer's <code>Host</code> to S3 or a Lambda function URL, <code>x-amz-content-sha256</code> in an origin request policy, and a 403 from a Lambda function URL with OAC are the usual traps.</p>
-      <nav class="jump" aria-label="On this page">
-        <a href="#paths">Test path matching</a>
-        <a href="#origin">Check what reaches the origin</a>
-        <a href="#cf-paths">How matching works</a>
-      </nav>
     </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#paths">Test path matching</a></li>
+        <li><a href="#origin">Check what reaches the origin</a></li>
+        <li><a href="#cf-paths">How matching works</a></li>
+      </ol>
+    </nav>
 
     <noscript>
       <div class="callout callout-warn"><p>The tester needs JavaScript. The worked examples below and the explanations work without it.</p></div>

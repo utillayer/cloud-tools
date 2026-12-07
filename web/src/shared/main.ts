@@ -1,6 +1,9 @@
-// Shared browser code for every page: copy buttons and the live region.
+// Shared browser code for every page: copy buttons, the live region and the section nav.
+
+import { wireSubnav } from "./subnav.ts";
 
 document.documentElement.classList.add("js");
+wireSubnav();
 
 let live: HTMLElement | null = null;
 

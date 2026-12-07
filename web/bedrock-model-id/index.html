@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/bedrock-model-id/">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/tools/bedrock-model-id/page.ts"></script>
@@ -28,12 +28,15 @@
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> Bedrock model IDs</p>
       <h1>Fix <span class="h1-err">"Invocation of model ID ... with on-demand throughput isn't supported"</span> in Amazon Bedrock</h1>
       <p class="lead">Bedrock wants an inference profile ID, not the bare model ID, for most newer models. Paste the model ID, the <code>us.</code>, <code>eu.</code>, <code>apac.</code> or <code>global.</code> profile ID, an ARN, or the whole error, including "The provided model identifier is invalid" and <code>AccessDeniedException</code> on <code>bedrock:InvokeModel</code>. You'll get the ID that works from your Region, where the request can run, and the IAM policy for it.</p>
-      <nav class="jump" aria-label="On this page">
-        <a href="#resolve">Resolve an ID</a>
-        <a href="#ids">Model ID vs inference profile</a>
-        <a href="#errors">Error messages</a>
-      </nav>
     </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#resolve">Resolve an ID</a></li>
+        <li><a href="#ids">Model ID vs inference profile</a></li>
+        <li><a href="#errors">Error messages</a></li>
+      </ol>
+    </nav>
 
     <noscript>
       <div class="callout callout-warn"><p>The resolver needs JavaScript. The worked example below and the explanations work without it.</p></div>

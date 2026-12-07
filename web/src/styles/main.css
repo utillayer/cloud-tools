@@ -1,6 +1,9 @@
 /* Cloud tools stylesheet.
-   Tokens: one cobalt accent, cool neutrals, system light/dark.
-   Shape rule: controls and code blocks 6px, panels and cards 10px, tags full pill. */
+   Tokens come from tokens.css, an exact copy of brand/tokens.css shared with utillayer.com.
+   Do not edit tokens.css here: change brand/tokens.css and copy it.
+   Shape rule (design-system.md): controls and code blocks 6px, panels 12px, buttons, chips and tags pill. */
+
+@import "./tokens.css";
 
 @font-face {
   font-family: "Geist";
@@ -17,70 +20,16 @@
   src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
 }
 
+/* Product-local values derived from the shared tokens (not new brand colors). */
 :root {
-  color-scheme: light dark;
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eff1f4;
-  --text: #12151a;
-  --text-2: #444b57;
-  --text-3: #596170;
-  --border: #dde1e7;
-  --border-strong: #b9c0cb;
-  --accent: #1d44c4;
-  --accent-hover: #17369d;
-  --accent-text: #ffffff;
-  --accent-weak: #e9eefc;
-  --focus: #1d44c4;
-  --code-bg: #f2f4f7;
-  --code-text: #1b2230;
-  --ok: #136a2d;
-  --ok-bg: #e8f4eb;
-  --ok-border: #a9d5b5;
-  --bad: #b02a1f;
-  --bad-bg: #fcecea;
-  --bad-border: #efb3ad;
-  --warn: #7f4d00;
-  --warn-bg: #fdf4e3;
-  --warn-border: #ebc98b;
-  --shadow: 0 1px 2px rgb(24 35 60 / 0.05), 0 4px 16px rgb(24 35 60 / 0.05);
-
-  --r-control: 6px;
-  --r-panel: 10px;
-  --wrap: 1200px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1015;
-    --surface: #141920;
-    --surface-2: #1a2029;
-    --text: #e7eaef;
-    --text-2: #b0b8c4;
-    --text-3: #949dab;
-    --border: #252c36;
-    --border-strong: #3a4350;
-    --accent: #8fa9ff;
-    --accent-hover: #b0c3ff;
-    --accent-text: #0d1015;
-    --accent-weak: #1a2342;
-    --focus: #8fa9ff;
-    --code-bg: #10141a;
-    --code-text: #dfe4ec;
-    --ok: #74d18f;
-    --ok-bg: #11241a;
-    --ok-border: #24553a;
-    --bad: #ff958b;
-    --bad-bg: #2c1513;
-    --bad-border: #6a2c27;
-    --warn: #f2b85e;
-    --warn-bg: #271d0d;
-    --warn-border: #5e4519;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.25);
-  }
+  /* Form control borders need 3:1 against the panel (WCAG 1.4.11); --color-rule-strong is decorative. */
+  --control-border: color-mix(in srgb, var(--color-ink-3) 75%, var(--color-surface));
+  --code-bg: var(--color-surface);
+  --code-text: var(--color-ink);
+  --inline-code-bg: color-mix(in srgb, var(--color-surface-sunk) 70%, transparent);
+  --subnav-h: 3.25rem;
+  --z-subnav: 20;
+  --z-skip: 30;
 }
 
 *,
@@ -103,8 +52,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
@@ -126,17 +75,17 @@ svg {
 }
 
 a {
-  color: var(--accent);
+  color: var(--color-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 a:hover {
-  color: var(--accent-hover);
+  color: var(--color-accent-hover);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -166,7 +115,7 @@ pre {
 
 :not(pre) > code {
   background: var(--code-bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-rule);
   border-radius: 4px;
   padding: 0.05em 0.35em;
   overflow-wrap: anywhere;
@@ -174,12 +123,12 @@ pre {
 }
 
 kbd {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--color-rule-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
   padding: 0 0.35em;
   font-size: 0.78em;
-  background: var(--surface);
+  background: var(--color-surface);
 }
 
 .sr-only {
@@ -196,7 +145,7 @@ kbd {
 
 .wrap {
   width: 100%;
-  max-width: var(--wrap);
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -221,11 +170,11 @@ html:not(.js) .copy {
   left: 1rem;
   top: -3rem;
   z-index: 10;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--color-surface);
+  color: var(--color-ink);
   padding: 0.5rem 0.9rem;
-  border-radius: var(--r-control);
-  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-rule-strong);
 }
 .skip:focus {
   top: 0.75rem;
@@ -234,8 +183,8 @@ html:not(.js) .copy {
 /* ------------------------------------------------------------------ Header */
 
 .site-header {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-page);
 }
 .site-header-inner {
   display: flex;
@@ -254,7 +203,7 @@ html:not(.js) .copy {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text);
+  color: var(--color-ink);
   text-decoration: none;
   font-weight: 640;
   letter-spacing: -0.01em;
@@ -265,15 +214,15 @@ html:not(.js) .copy {
   border-radius: 5px;
 }
 .brand-name:hover {
-  color: var(--text);
+  color: var(--color-ink);
 }
 .brand-by {
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   text-decoration: none;
 }
 .brand-by:hover {
-  color: var(--accent);
+  color: var(--color-accent);
   text-decoration: underline;
 }
 .nav {
@@ -286,17 +235,17 @@ html:not(.js) .copy {
 .nav a {
   display: block;
   padding: 0.4rem 0.7rem;
-  border-radius: var(--r-control);
-  color: var(--text-2);
+  border-radius: var(--radius-control);
+  color: var(--color-ink-2);
   text-decoration: none;
   font-size: 0.92rem;
 }
 .nav a:hover {
-  color: var(--text);
-  background: var(--surface-2);
+  color: var(--color-ink);
+  background: var(--color-surface-sunk);
 }
 .nav a[aria-current="page"] {
-  color: var(--text);
+  color: var(--color-ink);
   font-weight: 560;
 }
 @media (max-width: 479px) {
@@ -311,10 +260,10 @@ html:not(.js) .copy {
 /* ------------------------------------------------------------------ Footer */
 
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   margin-top: 5rem;
   padding: 2rem 0 2.5rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.9rem;
 }
 .site-footer-inner {
@@ -335,10 +284,10 @@ html:not(.js) .copy {
   padding: 0;
 }
 .site-footer a {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .site-footer a:hover {
-  color: var(--accent);
+  color: var(--color-accent);
 }
 
 /* ------------------------------------------------------------------ Page heads */
@@ -353,21 +302,21 @@ html:not(.js) .copy {
   line-height: 1.15;
 }
 .h1-err {
-  color: var(--text);
+  color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 .crumb {
   font-size: 0.875rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   margin-bottom: 1rem;
 }
 .crumb a {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .lead {
   margin-top: 1.1rem;
   font-size: 1.075rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   max-width: 68ch;
   line-height: 1.65;
 }
@@ -382,16 +331,16 @@ html:not(.js) .copy {
   align-items: center;
   min-height: 2.25rem;
   padding: 0.35rem 0.85rem;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--color-rule-strong);
   border-radius: 999px;
-  color: var(--text);
+  color: var(--color-ink);
   text-decoration: none;
   font-size: 0.9rem;
-  background: var(--surface);
+  background: var(--color-surface);
 }
 .jump a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 /* ------------------------------------------------------------------ Sections */
@@ -399,7 +348,7 @@ html:not(.js) .copy {
 .tool-section {
   padding-top: 2.5rem;
   margin-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 .section-head {
   margin-bottom: 1.5rem;
@@ -410,14 +359,14 @@ html:not(.js) .copy {
 }
 .section-head p {
   margin-top: 0.5rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  box-shadow: var(--shadow);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-1);
 }
 
 .gen-grid,
@@ -450,7 +399,7 @@ fieldset {
   min-width: 0;
 }
 fieldset + fieldset {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 legend {
   font-weight: 620;
@@ -478,11 +427,11 @@ legend + * {
 label {
   font-size: 0.88rem;
   font-weight: 540;
-  color: var(--text);
+  color: var(--color-ink);
 }
 .opt {
   font-weight: 400;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.82rem;
 }
 
@@ -491,10 +440,10 @@ select,
 textarea {
   font: inherit;
   font-size: 0.92rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-control);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.65rem;
   width: 100%;
   min-height: 2.5rem;
@@ -515,40 +464,40 @@ textarea {
 }
 input::placeholder,
 textarea::placeholder {
-  color: var(--text-3);
+  color: var(--color-ink-3);
   opacity: 1;
 }
 input[type="text"]:hover,
 select:hover,
 textarea:hover {
-  border-color: var(--text-3);
+  border-color: var(--color-ink-3);
 }
 input[type="text"]:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
-  border-color: var(--focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 input[disabled] {
-  background: var(--surface-2);
-  color: var(--text-3);
+  background: var(--color-surface-sunk);
+  color: var(--color-ink-3);
   border-style: dashed;
 }
 [aria-invalid="true"] {
-  border-color: var(--bad) !important;
+  border-color: var(--color-error-text) !important;
 }
 select {
   appearance: none;
   padding-right: 2rem;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-3) 50%), linear-gradient(135deg, var(--color-ink-3) 50%, transparent 50%);
   background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
 }
 
 .field-error {
-  color: var(--bad);
+  color: var(--color-error-text);
   font-size: 0.84rem;
   line-height: 1.4;
 }
@@ -557,7 +506,7 @@ select {
 }
 .hint {
   font-size: 0.84rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   line-height: 1.5;
 }
 .hint code {
@@ -565,7 +514,7 @@ select {
 }
 .fine {
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   line-height: 1.5;
 }
 
@@ -585,13 +534,13 @@ select {
   display: none;
 }
 .fetch-status[data-state="error"] {
-  color: var(--bad);
+  color: var(--color-error-text);
 }
 .fetch-status[data-state="ok"] {
-  color: var(--ok);
+  color: var(--color-ok-text);
 }
 .fetch-status[data-state="busy"] {
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 
 .rows {
@@ -627,8 +576,8 @@ select {
 
 .segmented {
   display: inline-flex;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-control);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
   overflow: hidden;
   margin-bottom: 0.6rem;
 }
@@ -640,11 +589,11 @@ select {
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   min-height: 2.4rem;
 }
 .segmented label + label {
-  border-left: 1px solid var(--border-strong);
+  border-left: 1px solid var(--color-rule-strong);
 }
 .segmented input {
   position: absolute;
@@ -654,13 +603,13 @@ select {
   cursor: pointer;
 }
 .segmented label:has(input:checked) {
-  background: var(--accent-weak);
-  color: var(--text);
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--accent);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 .segmented label:has(input:focus-visible) {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
@@ -676,7 +625,7 @@ select {
   width: 1.05rem;
   height: 1.05rem;
   margin: 0.15rem 0 0;
-  accent-color: var(--accent);
+  accent-color: var(--color-accent);
   flex: none;
 }
 
@@ -689,7 +638,7 @@ select {
 }
 .kbd-hint {
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 @media (hover: none) {
   .kbd-hint {
@@ -703,9 +652,9 @@ select {
   gap: 0.25rem 0.8rem;
   margin-top: 1.1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   font-size: 0.88rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 
 /* ------------------------------------------------------------------ Buttons */
@@ -720,17 +669,17 @@ select {
   gap: 0.4rem;
   min-height: 2.5rem;
   padding: 0.45rem 1rem;
-  border-radius: var(--r-control);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-rule-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
 }
 .btn:hover {
-  background: var(--surface-2);
-  border-color: var(--text-3);
+  background: var(--color-surface-sunk);
+  border-color: var(--color-ink-3);
 }
 .btn:active {
   transform: translateY(1px);
@@ -740,13 +689,13 @@ select {
   cursor: progress;
 }
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 .btn-quiet {
   background: transparent;
@@ -754,24 +703,24 @@ select {
 .btn-icon {
   font: inherit;
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--r-control);
+  border-radius: var(--radius-control);
   min-height: 2.5rem;
   padding: 0 0.55rem;
   cursor: pointer;
 }
 .btn-icon:hover {
-  color: var(--bad);
-  border-color: var(--border);
+  color: var(--color-error-text);
+  border-color: var(--color-rule);
 }
 .link-btn {
   font: inherit;
   background: none;
   border: 0;
   padding: 0.15rem 0;
-  color: var(--accent);
+  color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
@@ -779,7 +728,7 @@ select {
   text-align: left;
 }
 .link-btn:hover {
-  color: var(--accent-hover);
+  color: var(--color-accent-hover);
   text-decoration-thickness: 2px;
 }
 
@@ -787,8 +736,8 @@ select {
 
 .code {
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-control);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
   background: var(--code-bg);
   overflow: hidden;
   min-width: 0;
@@ -802,14 +751,14 @@ select {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.3rem 0.4rem 0.3rem 0.85rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface);
   min-height: 2.5rem;
 }
 .code-label {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -832,20 +781,20 @@ select {
 }
 .code-note {
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   padding: 0.55rem 0.85rem;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-surface);
 }
 
 .copy {
   font: inherit;
   font-size: 0.8rem;
   font-weight: 560;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--r-control);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
   padding: 0.25rem 0.7rem;
   min-height: 2rem;
   min-width: 4.6rem;
@@ -854,14 +803,14 @@ select {
   transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 .copy:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-  background: var(--surface-2);
+  color: var(--color-ink);
+  border-color: var(--color-rule-strong);
+  background: var(--color-surface-sunk);
 }
 .copy.is-copied {
-  color: var(--ok);
-  border-color: var(--ok-border);
-  background: var(--ok-bg);
+  color: var(--color-ok-text);
+  border-color: var(--color-ok-border);
+  background: var(--color-ok-bg);
 }
 .copy-sm {
   min-height: 1.85rem;
@@ -889,9 +838,9 @@ select {
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
   overflow: hidden;
 }
 .subject {
@@ -900,7 +849,7 @@ select {
   gap: 0.4rem;
 }
 .subject + .subject {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 .subject-meta {
   display: flex;
@@ -908,7 +857,7 @@ select {
   align-items: center;
   gap: 0.35rem 0.6rem;
   font-size: 0.82rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 .subject-meta .copy {
   margin-left: auto;
@@ -917,7 +866,7 @@ select {
   font-size: 0.92em;
 }
 .subject-note {
-  color: var(--warn);
+  color: var(--color-warning-text);
   font-size: 0.8rem;
 }
 .subject-note::before {
@@ -932,7 +881,7 @@ code.subject-value {
   font-size: 0.85rem;
   line-height: 1.55;
   word-break: break-all;
-  color: var(--text);
+  color: var(--color-ink);
 }
 .tag {
   display: inline-flex;
@@ -941,9 +890,9 @@ code.subject-value {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
-  background: var(--surface-2);
-  color: var(--text-2);
-  border: 1px solid var(--border);
+  background: var(--color-surface-sunk);
+  color: var(--color-ink-2);
+  border: 1px solid var(--color-rule);
   white-space: nowrap;
 }
 .out-block .fine {
@@ -956,7 +905,7 @@ code.subject-value {
 .js .tablist {
   display: flex;
   gap: 0.15rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-rule);
   margin-bottom: 0.85rem;
   overflow-x: auto;
   scrollbar-width: none;
@@ -965,7 +914,7 @@ code.subject-value {
   font: inherit;
   font-size: 0.9rem;
   font-weight: 540;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -976,11 +925,11 @@ code.subject-value {
   min-height: 2.6rem;
 }
 .tablist [role="tab"]:hover {
-  color: var(--text);
+  color: var(--color-ink);
 }
 .tablist [role="tab"][aria-selected="true"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
   font-weight: 620;
 }
 .tablist [role="tab"]:focus-visible {
@@ -1002,37 +951,37 @@ code.subject-value {
 /* ------------------------------------------------------------------ Callouts, states */
 
 .callout {
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-rule);
   border-left-width: 3px;
-  border-radius: var(--r-control);
+  border-radius: var(--radius-control);
   padding: 0.7rem 0.9rem;
   font-size: 0.9rem;
-  background: var(--surface);
+  background: var(--color-surface);
 }
 .callout-warn {
-  border-color: var(--warn-border);
-  border-left-color: var(--warn);
-  background: var(--warn-bg);
+  border-color: var(--color-warning-border);
+  border-left-color: var(--color-warning-text);
+  background: var(--color-warning-bg);
 }
 .callout-bad {
-  border-color: var(--bad-border);
-  border-left-color: var(--bad);
-  background: var(--bad-bg);
+  border-color: var(--color-error-border);
+  border-left-color: var(--color-error-text);
+  background: var(--color-error-bg);
 }
 main noscript .callout {
   margin: 0 0 1.5rem;
 }
 
 .empty {
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-panel);
+  border: 1px dashed var(--color-rule-strong);
+  border-radius: var(--radius-panel);
   padding: 2rem 1.5rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.92rem;
   max-width: 100%;
 }
 .empty-title {
-  color: var(--text);
+  color: var(--color-ink);
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
@@ -1049,9 +998,9 @@ main noscript .callout {
   outline: none;
 }
 .verdict {
-  border-radius: var(--r-panel);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.15rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-rule);
   border-left-width: 4px;
 }
 .verdict-title {
@@ -1061,28 +1010,28 @@ main noscript .callout {
   margin-bottom: 0.15rem;
 }
 .verdict-allowed {
-  background: var(--ok-bg);
-  border-color: var(--ok-border);
-  border-left-color: var(--ok);
+  background: var(--color-ok-bg);
+  border-color: var(--color-ok-border);
+  border-left-color: var(--color-ok-text);
 }
 .verdict-allowed .verdict-title {
-  color: var(--ok);
+  color: var(--color-ok-text);
 }
 .verdict-refused {
-  background: var(--bad-bg);
-  border-color: var(--bad-border);
-  border-left-color: var(--bad);
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  border-left-color: var(--color-error-text);
 }
 .verdict-refused .verdict-title {
-  color: var(--bad);
+  color: var(--color-error-text);
 }
 .verdict-unknown {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  border-left-color: var(--warn);
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  border-left-color: var(--color-warning-text);
 }
 .verdict-unknown .verdict-title {
-  color: var(--warn);
+  color: var(--color-warning-text);
 }
 
 .diags {
@@ -1093,9 +1042,9 @@ main noscript .callout {
   margin-bottom: 0;
 }
 .diag {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
   padding: 0.95rem 1rem 1rem;
   display: grid;
   gap: 0.6rem;
@@ -1120,24 +1069,24 @@ main noscript .callout {
 }
 .diag-error .diag-title::before {
   content: "Fix";
-  color: var(--bad);
-  background: var(--bad-bg);
-  border: 1px solid var(--bad-border);
+  color: var(--color-error-text);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
 }
 .diag-warning .diag-title::before {
   content: "Warning";
-  color: var(--warn);
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
 }
 .diag-info .diag-title::before {
   content: "Note";
-  color: var(--text-2);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  color: var(--color-ink-2);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-rule);
 }
 .diag p {
-  color: var(--text-2);
+  color: var(--color-ink-2);
   line-height: 1.6;
 }
 .diag .code + .code {
@@ -1152,9 +1101,9 @@ main noscript .callout {
   margin-bottom: 0;
 }
 .stmt {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
   font-size: 0.9rem;
 }
 .stmt summary {
@@ -1165,7 +1114,7 @@ main noscript .callout {
   padding: 0.7rem 0.9rem;
   cursor: pointer;
   list-style: none;
-  border-radius: var(--r-panel);
+  border-radius: var(--radius-panel);
 }
 .stmt summary::-webkit-details-marker {
   display: none;
@@ -1174,8 +1123,8 @@ main noscript .callout {
   content: "";
   width: 0.45rem;
   height: 0.45rem;
-  border-right: 2px solid var(--text-3);
-  border-bottom: 2px solid var(--text-3);
+  border-right: 2px solid var(--color-ink-3);
+  border-bottom: 2px solid var(--color-ink-3);
   transform: rotate(-45deg);
   margin-right: 0.15rem;
   flex: none;
@@ -1194,14 +1143,14 @@ main noscript .callout {
 .stmt-effect {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 .stmt summary .tri {
   margin-left: auto;
 }
 .stmt-summary {
   padding: 0 0.9rem 0.6rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .checks,
 .conds {
@@ -1216,14 +1165,14 @@ main noscript .callout {
   grid-template-columns: 5.6rem minmax(0, 1fr);
   gap: 0.6rem;
   align-items: baseline;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .checks strong {
-  color: var(--text);
+  color: var(--color-ink);
   font-weight: 600;
 }
 .cond {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   padding-top: 0.6rem;
   display: grid;
   grid-template-columns: 5.6rem minmax(0, 1fr);
@@ -1237,7 +1186,7 @@ main noscript .callout {
   grid-row: 1;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 .cond-head .tri {
   grid-column: 1;
@@ -1248,7 +1197,7 @@ main noscript .callout {
   grid-column: 2;
   display: grid;
   gap: 0.3rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   min-width: 0;
 }
 .cond-values {
@@ -1273,19 +1222,19 @@ main noscript .callout {
   justify-self: start;
 }
 .tri-yes {
-  color: var(--ok);
-  background: var(--ok-bg);
-  border-color: var(--ok-border);
+  color: var(--color-ok-text);
+  background: var(--color-ok-bg);
+  border-color: var(--color-ok-border);
 }
 .tri-no {
-  color: var(--bad);
-  background: var(--bad-bg);
-  border-color: var(--bad-border);
+  color: var(--color-error-text);
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
 }
 .tri-unknown {
-  color: var(--warn);
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
 }
 
 /* ------------------------------------------------------------------ Explainer */
@@ -1293,7 +1242,7 @@ main noscript .callout {
 .explainer {
   margin-top: 4rem;
   padding-top: 3rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   display: grid;
   gap: 2rem;
   grid-template-columns: minmax(0, 1fr);
@@ -1312,7 +1261,7 @@ main noscript .callout {
 .toc-title {
   font-size: 0.82rem;
   font-weight: 620;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   margin-bottom: 0.6rem;
 }
 .toc ol {
@@ -1321,20 +1270,20 @@ main noscript .callout {
   padding: 0;
   display: grid;
   gap: 0.1rem;
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--color-rule);
 }
 .toc a {
   display: block;
   padding: 0.3rem 0 0.3rem 0.9rem;
   margin-left: -1px;
   border-left: 1px solid transparent;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   text-decoration: none;
   font-size: 0.9rem;
 }
 .toc a:hover {
-  color: var(--accent);
-  border-left-color: var(--accent);
+  color: var(--color-accent);
+  border-left-color: var(--color-accent);
 }
 @media (max-width: 1023px) {
   .toc {
@@ -1365,7 +1314,7 @@ main noscript .callout {
 .prose p,
 .prose ul {
   margin: 0 0 1rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .prose ul {
   padding-left: 1.2rem;
@@ -1374,30 +1323,30 @@ main noscript .callout {
   margin-bottom: 0.4rem;
 }
 .prose li::marker {
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 .prose .code {
   margin: 0.25rem 0 1.25rem;
 }
 .sub-example {
   padding: 0.85rem 1rem;
-  border-radius: var(--r-control);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
 }
 .sub-example code {
   background: none !important;
   border: 0 !important;
   padding: 0 !important;
   font-size: 0.9rem;
-  color: var(--text) !important;
+  color: var(--color-ink) !important;
 }
 .sources li {
   overflow-wrap: anywhere;
 }
 .third {
   font-size: 0.8rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   margin-left: 0.25rem;
 }
 .third::before {
@@ -1433,16 +1382,16 @@ main noscript .callout {
   display: grid;
   gap: 0.6rem;
   padding: 1.6rem 1.6rem 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  box-shadow: var(--shadow);
-  color: var(--text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-1);
+  color: var(--color-ink);
   text-decoration: none;
   transition: border-color 150ms ease, transform 150ms ease;
 }
 .tool-card a:hover {
-  border-color: var(--accent);
+  border-color: var(--color-accent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .tool-card a:hover {
@@ -1478,9 +1427,9 @@ main noscript .callout {
   display: inline-block;
   font-size: 0.85rem !important;
   padding: 0.35rem 0.7rem !important;
-  color: var(--bad) !important;
-  background: var(--bad-bg) !important;
-  border-color: var(--bad-border) !important;
+  color: var(--color-error-text) !important;
+  background: var(--color-error-bg) !important;
+  border-color: var(--color-error-border) !important;
   overflow-wrap: anywhere;
 }
 .tool-card .tool-name {
@@ -1490,7 +1439,7 @@ main noscript .callout {
   margin-top: 0.4rem;
 }
 .tool-card .tool-summary {
-  color: var(--text-2);
+  color: var(--color-ink-2);
   max-width: 58ch;
 }
 .tool-go {
@@ -1499,9 +1448,9 @@ main noscript .callout {
   gap: 0.4rem;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--accent-text);
-  background: var(--accent);
-  border-radius: var(--r-control);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-control);
   padding: 0.6rem 1.1rem;
   justify-self: start;
   margin-top: 0.5rem;
@@ -1511,7 +1460,7 @@ main noscript .callout {
   content: "\2192";
 }
 .tool-card a:hover .tool-go {
-  background: var(--accent-hover);
+  background: var(--color-accent-hover);
 }
 .tool-soon-list {
   list-style: none;
@@ -1531,14 +1480,14 @@ main noscript .callout {
   gap: 0.3rem;
   align-content: start;
   padding: 1.1rem 1.25rem;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-panel);
+  border: 1px dashed var(--color-rule-strong);
+  border-radius: var(--radius-panel);
 }
 .tool-soon .tool-name {
   font-weight: 620;
 }
 .tool-soon .tool-summary {
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.92rem;
 }
 .tool-soon .tag {
@@ -1548,7 +1497,7 @@ main noscript .callout {
 .home-note {
   margin-top: 4rem;
   padding-top: 2.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   display: grid;
   gap: 1rem 4rem;
   grid-template-columns: minmax(0, 1fr);
@@ -1564,7 +1513,7 @@ main noscript .callout {
 .home-note-body {
   display: grid;
   gap: 0.9rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   max-width: 64ch;
 }
 
@@ -1606,11 +1555,11 @@ main noscript .callout {
 /* ------------------------------------------------------------------ Shared result pieces (tools 2 and 3) */
 
 .muted {
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.88em;
 }
 .muted-link {
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.86rem;
 }
 code.wrap-any,
@@ -1635,36 +1584,36 @@ textarea.textarea-wrap {
   gap: 0.75rem;
   align-items: baseline;
   padding: 0.7rem 0.85rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-rule);
   border-left-width: 3px;
-  border-radius: var(--r-control);
-  background: var(--surface);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
   font-size: 0.9rem;
 }
 .note p {
-  color: var(--text-2);
+  color: var(--color-ink-2);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .note-level {
   font-size: 0.74rem;
   font-weight: 650;
-  color: var(--text-3);
+  color: var(--color-ink-3);
 }
 .note-bad {
-  border-left-color: var(--bad);
+  border-left-color: var(--color-error-text);
 }
 .note-bad .note-level {
-  color: var(--bad);
+  color: var(--color-error-text);
 }
 .note-warn {
-  border-left-color: var(--warn);
+  border-left-color: var(--color-warning-text);
 }
 .note-warn .note-level {
-  color: var(--warn);
+  color: var(--color-warning-text);
 }
 .note-info {
-  border-left-color: var(--border-strong);
+  border-left-color: var(--color-rule-strong);
 }
 .notes-compact .note {
   padding: 0.5rem 0.75rem;
@@ -1688,30 +1637,30 @@ textarea.textarea-wrap {
   line-height: 1.5;
   padding: 0 0.4rem;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--text-3);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink-3);
   text-decoration: none;
   white-space: nowrap;
 }
 a.fact:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 .inferred {
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0 0.4rem;
   border-radius: 999px;
-  border: 1px dashed var(--warn-border);
-  color: var(--warn);
+  border: 1px dashed var(--color-warning-border);
+  color: var(--color-warning-text);
   white-space: nowrap;
 }
 
 .facts-list {
   margin: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
   overflow: hidden;
 }
 .facts-list > div {
@@ -1721,12 +1670,12 @@ a.fact:hover {
   padding: 0.75rem 1rem;
 }
 .facts-list > div + div {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 .facts-list dt {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .facts-list dd {
   margin: 0;
@@ -1755,7 +1704,7 @@ a.fact:hover {
   background: none !important;
   border: 0 !important;
   padding: 0.15rem 0 0 !important;
-  color: var(--text) !important;
+  color: var(--color-ink) !important;
 }
 .region-list code {
   margin: 0 0.1rem 0.2rem 0;
@@ -1771,9 +1720,9 @@ a.fact:hover {
 }
 .chip {
   font: inherit;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  border-radius: var(--r-control);
+  border: 1px solid var(--color-rule-strong);
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
   padding: 0.35rem 0.6rem;
   min-height: 2.25rem;
   cursor: pointer;
@@ -1781,7 +1730,7 @@ a.fact:hover {
   max-width: 100%;
 }
 .chip:hover {
-  border-color: var(--accent);
+  border-color: var(--color-accent);
 }
 .chip code {
   background: none !important;
@@ -1793,9 +1742,9 @@ a.fact:hover {
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
 }
 .options li {
   display: grid;
@@ -1804,7 +1753,7 @@ a.fact:hover {
   font-size: 0.9rem;
 }
 .options li + li {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 .options li > code {
   justify-self: start;
@@ -1819,7 +1768,7 @@ code.rc {
 .fix-list {
   margin: 0;
   padding-left: 1.2rem;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .fix-list li + li {
   margin-top: 0.3rem;
@@ -1827,9 +1776,9 @@ code.rc {
 
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
 }
 table {
   border-collapse: collapse;
@@ -1845,12 +1794,12 @@ td {
 thead th {
   font-size: 0.78rem;
   font-weight: 620;
-  color: var(--text-3);
-  border-bottom: 1px solid var(--border);
+  color: var(--color-ink-3);
+  border-bottom: 1px solid var(--color-rule);
   white-space: nowrap;
 }
 tbody tr + tr > * {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 tbody th {
   font-weight: 600;
@@ -1863,7 +1812,7 @@ td code {
 }
 .prose td,
 .prose th {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 .prose h4 {
   font-size: 0.98rem;
@@ -1891,19 +1840,19 @@ td code {
   }
   .results td:nth-child(2)::before {
     content: "Behavior: ";
-    color: var(--text-3);
+    color: var(--color-ink-3);
     font-size: 0.82rem;
   }
   .results td:nth-child(3)::before {
     content: "Origin: ";
-    color: var(--text-3);
+    color: var(--color-ink-3);
     font-size: 0.82rem;
   }
   .results tbody tr + tr > * {
     border-top: 0;
   }
   .results tbody tr + tr {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--color-rule);
   }
 }
 
@@ -1941,7 +1890,7 @@ td code {
 }
 .brow-head {
   font-size: 0.8rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   margin-bottom: 0.35rem;
 }
 .brows {
@@ -1954,7 +1903,7 @@ td code {
 .brow-pos {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--text-3);
+  color: var(--color-ink-3);
   text-align: center;
 }
 .brow-actions {
@@ -1968,13 +1917,13 @@ td code {
   padding: 0 0.5rem;
 }
 .brow-actions .btn-icon:hover {
-  color: var(--text);
+  color: var(--color-ink);
 }
 .brow-actions .btn-remove {
   margin-left: auto;
 }
 .brow-actions .btn-remove:hover {
-  color: var(--bad);
+  color: var(--color-error-text);
 }
 .btn-icon[disabled] {
   opacity: 0.4;
@@ -1984,7 +1933,7 @@ td code {
   margin-top: 1rem;
 }
 .config {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
   padding-top: 1rem;
 }
 .config summary {
@@ -2019,8 +1968,8 @@ td code {
   gap: 0.75rem;
   font-size: 0.88rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: var(--r-control);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
 }
 .btn-sm {
   min-height: 2rem;
@@ -2028,7 +1977,7 @@ td code {
   padding: 0.25rem 0.65rem;
 }
 .subfields {
-  border-left: 2px solid var(--border);
+  border-left: 2px solid var(--color-rule);
   padding-left: 0.85rem;
   margin: 0.25rem 0 0.25rem;
 }
@@ -2055,9 +2004,9 @@ td code {
   }
 }
 .kv-card {
-  border: 1px solid var(--border);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
   padding: 0.9rem 1rem 0.5rem;
   min-width: 0;
 }
@@ -2072,10 +2021,10 @@ td code {
   font-size: 0.9rem;
 }
 .kv > div + div {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--color-rule);
 }
 .kv dt {
-  color: var(--text-3);
+  color: var(--color-ink-3);
   font-size: 0.84rem;
 }
 .kv dd {
@@ -2102,12 +2051,12 @@ td code {
 /* Explainer extras */
 .checked {
   font-size: 0.88rem;
-  color: var(--text-3) !important;
+  color: var(--color-ink-3) !important;
 }
 .rule-ids {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: var(--text-3) !important;
+  color: var(--color-ink-3) !important;
   margin: -0.4rem 0 0.7rem !important;
 }
 .errors-dl {
@@ -2122,5 +2071,28 @@ td code {
 }
 .errors-dl dd {
   margin: 0.3rem 0 0;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
+
+/* ------------------------------------------------------------------ Lockup, section nav, footer credit */
+.mark { flex: none; }
+.mark-top { fill: var(--color-mark); stroke: var(--color-mark); }
+.mark-mid { stroke: var(--color-mark); }
+.mark-low { stroke: var(--color-mark-light); }
+.lockup { display: flex; align-items: center; gap: 0.7rem; }
+.lockup a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--color-ink); text-decoration: none; font-weight: 640; letter-spacing: -0.01em; }
+.lockup-product { font-weight: 500 !important; color: var(--color-ink-2) !important; }
+.lockup a:hover { color: var(--color-accent) !important; }
+.lockup-divider { width: 1px; height: 1.25rem; background: var(--color-rule-strong); }
+.subnav { position: sticky; top: 0; z-index: var(--z-subnav); background: var(--color-page); box-shadow: 0 0 0 100vmax var(--color-page); clip-path: inset(0 -100vmax); border-bottom: 1px solid var(--color-rule); margin-bottom: 1rem; }
+.subnav ol { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0.4rem 0; overflow-x: auto; scrollbar-width: none; }
+.subnav a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.9rem; border-radius: var(--radius-pill); color: var(--color-ink-2); text-decoration: none; font-size: 0.92rem; white-space: nowrap; transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out); }
+.subnav a:hover { color: var(--color-ink); background: var(--color-surface-sunk); }
+.subnav a[aria-current] { color: var(--color-accent-soft-ink); background: var(--color-accent-soft); font-weight: 600; }
+html:has(.subnav) { scroll-padding-top: calc(var(--subnav-h) + 1rem); }
+@media (min-width: 1024px) { .toc { top: calc(var(--subnav-h) + 1.5rem); } }
+.footer-credit { display: grid; gap: 0.4rem; }
+.credit { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--color-ink) !important; text-decoration: none; }
+.btn, .tool-go, .chip { border-radius: var(--radius-pill); }
+.page-head h1 { overflow-wrap: anywhere; }
+@media (max-width: 479px) { .lockup-brand span { display: none; } .nav a { padding: 0.4rem 0.45rem; } }

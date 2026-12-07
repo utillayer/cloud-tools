@@ -1,0 +1,120 @@
+/* UtilLayer design tokens. Source of truth for brand/design-system.md.
+   The company site (landing/src/styles/tokens.css) and Cloud tools keep exact copies of
+   this file. Change it here first, then copy it; the copies must not drift.
+   Tokens only: no selectors other than :root, no @font-face (font paths differ per site). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type. Each site declares @font-face for "Geist" and "Geist Mono" (self-hosted woff2). */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Neutrals: warm paper. */
+  --color-page: #f3f2ed;
+  --color-surface: #fbfaf6;
+  --color-surface-sunk: #eceae3;
+  --color-ink: #1c1f23;
+  --color-ink-2: #474c53;
+  --color-ink-3: #5f646b;
+  --color-rule: #dcdad2;
+  --color-rule-strong: #c4c1b6;
+
+  /* Accent: brand cobalt. */
+  --color-accent: #2b46a6;
+  --color-accent-hover: #213a8f;
+  --color-on-accent: #fbfaf6;
+  --color-accent-soft: #e3e7f6;
+  --color-accent-soft-ink: #213a8f;
+
+  /* Brand mark layers. */
+  --color-mark: #2b46a6;
+  --color-mark-light: #7d8fd6;
+
+  /* Status (tools). Text on its own background is at least WCAG AA (4.5:1). */
+  --color-ok-text: #1c6436;
+  --color-ok-bg: #e5f1e8;
+  --color-ok-border: #a9cfb4;
+  --color-warning-text: #7d4a00;
+  --color-warning-bg: #faefd9;
+  --color-warning-border: #e3c48a;
+  --color-error-text: #9c2419;
+  --color-error-bg: #fae6e3;
+  --color-error-border: #e5aea7;
+
+  /* Shape. */
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(28 31 35 / 0.06), 0 12px 32px -16px rgb(28 31 35 / 0.18);
+
+  /* Space: 4px base. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --content-width: 1200px;
+  --reading-width: 68ch;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  /* Motion: 150 to 250ms, ease-out. Zeroed under prefers-reduced-motion below. */
+  --duration-fast: 150ms;
+  --duration: 200ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Focus ring: 2px accent outline, 2px offset. */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #131417;
+    --color-surface: #1b1c20;
+    --color-surface-sunk: #0f1013;
+    --color-ink: #ebe8e1;
+    --color-ink-2: #bdb9b1;
+    --color-ink-3: #a09c95;
+    --color-rule: #2d2f34;
+    --color-rule-strong: #3d4047;
+
+    --color-accent: #a5b6ff;
+    --color-accent-hover: #c0cdff;
+    --color-on-accent: #131417;
+    --color-accent-soft: #232a45;
+    --color-accent-soft-ink: #c0cdff;
+
+    --color-mark: #8197f0;
+    --color-mark-light: #4f63b8;
+
+    --color-ok-text: #8fd6a6;
+    --color-ok-bg: #15271c;
+    --color-ok-border: #2d5a3c;
+    --color-warning-text: #f0c070;
+    --color-warning-bg: #2b2213;
+    --color-warning-border: #5e4720;
+    --color-error-text: #f4a49b;
+    --color-error-bg: #2f1a18;
+    --color-error-border: #6a3530;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
+}
