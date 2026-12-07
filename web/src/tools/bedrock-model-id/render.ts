@@ -88,7 +88,7 @@ const SCOPE_LABEL: Record<Option["scope"], string> = {
 function destinations(o: Option): string {
   if (o.destinations.includes(ALL_COMMERCIAL)) return "Any commercial AWS Region (global routing)";
   if (o.destinations.length === 0) return "Depends on the model behind the profile";
-  return o.destinations.map((d) => `<code class="rc">${esc(d)}</code>`).join(" ");
+  return o.destinations.map((d) => `<code translate="no" class="rc">${esc(d)}</code>`).join(" ");
 }
 
 function noteHtml(n: Note): string {
@@ -107,7 +107,7 @@ function verdict(res: Resolution): string {
   const r = esc(res.region);
   switch (res.status) {
     case "ok":
-      return `<div class="verdict verdict-allowed"><p class="verdict-title">Callable from ${r}</p><p>Use the ID below as <code>modelId</code>.</p></div>`;
+      return `<div class="verdict verdict-allowed"><p class="verdict-title">Callable from ${r}</p><p>Use the ID below as <code translate="no">modelId</code>.</p></div>`;
     case "use-other-id":
       return `<div class="verdict verdict-unknown"><p class="verdict-title">Use a different ID from ${r}</p><p>The model is available, but not under the ID you have. Call it with the ID below.</p></div>`;
     case "unavailable":
@@ -162,18 +162,18 @@ export function renderBedrock(state: BedrockState, today?: string): BedrockOutpu
   rows.push(
     `<div><dt>You entered</dt><dd>${esc(res.kindLabel)}${model ? `: ${esc(model.name)} <span class="muted">(${esc(model.provider)})</span>` : ""}${
       res.parsed.fromText ? ` <span class="muted">found in the text you pasted</span>` : ""
-    }${res.parsed.id && res.parsed.kind !== "unknown" ? `<br><code class="wrap-any">${esc(res.parsed.arn ?? res.parsed.id)}</code>` : ""}</dd></div>`,
+    }${res.parsed.id && res.parsed.kind !== "unknown" ? `<br><code translate="no" class="wrap-any">${esc(res.parsed.arn ?? res.parsed.id)}</code>` : ""}</dd></div>`,
   );
   if (res.callWith) {
     rows.push(
-      `<div><dt>Call with</dt><dd><div class="callwith"><code id="callwith" class="wrap-any">${esc(res.callWith.id)}</code><button type="button" class="copy copy-sm" data-copy="callwith" aria-label="Copy the ID to call with">Copy</button></div><span class="muted">${esc(SCOPE_LABEL[res.callWith.scope])}</span></dd></div>`,
+      `<div><dt>Call with</dt><dd><div class="callwith"><code translate="no" id="callwith" class="wrap-any">${esc(res.callWith.id)}</code><button type="button" class="copy copy-sm" data-copy="callwith" aria-label="Copy the ID to call with">Copy</button></div><span class="muted">${esc(SCOPE_LABEL[res.callWith.scope])}</span></dd></div>`,
       `<div><dt>Runs in</dt><dd>${destinations(res.callWith)}${
         res.callWith.routesInferred ? `<br><span class="muted">Usual routes for this prefix. AWS publishes no table for this model. ${refs(["RT-13"])}</span>` : ""
       }</dd></div>`,
     );
   }
   if (model && res.status === "unavailable" && res.availableFrom.length) {
-    rows.push(`<div><dt>Available from</dt><dd class="region-list">${res.availableFrom.map((r) => `<code class="rc">${esc(r)}</code>`).join(" ")}</dd></div>`);
+    rows.push(`<div><dt>Available from</dt><dd class="region-list">${res.availableFrom.map((r) => `<code translate="no" class="rc">${esc(r)}</code>`).join(" ")}</dd></div>`);
   }
   if (model) {
     rows.push(
@@ -186,7 +186,7 @@ export function renderBedrock(state: BedrockState, today?: string): BedrockOutpu
 
   if (res.suggestions.length) {
     parts.push(`<div class="out-block"><h3 class="out-title">Closest catalog IDs</h3><ul class="suggest">${res.suggestions
-      .map((s) => `<li><button type="button" class="chip" data-suggest="${esc(s.id)}"><code>${esc(s.id)}</code></button></li>`)
+      .map((s) => `<li><button type="button" class="suggest-btn" data-suggest="${esc(s.id)}"><code translate="no">${esc(s.id)}</code></button></li>`)
       .join("")}</ul></div>`);
   }
 
@@ -199,7 +199,7 @@ export function renderBedrock(state: BedrockState, today?: string): BedrockOutpu
     parts.push(`<div class="out-block"><h3 class="out-title">Other IDs that work from ${esc(res.region)}</h3><ul class="options">${others
       .map(
         (o) =>
-          `<li><code class="wrap-any">${esc(o.id)}</code><span class="muted">${esc(SCOPE_LABEL[o.scope])}</span><span class="option-dest">${destinations(o)}</span></li>`,
+          `<li><code translate="no" class="wrap-any">${esc(o.id)}</code><span class="muted">${esc(SCOPE_LABEL[o.scope])}</span><span class="option-dest">${destinations(o)}</span></li>`,
       )
       .join("")}</ul></div>`);
   }
@@ -231,7 +231,7 @@ export const CATALOG_MODEL_COUNT = catalog.models.length;
 /** Prefix table for the explainer, from the catalog's prefix list (ID-3). */
 export function prefixTable(): string {
   const rows = Object.entries(catalog.prefixes)
-    .map(([p, name]) => `<tr><td><code>${esc(p)}.</code></td><td>${esc(name)}</td></tr>`)
+    .map(([p, name]) => `<tr><td><code translate="no">${esc(p)}.</code></td><td>${esc(name)}</td></tr>`)
     .join("");
-  return `<div class="table-wrap"><table><thead><tr><th scope="col">Prefix</th><th scope="col">Geography</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Inference profile prefixes"><table><thead><tr><th scope="col">Prefix</th><th scope="col">Geography</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }

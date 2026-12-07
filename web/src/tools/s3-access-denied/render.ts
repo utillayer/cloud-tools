@@ -40,7 +40,7 @@ export function renderDecode(text: string): string {
   ];
   const known = rows.filter(([, v]) => v);
   const list = known.length
-    ? `<dl class="facts-list">${known.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd><code class="wrap-any">${esc(v!)}</code></dd></div>`).join("")}</dl>`
+    ? `<dl class="facts-list">${known.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd><code translate="no" class="wrap-any">${esc(v!)}</code></dd></div>`).join("")}</dl>`
     : "";
   const steps = d.steps
     .map((s) => `<li><p>${richText(s.text)} ${refs(s.facts)}</p></li>`)
@@ -110,7 +110,7 @@ const LAYER_NAME: Record<Trace["layer"], string> = {
   "kms-key": "KMS key policy",
   "kms-identity": "Identity policy (KMS action)",
 };
-const TRI = { yes: ["yes", "Match"], maybe: ["unknown", "Can't tell"], no: ["no", "No match"] } as const;
+const TRI = { yes: ["yes", "Match"], maybe: ["unknown", "Can’t tell"], no: ["no", "No match"] } as const;
 
 function renderTrace(t: Trace): string {
   const [cls, label] = TRI[t.result];
@@ -123,14 +123,14 @@ function renderTrace(t: Trace): string {
 
 export function renderEvaluation(e: Evaluation): string {
   if (e.error) {
-    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Can't check this yet</p><p>${esc(e.error)}</p></div>`;
+    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Can’t check this yet</p><p>${esc(e.error)}</p></div>`;
   }
   const head =
     e.verdict === "allowed"
       ? { cls: "allowed", title: "Allowed", text: "These policies let the request through." }
       : e.verdict === "denied"
         ? { cls: "refused", title: "Denied", text: "S3 would answer 403 Access Denied." }
-        : { cls: "unknown", title: "Can't tell", text: "Something is missing or depends on conditions this tool doesn't evaluate." };
+        : { cls: "unknown", title: "Can’t tell", text: "Something is missing or depends on conditions this tool doesn’t evaluate." };
   const errors = e.findings.filter((f) => f.severity === "error");
   const rest = e.findings.filter((f) => f.severity !== "error");
   const card = (list: typeof e.findings) =>

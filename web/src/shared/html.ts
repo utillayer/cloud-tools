@@ -10,11 +10,11 @@ export function esc(value: unknown): string {
     .replace(/'/g, "&#39;");
 }
 
-/** Escapes text and turns `backtick spans` into <code> elements. */
+/** Escapes text and turns `backtick spans` into <code translate="no"> elements. */
 export function richText(text: string): string {
   return text
     .split(/(`[^`]+`)/g)
-    .map((part) => (part.startsWith("`") && part.endsWith("`") && part.length > 1 ? `<code>${esc(part.slice(1, -1))}</code>` : esc(part)))
+    .map((part) => (part.startsWith("`") && part.endsWith("`") && part.length > 1 ? `<code translate="no">${esc(part.slice(1, -1))}</code>` : esc(part)))
     .join("");
 }
 
@@ -39,7 +39,7 @@ export function codeBlock({ label, code, id, lang, note }: CodeBlockOptions): st
   const wrap = code.includes("\n") ? "" : " code-wrap";
   return `<figure class="code${wrap}"${lang ? ` data-lang="${esc(lang)}"` : ""}>
   <figcaption class="code-head"><span class="code-label">${esc(label)}</span><button type="button" class="copy" data-copy="${esc(preId)}" aria-label="Copy ${esc(label)}">Copy</button></figcaption>
-  <pre id="${esc(preId)}" tabindex="0"><code>${esc(code)}</code></pre>${note ? `\n  <p class="code-note">${richText(note)}</p>` : ""}
+  <pre translate="no" id="${esc(preId)}" tabindex="0"><code translate="no">${esc(code)}</code></pre>${note ? `\n  <p class="code-note">${richText(note)}</p>` : ""}
 </figure>`;
 }
 

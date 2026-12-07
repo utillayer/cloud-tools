@@ -190,7 +190,7 @@ function setupFetchIds(): void {
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     status.dataset.state = "busy";
-    status.textContent = "Asking GitHub...";
+    status.textContent = "Asking GitHub…";
     try {
       const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
         headers: { Accept: "application/vnd.github+json" },

@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/404.html">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/shared/main.ts"></script>
@@ -23,14 +23,16 @@
 <!--@render header none-->
 
 <main id="main">
-  <div class="wrap narrow">
+  <div class="wrap">
     <header class="page-head">
+      <p class="crumb">404</p>
       <h1>Page not found</h1>
-      <p class="lead">There's nothing at this address. It may have moved, or the link has a typo.</p>
+      <p class="lead">There’s nothing at this address. It may have moved, or the link has a typo.</p>
     </header>
-    <div class="prose">
-      <p><a href="/">See all tools</a>, or go straight to the <a href="/github-oidc-aws/">GitHub Actions OIDC trust lab</a>.</p>
-    </div>
+    <section class="home-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="section-label">The tools</h2>
+      <!--@render tool-list-->
+    </section>
   </div>
 </main>
 

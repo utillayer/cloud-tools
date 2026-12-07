@@ -128,8 +128,8 @@ export function renderPaths(state: PathsState): string {
   const summary = results
     .map(
       ({ path, r }, i) => `<tr>
-  <td><code class="wrap-any">${esc(path)}</code></td>
-  <td>${r.isDefault ? `<span class="tag">Default (*)</span>` : `<code class="wrap-any">${esc(r.behavior.pathPattern)}</code>`}</td>
+  <td><code translate="no" class="wrap-any">${esc(path)}</code></td>
+  <td>${r.isDefault ? `<span class="tag">Default (*)</span>` : `<code translate="no" class="wrap-any">${esc(r.behavior.pathPattern)}</code>`}</td>
   <td>${r.behavior.origin ? esc(r.behavior.origin) : '<span class="muted">not set</span>'}</td>
   <td><a href="#path-${i}" class="muted-link">Why</a></td>
 </tr>`,
@@ -137,7 +137,7 @@ export function renderPaths(state: PathsState): string {
     .join("");
   parts.push(`<div class="out-block">
   <h3 class="out-title">Which behavior serves each path</h3>
-  <div class="table-wrap"><table class="results">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Behavior for each path"><table class="results">
     <thead><tr><th scope="col">Request</th><th scope="col">Behavior</th><th scope="col">Origin</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
     <tbody>${summary}</tbody>
   </table></div>
@@ -148,17 +148,17 @@ export function renderPaths(state: PathsState): string {
       const chain = r.tested
         .map(
           (t) =>
-            `<li><span class="tri tri-${t.matched ? "yes" : "no"}">${t.matched ? "Match" : "No match"}</span><code class="wrap-any">${esc(t.pattern)}</code>${
+            `<li><span class="tri tri-${t.matched ? "yes" : "no"}">${t.matched ? "Match" : "No match"}</span><code translate="no" class="wrap-any">${esc(t.pattern)}</code>${
               shadowedIdx.has(t.index) ? ' <span class="muted">never used (shadowed)</span>' : ""
             }</li>`,
         )
         .join("");
       const defaultLine = r.isDefault ? `<li><span class="tri tri-yes">Match</span><span>Default behavior (*)</span></li>` : "";
       const steps = r.normalizationSteps.length
-        ? `<p class="fine">Matched path: <code class="wrap-any">${esc(r.normalizedPath)}</code>. ${esc(r.normalizationSteps.join(" "))}</p>`
+        ? `<p class="fine">Matched path: <code translate="no" class="wrap-any">${esc(r.normalizedPath)}</code>. ${esc(r.normalizationSteps.join(" "))}</p>`
         : "";
       return `<details class="stmt" id="path-${i}"${i === 0 ? " open" : ""}>
-  <summary><code class="stmt-name wrap-any">${esc(path)}</code><span class="stmt-effect">${esc(behaviorLabel(r.behavior))}</span></summary>
+  <summary><code translate="no" class="stmt-name wrap-any">${esc(path)}</code><span class="stmt-effect">${esc(behaviorLabel(r.behavior))}</span></summary>
   <p class="stmt-summary">${esc(r.reason)} ${factRefs(r.isDefault ? ["P1", "P2"] : ["P1"], cloudfrontAnchor)}</p>
   <div class="chain-wrap">${steps}<ol class="chain">${chain}${defaultLine}</ol></div>
   ${r.findings.length ? `<div class="chain-wrap">${findingsList(r.findings)}</div>` : ""}
@@ -313,16 +313,16 @@ export function renderPolicy(s: PolicyState): string {
     ["Headers", setHtml(k.headers, "headers")],
     ["Cookies", setHtml(k.cookies, "cookies")],
     ["Query strings", setHtml(k.queryStrings, "query strings")],
-    ["Accept-Encoding", k.acceptEncoding ? `<code>${esc(k.acceptEncoding)}</code> (normalized)` : "not included"],
+    ["Accept-Encoding", k.acceptEncoding ? `<code translate="no">${esc(k.acceptEncoding)}</code> (normalized)` : "not included"],
   ];
   const fwdRows = [
     ["Headers", setHtml(f.headers, "headers")],
     ["Cookies", setHtml(f.cookies, "cookies")],
     ["Query strings", setHtml(f.queryStrings, "query strings")],
-    ["Host", f.host === "viewer" ? "<strong>the viewer's Host</strong>" : "the origin's own domain name"],
+    ["Host", f.host === "viewer" ? "<strong>the viewer’s Host</strong>" : "the origin’s own domain name"],
   ];
   if (f.cloudFrontHeaders.length) {
-    fwdRows.push(["CloudFront headers", f.cloudFrontHeaders.map((h) => `<code>${esc(h)}</code>`).join(" ")]);
+    fwdRows.push(["CloudFront headers", f.cloudFrontHeaders.map((h) => `<code translate="no">${esc(h)}</code>`).join(" ")]);
   }
   const dl = (rows: string[][]) => `<dl class="kv">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
 
@@ -334,8 +334,8 @@ ${res.findings.length ? `<div class="out-block"><h3 class="out-title">Findings</
   <div class="kv-card"><h3 class="out-title">In the cache key</h3>${dl(keyRows)}</div>
   <div class="kv-card"><h3 class="out-title">Sent to the origin</h3>${dl(fwdRows)}</div>
 </div>
-<div class="out-block"><h3 class="out-title">Always set by CloudFront</h3><ul class="pill-list">${f.setByCloudFront
-    .map((h) => `<li><code>${esc(h)}</code></li>`)
+<div class="out-block"><h3 class="out-title">Always set by CloudFront</h3><ul class="code-list">${f.setByCloudFront
+    .map((h) => `<li><code translate="no">${esc(h)}</code></li>`)
     .join("")}</ul><p class="fine">Every origin request also carries the URL path (without the query string) and the body. ${factRefs(["C4", "H1", "H3", "H4"], cloudfrontAnchor)}</p></div>`;
 }
 
@@ -350,7 +350,7 @@ export function renderConfigSummary(d: ParsedDistribution): string {
       const cache = b.cachePolicyName ?? (b.cachePolicyId ? "custom" : b.legacy ? "legacy settings" : "none");
       const orp = b.originRequestPolicyName ?? (b.originRequestPolicyId ? "custom" : "none");
       const usable = !b.legacy;
-      return `<li class="cfg-row"><div><code class="wrap-any">${esc(label)}</code><span class="muted"> to ${esc(b.origin ?? "unknown origin")}</span><br><span class="fine">Cache policy: ${esc(cache)}. Origin request policy: ${esc(orp)}.</span></div>${
+      return `<li class="cfg-row"><div><code translate="no" class="wrap-any">${esc(label)}</code><span class="muted"> to ${esc(b.origin ?? "unknown origin")}</span><br><span class="fine">Cache policy: ${esc(cache)}. Origin request policy: ${esc(orp)}.</span></div>${
         usable ? `<button type="button" class="btn btn-quiet btn-sm" data-use-behavior="${i}">Check in Part B</button>` : ""
       }</li>`;
     })
@@ -358,7 +358,7 @@ export function renderConfigSummary(d: ParsedDistribution): string {
   const custom = [...d.customPolicyIds.cachePolicies, ...d.customPolicyIds.originRequestPolicies];
   return `<p class="fetch-status" data-state="ok">Loaded ${d.behaviors.length} behavior${d.behaviors.length === 1 ? "" : "s"} plus the default.</p>
 <ul class="cfg-list">${rows}</ul>
-${custom.length ? `<p class="fine">Custom policy IDs (${custom.map((c) => `<code>${esc(c)}</code>`).join(", ")}) aren't AWS managed, so enter their settings as a custom policy in Part B.</p>` : ""}
+${custom.length ? `<p class="fine">Custom policy IDs (${custom.map((c) => `<code translate="no">${esc(c)}</code>`).join(", ")}) aren’t AWS managed, so enter their settings as a custom policy in Part B.</p>` : ""}
 ${findingsList(d.findings)}`;
 }
 
@@ -387,7 +387,7 @@ export function managedPolicyTables(): string {
       )}</td><td>${esc(set(p.queryStrings, "query strings"))}</td></tr>`,
   ).join("");
   return `<h4>Managed cache policies</h4>
-<div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Headers in key</th><th scope="col">Cookies</th><th scope="col">Query strings</th><th scope="col">TTL min / default / max</th></tr></thead><tbody>${cache}</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Managed cache policies"><table><thead><tr><th scope="col">Name</th><th scope="col">Headers in key</th><th scope="col">Cookies</th><th scope="col">Query strings</th><th scope="col">TTL min / default / max</th></tr></thead><tbody>${cache}</tbody></table></div>
 <h4>Managed origin request policies</h4>
-<div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Headers</th><th scope="col">Cookies</th><th scope="col">Query strings</th></tr></thead><tbody>${orp}</tbody></table></div>`;
+<div class="table-wrap" tabindex="0" role="region" aria-label="Managed origin request policies"><table><thead><tr><th scope="col">Name</th><th scope="col">Headers</th><th scope="col">Cookies</th><th scope="col">Query strings</th></tr></thead><tbody>${orp}</tbody></table></div>`;
 }

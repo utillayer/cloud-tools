@@ -1,54 +1,95 @@
-/* UtilLayer design tokens. Source of truth for brand/design-system.md.
-   The company site (landing/src/styles/tokens.css) and Cloud tools keep exact copies of
-   this file. Change it here first, then copy it; the copies must not drift.
-   Tokens only: no selectors other than :root, no @font-face (font paths differ per site). */
+/* UtilLayer design tokens, system 2 ("Cobalt and graphite"). Source of truth for
+   brand/design-system.md. The company site (landing/src/styles/tokens.css) and Cloud tools
+   (cloud-tools/web/src/styles/tokens.css) keep exact copies of this file. Change it here
+   first, then copy it; the copies must not drift.
+   Tokens only: no selectors other than :root, no @font-face (font paths differ per site).
+   Contrast ratios in comments are WCAG 2 ratios against --color-page unless stated. */
 
 :root {
   color-scheme: light dark;
 
-  /* Type. Each site declares @font-face for "Geist" and "Geist Mono" (self-hosted woff2). */
+  /* ---------- Type ---------- */
+  /* Each site declares @font-face for "Geist" and "Geist Mono" (variable, self-hosted woff2). */
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Neutrals: warm paper. */
-  --color-page: #f3f2ed;
-  --color-surface: #fbfaf6;
-  --color-surface-sunk: #eceae3;
-  --color-ink: #1c1f23;
-  --color-ink-2: #474c53;
-  --color-ink-3: #5f646b;
-  --color-rule: #dcdad2;
-  --color-rule-strong: #c4c1b6;
+  /* Scale. Body is 17px. Steps below body are for metadata only, never for paragraphs. */
+  --text-xs: 0.8125rem; /* 13px: mono metadata, table headers, footnotes */
+  --text-sm: 0.9375rem; /* 15px: secondary UI text, helper text, nav */
+  --text-base: 1.0625rem; /* 17px: body, inputs, buttons */
+  --text-lg: 1.25rem; /* 20px: lede, list item titles */
+  --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); /* h3 */
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); /* h2, section titles */
+  --text-3xl: clamp(2.25rem, 1.5rem + 3vw, 4rem); /* page h1 */
+  --text-display: clamp(2.75rem, 1rem + 6.4vw, 7rem); /* one per site, home hero only */
 
-  /* Accent: brand cobalt. */
-  --color-accent: #2b46a6;
-  --color-accent-hover: #213a8f;
-  --color-on-accent: #fbfaf6;
-  --color-accent-soft: #e3e7f6;
-  --color-accent-soft-ink: #213a8f;
+  --leading-tight: 1.02; /* display */
+  --leading-heading: 1.12; /* h1 to h3 */
+  --leading-body: 1.6;
+  --leading-ui: 1.35;
+
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.005em;
+  --tracking-mono: 0;
+
+  --weight-body: 400;
+  --weight-ui: 500; /* buttons, nav, labels, list titles */
+  --weight-heading: 600;
+  --weight-display: 650;
+
+  /* ---------- Color: light ---------- */
+  /* Neutrals: graphite on a near-neutral off-white. Not cream, not pure white. */
+  --color-page: #f4f4f0;
+  --color-surface: #fafaf7; /* inputs, raised areas */
+  --color-surface-sunk: #e9e9e3; /* code blocks, inline code */
+  --color-ink: #12141a; /* 16.7:1 */
+  --color-ink-2: #3d414a; /* 9.3:1, secondary text */
+  --color-ink-3: #5c616b; /* 5.6:1, metadata; 5.1:1 on sunk */
+  --color-rule: #d7d8d2; /* hairlines between content, decorative only */
+  --color-rule-strong: #8a8c86; /* 3.1:1, input borders and anything that must be seen */
+
+  /* Accent: cobalt. One accent per site. Links, primary buttons, focus, the mark. */
+  --color-accent: #2340c8; /* 7.2:1 */
+  --color-accent-hover: #1a31a0;
+  --color-on-accent: #f4f4f0;
+  --color-accent-soft: #dfe4fa; /* selection, current row */
+  --color-accent-soft-ink: #1a31a0;
+
+  /* Cobalt block: the one full-colour surface per page. Same in both schemes. */
+  --color-block: #2340c8;
+  --color-on-block: #f4f4f0; /* 7.2:1 */
+  --color-on-block-2: #cdd5ff; /* 5.5:1, secondary text on the block */
 
   /* Brand mark layers. */
-  --color-mark: #2b46a6;
-  --color-mark-light: #7d8fd6;
+  --color-mark: #2340c8;
+  --color-mark-light: #8b9be6;
 
-  /* Status (tools). Text on its own background is at least WCAG AA (4.5:1). */
-  --color-ok-text: #1c6436;
-  --color-ok-bg: #e5f1e8;
-  --color-ok-border: #a9cfb4;
-  --color-warning-text: #7d4a00;
-  --color-warning-bg: #faefd9;
-  --color-warning-border: #e3c48a;
-  --color-error-text: #9c2419;
-  --color-error-bg: #fae6e3;
-  --color-error-border: #e5aea7;
+  /* Status (tools). *-text on *-bg and on page is at least 5.9:1. *-border is the 3px
+     left bar of a status message and is at least 3:1 against the page. */
+  --color-ok-text: #17663a;
+  --color-ok-bg: #e3efe6;
+  --color-ok-border: #2f8a52;
+  --color-warning-text: #7a4600;
+  --color-warning-bg: #f6ecd8;
+  --color-warning-border: #b7791f;
+  --color-error-text: #a8221a;
+  --color-error-bg: #f8e5e2;
+  --color-error-border: #c8372c;
+  /* Info uses the accent: --color-accent text, --color-accent-soft bg, --color-accent bar. */
 
-  /* Shape. */
-  --radius-control: 6px;
-  --radius-panel: 12px;
-  --radius-pill: 999px;
-  --shadow-1: 0 1px 2px rgb(28 31 35 / 0.06), 0 12px 32px -16px rgb(28 31 35 / 0.18);
+  --color-selection: #c9d2fb;
 
-  /* Space: 4px base. */
+  /* ---------- Shape ---------- */
+  /* Near-square. No pills, no rounded panels. */
+  --radius-control: 3px; /* buttons, inputs, inline code, tags */
+  --radius-panel: 4px; /* code blocks, status messages; most layout has no box at all */
+  --radius-pill: 3px; /* deprecated alias: system 2 has no pills. Do not use for new work. */
+  --border-hairline: 1px;
+  --border-strong: 1.5px; /* inputs */
+  --shadow-1: 0 1px 0 rgb(18 20 26 / 0.04), 0 16px 40px -24px rgb(18 20 26 / 0.28); /* menus only */
+
+  /* ---------- Space: 4px base ---------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -61,53 +102,76 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
+  --space-32: 8rem;
 
-  --content-width: 1200px;
-  --reading-width: 68ch;
-  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  /* Rhythm: three section sizes, used deliberately, not one gap everywhere. */
+  --section-sm: clamp(3rem, 2rem + 3vw, 4.5rem); /* related blocks */
+  --section-md: clamp(4.5rem, 3rem + 5vw, 7.5rem); /* default between sections */
+  --section-lg: clamp(6rem, 3rem + 9vw, 11rem); /* after the hero, before the footer */
 
-  /* Motion: 150 to 250ms, ease-out. Zeroed under prefers-reduced-motion below. */
-  --duration-fast: 150ms;
-  --duration: 200ms;
-  --duration-slow: 250ms;
+  /* ---------- Layout ---------- */
+  --content-width: 80rem; /* 1280px */
+  --reading-width: 64ch;
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem); /* page side padding */
+  --grid-gap: clamp(1rem, 0.5rem + 1.6vw, 2rem); /* 12-column grid gap */
+  --header-height: 4rem;
+  --target: 2.75rem; /* 44px minimum tap target */
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 140ms; /* hover colour */
+  --duration: 220ms; /* underline, press */
+  --duration-slow: 700ms; /* entrance */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Focus ring: 2px accent outline, 2px offset. */
+  /* ---------- Focus ---------- */
   --focus-width: 2px;
-  --focus-offset: 2px;
+  --focus-offset: 3px;
+  --focus-color: var(--color-accent);
+
+  /* ---------- Layers ---------- */
+  --z-header: 10;
+  --z-skip: 20;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #131417;
-    --color-surface: #1b1c20;
-    --color-surface-sunk: #0f1013;
-    --color-ink: #ebe8e1;
-    --color-ink-2: #bdb9b1;
-    --color-ink-3: #a09c95;
-    --color-rule: #2d2f34;
-    --color-rule-strong: #3d4047;
+    /* Blue-black, not grey and not #000. */
+    --color-page: #0d0f14;
+    --color-surface: #151821;
+    --color-surface-sunk: #090b0f;
+    --color-ink: #ecedf0; /* 16.4:1 */
+    --color-ink-2: #b6bac4; /* 9.9:1 */
+    --color-ink-3: #8e939e; /* 6.2:1; 5.8:1 on surface */
+    --color-rule: #252933;
+    --color-rule-strong: #5a6070; /* 3.05:1 */
 
-    --color-accent: #a5b6ff;
-    --color-accent-hover: #c0cdff;
-    --color-on-accent: #131417;
-    --color-accent-soft: #232a45;
-    --color-accent-soft-ink: #c0cdff;
+    --color-accent: #92a5ff; /* 8.3:1 */
+    --color-accent-hover: #b5c2ff;
+    --color-on-accent: #0d0f14;
+    --color-accent-soft: #1b2250;
+    --color-accent-soft-ink: #c5cfff;
 
-    --color-mark: #8197f0;
-    --color-mark-light: #4f63b8;
+    --color-block: #2340c8;
+    --color-on-block: #f4f4f0;
+    --color-on-block-2: #cdd5ff;
 
-    --color-ok-text: #8fd6a6;
-    --color-ok-bg: #15271c;
-    --color-ok-border: #2d5a3c;
-    --color-warning-text: #f0c070;
-    --color-warning-bg: #2b2213;
-    --color-warning-border: #5e4720;
-    --color-error-text: #f4a49b;
-    --color-error-bg: #2f1a18;
-    --color-error-border: #6a3530;
+    --color-mark: #7f95ff;
+    --color-mark-light: #3a50b8;
 
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+    --color-ok-text: #7fd39b;
+    --color-ok-bg: #10241a;
+    --color-ok-border: #3fa566;
+    --color-warning-text: #f0bd66;
+    --color-warning-bg: #2a2012;
+    --color-warning-border: #c98f2e;
+    --color-error-text: #ff9d92;
+    --color-error-bg: #2e1513;
+    --color-error-border: #e0574b;
+
+    --color-selection: #2c3a80;
+
+    --shadow-1: 0 1px 0 rgb(0 0 0 / 0.4), 0 16px 40px -24px rgb(0 0 0 / 0.8);
   }
 }
 

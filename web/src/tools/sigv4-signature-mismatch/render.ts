@@ -22,7 +22,7 @@ const inferredTag = ' <span class="inferred">Inferred</span>';
 const kvList = (rows: [string, string | undefined][]): string => {
   const known = rows.filter(([, v]) => v !== undefined && v !== "");
   return known.length
-    ? `<dl class="facts-list">${known.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd><code class="wrap-any">${esc(v!)}</code></dd></div>`).join("")}</dl>`
+    ? `<dl class="facts-list">${known.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd><code translate="no" class="wrap-any">${esc(v!)}</code></dd></div>`).join("")}</dl>`
     : "";
 };
 
@@ -97,7 +97,7 @@ function causesList(p: ParsedError): { text: string; facts: string[]; inferred?:
     { text: "Check path encoding: space as `%20` and not `+`, uppercase hex, one level of encoding for S3.", facts: ["C3", "C4", "X6"] },
     { text: "Check the host style (virtual-hosted vs path-style) is the same in the signer and in the client.", facts: ["X7"], inferred: true },
     { text: "Check the clock of the signing machine against NTP.", facts: ["X1"] },
-    { text: "Last, check the signer reads the secret key that belongs to this access key ID. This tool can't see it and doesn't need it.", facts: ["X8", "T5"], inferred: true },
+    { text: "Last, check the signer reads the secret key that belongs to this access key ID. This tool can’t see it and doesn’t need it.", facts: ["X8", "T5"], inferred: true },
   );
   return out;
 }
@@ -113,7 +113,7 @@ export function renderDecode(text: string): string {
   const recognized = p.code === "SignatureDoesNotMatch" || !!sts || !!cmp;
 
   const verdict = recognized
-    ? `<div class="verdict verdict-refused"><p class="verdict-title">${esc(p.code ?? "Signature error")}</p><p>The signature S3 calculated from the request it received is not the signature your signer sent. S3 can't tell which side is wrong, so compare what each side signed.${p.stringToSignFromBytes || p.canonicalRequestFromBytes ? " The hex <code>...Bytes</code> fields were decoded for you." : ""}</p></div>`
+    ? `<div class="verdict verdict-refused"><p class="verdict-title">${esc(p.code ?? "Signature error")}</p><p>The signature S3 calculated from the request it received is not the signature your signer sent. S3 can’t tell which side is wrong, so compare what each side signed.${p.stringToSignFromBytes || p.canonicalRequestFromBytes ? " The hex <code translate='no'>...Bytes</code> fields were decoded for you." : ""}</p></div>`
     : `<div class="verdict verdict-unknown"><p class="verdict-title">${p.code ? esc(p.code) : "Not recognized"}</p><p>${p.code && CODE_NOTES[p.code] ? "This is a different error from SignatureDoesNotMatch. See below." : "No StringToSign or CanonicalRequest found. Paste the full XML body if you have it, or check the steps below."}</p></div>`;
 
   const summary = kvList([
@@ -189,10 +189,10 @@ export function renderPresigned(url: string, now: Date = new Date()): string {
   const warn = sorted.filter((f) => f.severity === "warning");
   const info = sorted.filter((f) => f.severity === "info");
   const head = problems.length
-    ? { cls: "refused", title: `${problems.length} problem${problems.length > 1 ? "s" : ""} found`, text: "This URL can't work as it is. Fix these first." }
+    ? { cls: "refused", title: `${problems.length} problem${problems.length > 1 ? "s" : ""} found`, text: "This URL can’t work as it is. Fix these first." }
     : warn.length
       ? { cls: "unknown", title: "Possible problems", text: "Nothing is certainly wrong, but check the warnings." }
-      : { cls: "allowed", title: "No problem found in the URL", text: "The URL looks well formed. A signature error can still come from the secret key, the headers you send or the clock, which a URL can't show." };
+      : { cls: "allowed", title: "No problem found in the URL", text: "The URL looks well formed. A signature error can still come from the secret key, the headers you send or the clock, which a URL can’t show." };
   const parts = kvList([
     ["Algorithm", p.algorithm],
     ["Access key ID", p.accessKeyId],
@@ -223,7 +223,7 @@ function diffCard(d: Diff): string {
   const where = d.part === "headers" ? `Header ${d.name ?? ""}` : d.part === "signed-headers" ? "Signed headers" : d.part === "payload-hash" ? "Payload hash" : d.part === "query" ? `Query string${d.name ? `: ${d.name}` : ""}` : d.part === "path" ? "Path" : "Method";
   const vals =
     d.expected !== undefined || d.yours !== undefined
-      ? `<dl class="facts-list">${d.expected !== undefined ? `<div><dt>AWS</dt><dd><code class="wrap-any">${esc(d.expected)}</code></dd></div>` : ""}${d.yours !== undefined ? `<div><dt>Yours</dt><dd><code class="wrap-any">${esc(d.yours)}</code></dd></div>` : ""}</dl>`
+      ? `<dl class="facts-list">${d.expected !== undefined ? `<div><dt>AWS</dt><dd><code translate="no" class="wrap-any">${esc(d.expected)}</code></dd></div>` : ""}${d.yours !== undefined ? `<div><dt>Yours</dt><dd><code translate="no" class="wrap-any">${esc(d.yours)}</code></dd></div>` : ""}</dl>`
       : "";
   return `<article class="diag diag-error">
   <h4 class="diag-title">${esc(where)} differs</h4>
@@ -237,7 +237,7 @@ export function renderComparison(c: Comparison): string {
   const rows = c.rows
     .map(
       (r) =>
-        `<tr class="${r.same ? "same" : "differs"}"><th scope="row">${esc(r.label)}</th><td><code class="wrap-any">${r.expected === undefined ? "(absent)" : esc(r.expected)}</code></td><td><code class="wrap-any">${r.yours === undefined ? "(absent)" : esc(r.yours)}</code></td><td><span class="tri tri-${r.same ? "yes" : "no"}">${r.same ? "Same" : "Differs"}</span></td></tr>`,
+        `<tr class="${r.same ? "same" : "differs"}"><th scope="row">${esc(r.label)}</th><td><code translate="no" class="wrap-any">${r.expected === undefined ? "(absent)" : esc(r.expected)}</code></td><td><code translate="no" class="wrap-any">${r.yours === undefined ? "(absent)" : esc(r.yours)}</code></td><td><span class="tri tri-${r.same ? "yes" : "no"}">${r.same ? "Same" : "Differs"}</span></td></tr>`,
     )
     .join("");
   const head = c.diffs.length
@@ -245,7 +245,7 @@ export function renderComparison(c: Comparison): string {
     : `<div class="verdict verdict-allowed"><p class="verdict-title">Identical</p><p>Your canonical request matches the one AWS built. Then the difference is in the string to sign (date or scope), the secret key or the signing key derivation.</p></div>`;
   return `${head}
 <div class="diags">${c.diffs.map(diffCard).join("")}</div>
-<div class="out-block"><h3 class="out-title">Side by side</h3><div class="table-wrap"><table class="results"><thead><tr><th scope="col">Part</th><th scope="col">AWS saw</th><th scope="col">You signed</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+<div class="out-block"><h3 class="out-title">Side by side</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Canonical requests side by side"><table class="results"><thead><tr><th scope="col">Part</th><th scope="col">AWS saw</th><th scope="col">You signed</th><th scope="col">Result</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 /** `awsText` is the canonical request from AWS (Part A); `yours` is what the user pasted. */
@@ -254,7 +254,7 @@ export function renderCompare(awsText: string | undefined, yours: string): strin
     return `<div class="empty"><p class="empty-title">Paste your canonical request to compare</p><p>This is optional. It needs the AWS canonical request from Part A, or paste both here. Never paste a secret key.</p></div>`;
   }
   if (!awsText || !awsText.trim()) {
-    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Need the AWS side</p><p>Paste the full S3 error in Part A first. The comparison uses its <code>CanonicalRequest</code> (or <code>CanonicalRequestBytes</code>).</p></div>`;
+    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Need the AWS side</p><p>Paste the full S3 error in Part A first. The comparison uses its <code translate="no">CanonicalRequest</code> (or <code translate="no">CanonicalRequestBytes</code>).</p></div>`;
   }
   return renderComparison(compareCanonical(awsText, yours));
 }

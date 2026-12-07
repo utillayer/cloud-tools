@@ -3,6 +3,7 @@
 
 import { footer, header } from "./shared/layout.ts";
 import { codeBlock, esc } from "./shared/html.ts";
+import { icon } from "./shared/icons.ts";
 import { TOOLS } from "./tools.ts";
 import {
   CATALOG_CHECKED_ON,
@@ -31,6 +32,13 @@ import { EXAMPLE_CANONICAL as SIG_CANONICAL, EXAMPLE_ERROR as SIG_ERROR, EXAMPLE
 import { buildTrustPolicy, policyJson } from "./tools/github-oidc-aws/policy.ts";
 import { EXAMPLE_STATE, renderGenerator, renderRow } from "./tools/github-oidc-aws/render.ts";
 
+/** Keeps the arrow on the same line as the last word of the title. */
+function titleWithArrow(name: string): string {
+  const cut = name.lastIndexOf(" ");
+  const head = cut === -1 ? "" : `${esc(name.slice(0, cut))} `;
+  return `${head}<span class="nowrap">${esc(name.slice(cut + 1))}${icon("arrow-right")}</span>`;
+}
+
 export const renderers: Record<string, (arg: string) => string> = {
   header: (active) => header(active),
   footer: () => footer(),
@@ -38,24 +46,23 @@ export const renderers: Record<string, (arg: string) => string> = {
   "tool-list": () => {
     const live = TOOLS.filter((t) => t.live);
     const soon = TOOLS.filter((t) => !t.live);
-    const cards = live
+    const rows = live
       .map(
-        (t) => `<li class="tool-card">
-  <a href="/${t.slug}/">
-    <span class="tool-problem"><code>${esc(t.problem)}</code></span>
-    <span class="tool-name">${esc(t.name)}</span>
-    <span class="tool-summary">${esc(t.summary)}</span>
-    <span class="tool-go">Open the tool</span>
+        (t) => `<li>
+  <a class="index-row" href="/${t.slug}/">
+    <span class="index-main">
+      <span class="index-problem">${esc(t.problem)}</span>
+      <span class="index-title">${titleWithArrow(t.name)}</span>
+    </span>
+    <span class="index-summary">${esc(t.summary)}</span>
   </a>
 </li>`,
       )
       .join("");
     const later = soon
-      .map(
-        (t) => `<li class="tool-soon"><span class="tool-name">${esc(t.name)}</span><span class="tool-summary">${esc(t.summary)}</span><span class="tag">Coming soon</span></li>`,
-      )
+      .map((t) => `<li><span class="index-title">${esc(t.name)}</span> <span class="index-summary">${esc(t.summary)}</span></li>`)
       .join("");
-    return `<ul class="tool-cards">${cards}</ul>${later ? `<ul class="tool-soon-list" aria-label="Coming soon">${later}</ul>` : ""}`;
+    return `<ul class="index">${rows}</ul>${later ? `<h3 class="index-later-title">Coming later</h3><ul class="index-later">${later}</ul>` : ""}`;
   },
 
   "bedrock-count": () => String(CATALOG_MODEL_COUNT),

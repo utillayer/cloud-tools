@@ -73,7 +73,7 @@ export function renderGenerator(state: GeneratorState): GeneratorOutput {
     const count = Object.keys(errors).length;
     return {
       errors,
-      html: `<div class="empty" role="status"><p class="empty-title">Fix ${count === 1 ? "one field" : `${count} fields`} to see the output</p><p>The highlighted fields above explain what's needed.</p></div>`,
+      html: `<div class="empty" role="status"><p class="empty-title">Fix ${count === 1 ? "one field" : `${count} fields`} to see the output</p><p>The highlighted fields above explain what’s needed.</p></div>`,
     };
   }
 
@@ -92,8 +92,8 @@ export function renderGenerator(state: GeneratorState): GeneratorOutput {
       (s, i) => `<li class="subject">
   <div class="subject-meta"><span class="tag">${s.format === "classic" ? "Classic" : "Immutable"}</span><span class="subject-row">${esc(
         ROW_LABEL[s.row.kind],
-      )}${s.row.kind === "pull_request" ? "" : ` <code>${esc(s.row.name)}</code>`}</span><button type="button" class="copy copy-sm" data-copy="sub-${i}" aria-label="Copy ${esc(s.sub)}">Copy</button></div>
-  <code class="subject-value" id="sub-${i}">${esc(s.sub)}</code>${
+      )}${s.row.kind === "pull_request" ? "" : ` <code translate="no">${esc(s.row.name)}</code>`}</span><button type="button" class="copy copy-sm" data-copy="sub-${i}" aria-label="Copy ${esc(s.sub)}">Copy</button></div>
+  <code translate="no" class="subject-value" id="sub-${i}">${esc(s.sub)}</code>${
         s.inferred ? `\n  <p class="subject-note">${INFERRED_NOTE}</p>` : ""
       }
 </li>`,
@@ -101,7 +101,7 @@ export function renderGenerator(state: GeneratorState): GeneratorOutput {
     .join("");
 
   const inferredNote = anyInferred
-    ? `<p class="fine">Immutable values for tags, environments and pull requests follow the same pattern as branches: only the repository part changes. GitHub's docs only show a branch example.</p>`
+    ? `<p class="fine">Immutable values for tags, environments and pull requests follow the same pattern as branches: only the repository part changes. GitHub’s docs only show a branch example.</p>`
     : "";
 
   const panels = [
@@ -202,17 +202,17 @@ const TRI_TEXT: Record<Tri, string> = { yes: "Match", no: "No match", unknown: "
 const triBadge = (t: Tri, text = TRI_TEXT[t]) => `<span class="tri tri-${t}">${text}</span>`;
 
 function renderCondition(c: ConditionResult): string {
-  const values = c.values.map((v) => `<code>${esc(v)}</code>`).join(" ");
+  const values = c.values.map((v) => `<code translate="no">${esc(v)}</code>`).join(" ");
   return `<li class="cond">
   <div class="cond-head">${triBadge(c.result)}<span class="cond-op">${esc(c.operator)}</span></div>
-  <div class="cond-body"><div class="cond-key"><code>${esc(c.key)}</code></div><div class="cond-values">${values || "<em>no values</em>"}</div><p>${richText(c.explanation)}</p></div>
+  <div class="cond-body"><div class="cond-key"><code translate="no">${esc(c.key)}</code></div><div class="cond-values">${values || "<em>no values</em>"}</div><p>${richText(c.explanation)}</p></div>
 </li>`;
 }
 
 function renderStatement(s: StatementResult): string {
   const name = s.sid ? `${esc(s.sid)}` : `Statement ${s.index + 1}`;
   const effect = s.effect === "invalid" ? "Invalid" : s.effect;
-  const appliesText = s.applies === "yes" ? "Applies" : s.applies === "no" ? "Doesn't apply" : "Unknown";
+  const appliesText = s.applies === "yes" ? "Applies" : s.applies === "no" ? "Doesn’t apply" : "Unknown";
   const rows =
     s.effect === "invalid"
       ? ""
@@ -230,14 +230,14 @@ function renderStatement(s: StatementResult): string {
 
 export function renderCheck(result: CheckResult): string {
   if (!result.ok) {
-    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Can't check this yet</p><p>${esc(result.error ?? "")}</p></div>`;
+    return `<div class="verdict verdict-unknown" role="alert"><p class="verdict-title">Can’t check this yet</p><p>${esc(result.error ?? "")}</p></div>`;
   }
   const headline =
     result.verdict === "allowed"
       ? { title: "Allowed", text: "IAM would let this token assume the role." }
       : result.verdict === "refused"
-        ? { title: "Refused", text: "IAM would refuse this token. That's the AccessDenied you see in the workflow." }
-        : { title: "Can't tell", text: "The policy uses something this checker doesn't evaluate. The details below show what." };
+        ? { title: "Refused", text: "IAM would refuse this token. That’s the AccessDenied you see in the workflow." }
+        : { title: "Can’t tell", text: "The policy uses something this checker doesn’t evaluate. The details below show what." };
 
   const errors = result.diagnoses.filter((d) => d.severity === "error");
   const others = result.diagnoses.filter((d) => d.severity !== "error");

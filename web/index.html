@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/shared/main.ts"></script>
@@ -24,21 +24,21 @@
 
 <main id="main">
   <div class="wrap">
-    <section class="home-hero">
-      <h1>Free tools for AWS errors you'd otherwise search for an hour</h1>
-      <p class="lead">Each tool takes one error people get stuck on and gives you the exact value or policy that fixes it.</p>
-    </section>
+    <header class="page-head home-head">
+      <h1>Free tools for AWS errors you’d otherwise search for an hour</h1>
+      <p class="lead">Paste the error or the config. Each tool finds the value or policy that’s wrong and shows the fix.</p>
+    </header>
 
     <section class="home-tools" aria-labelledby="tools-title">
-      <h2 id="tools-title" class="sr-only">Tools</h2>
+      <h2 id="tools-title" class="section-label">Tools, one error each</h2>
       <!--@render tool-list-->
     </section>
 
-    <section class="home-note" aria-labelledby="note-title">
+    <section class="block" aria-labelledby="note-title">
       <h2 id="note-title">Everything runs in your browser</h2>
-      <div class="home-note-body">
-        <p>The tools are plain web pages. Policies, ARNs and error messages you paste are checked on your device and never sent anywhere. There are no accounts, no cookies and no analytics.</p>
-        <p>The rules each tool applies come from a facts file that cites AWS and GitHub documentation. When something changes, the facts file changes first. <a href="/about/">How the tools are built</a></p>
+      <div class="block-body">
+        <p>Policies, ARNs and error messages you paste are checked on your device and never sent anywhere. There are no accounts, cookies or analytics.</p>
+        <p>Each tool applies rules from a facts file that cites the AWS and GitHub documentation. When AWS changes something, the facts file changes first. <a href="/about/">How the tools are built</a></p>
       </div>
     </section>
   </div>

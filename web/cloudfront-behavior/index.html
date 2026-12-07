@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://cloud.utillayer.com/cloudfront-behavior/">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/tools/cloudfront-behavior/page.ts"></script>
@@ -27,7 +27,8 @@
     <header class="page-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> CloudFront behaviors</p>
       <h1>CloudFront path pattern not matching? Test behavior order and what reaches your origin</h1>
-      <p class="lead">CloudFront uses the first cache behavior whose path pattern matches, in order, so a broad pattern above a narrow one silently wins. List your behaviors and test real paths below. Then check what your cache and origin request policies send: forwarding the viewer's <code>Host</code> to S3 or a Lambda function URL, <code>x-amz-content-sha256</code> in an origin request policy, and a 403 from a Lambda function URL with OAC are the usual traps.</p>
+      <p class="lead">CloudFront uses the first cache behavior whose path pattern matches, so a broad pattern above a narrow one wins.</p>
+      <p class="intro">List your behaviors in order and test real paths. Then check what your cache and origin request policies send. The usual traps are forwarding the viewer’s <code translate="no">Host</code> to S3 or a Lambda function URL, <code translate="no">x-amz-content-sha256</code> in an origin request policy, and a 403 from a Lambda function URL with OAC.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">
@@ -49,12 +50,12 @@
       </div>
 
       <div class="gen-grid">
-        <form id="cf-paths-form" class="panel form" novalidate>
+        <form id="cf-paths-form" class="form" novalidate>
           <fieldset>
             <legend>Cache behaviors, in order</legend>
             <div class="brow-head" aria-hidden="true"><span></span><span>Path pattern</span><span>Origin</span></div>
             <ol class="brows" id="cf-rows"><!--@render cf-rows--></ol>
-            <button type="button" class="btn btn-quiet js-only" id="cf-add-row">Add a behavior</button>
+            <button type="button" class="btn btn-quiet js-only" id="cf-add-row">Add behavior</button>
             <div class="field default-row">
               <label for="cf-default-origin">Default behavior (*) origin</label>
               <input id="cf-default-origin" type="text" value="site" autocomplete="off" spellcheck="false">
@@ -69,11 +70,11 @@
             </div>
           </fieldset>
           <details class="config js-only" id="cf-config">
-            <summary>Load behaviors from <code>aws cloudfront get-distribution-config</code></summary>
+            <summary>Load behaviors from <code translate="no">aws cloudfront get-distribution-config</code></summary>
             <div class="field">
               <label for="cf-config-json">Paste the JSON output</label>
               <textarea id="cf-config-json" rows="6" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="cf-config-hint"></textarea>
-              <p class="hint" id="cf-config-hint">Run <code>aws cloudfront get-distribution-config --id DISTRIBUTION_ID</code>. The JSON is read on this page and never uploaded.</p>
+              <p class="hint" id="cf-config-hint">Run <code translate="no">aws cloudfront get-distribution-config --id DISTRIBUTION_ID</code>. The JSON is read on this page and never uploaded.</p>
             </div>
             <button type="button" class="btn" id="cf-load">Load behaviors</button>
             <div id="cf-config-status" class="config-status" aria-live="polite"></div>
@@ -87,11 +88,11 @@
     <section class="tool-section" id="origin" aria-labelledby="origin-title">
       <div class="section-head">
         <h2 id="origin-title">What reaches the origin?</h2>
-        <p>Pick the policies on one behavior and the origin type. You'll see the cache key, what CloudFront forwards, and the known traps.</p>
+        <p>Pick the policies on one behavior and the origin type. You’ll see the cache key, what CloudFront forwards, and the known traps.</p>
       </div>
 
       <div class="gen-grid">
-        <form id="cf-policy-form" class="panel form" novalidate>
+        <form id="cf-policy-form" class="form" novalidate>
           <fieldset>
             <legend>Cache policy</legend>
             <div class="field">
@@ -228,52 +229,52 @@
         <h3 id="cf-paths">How path matching works</h3>
         <p class="rule-ids">Rules P1 to P17</p>
         <ul>
-          <li>CloudFront compares the path with each behavior's pattern in the order they're listed, and the first match wins. A later pattern isn't used even if it also matches.</li>
-          <li>The default behavior is always processed last. Its pattern is <code>*</code> and can't be changed.</li>
-          <li>The leading <code>/</code> is optional: <code>/images/*.jpg</code> and <code>images/*.jpg</code> are the same.</li>
-          <li>Patterns are case-sensitive: <code>*.jpg</code> doesn't match <code>LOGO.JPG</code>.</li>
-          <li><code>*</code> matches zero or more characters, including <code>/</code>, so <code>images/*.jpg</code> also matches <code>images/product1/x.jpg</code>. <code>?</code> matches exactly one character.</li>
+          <li>CloudFront compares the path with each behavior’s pattern in the order they’re listed, and the first match wins. A later pattern isn’t used even if it also matches.</li>
+          <li>The default behavior is always processed last. Its pattern is <code translate="no">*</code> and can’t be changed.</li>
+          <li>The leading <code translate="no">/</code> is optional: <code translate="no">/images/*.jpg</code> and <code translate="no">images/*.jpg</code> are the same.</li>
+          <li>Patterns are case-sensitive: <code translate="no">*.jpg</code> doesn’t match <code translate="no">LOGO.JPG</code>.</li>
+          <li><code translate="no">*</code> matches zero or more characters, including <code translate="no">/</code>, so <code translate="no">images/*.jpg</code> also matches <code translate="no">images/product1/x.jpg</code>. <code translate="no">?</code> matches exactly one character.</li>
           <li>Query strings and cookies are not part of the match.</li>
-          <li>CloudFront normalizes the path first: repeated slashes and <code>..</code> segments are removed. The origin still receives the raw path.</li>
-          <li>Patterns are up to 255 characters, from <code>A-Z a-z 0-9 _ - . * $ / ~ " ' @ : + &amp;</code>. The default quota is 75 cache behaviors per distribution.</li>
+          <li>CloudFront normalizes the path first: repeated slashes and <code translate="no">..</code> segments are removed. The origin still receives the raw path.</li>
+          <li>Patterns are up to 255 characters, from <code translate="no">A-Z a-z 0-9 _ - . * $ / ~ " ' @ : + &amp;</code>. The default quota is 75 cache behaviors per distribution.</li>
         </ul>
         <p>Order also matters for security. If a path matches a behavior without signed URLs before one that requires them, viewers get the content without signing. Put narrower patterns above broader ones.</p>
-        <p>The tester flags a behavior as never used only when it can prove an earlier pattern matches every path the later one does, for example <code>/api/*</code> above <code>/api/v2/*</code>. That check is the tool's own reading of the order rule, so it's marked Inferred.</p>
+        <p>The tester flags a behavior as never used only when it can prove an earlier pattern matches every path the later one does, for example <code translate="no">/api/*</code> above <code translate="no">/api/v2/*</code>. That check is the tool’s own reading of the order rule, so it’s marked Inferred.</p>
 
         <h3 id="cf-policies">Cache key vs origin request</h3>
         <p class="rule-ids">Rules C1 to C12</p>
-        <p>Everything in the cache key, set by the cache policy, is also sent to the origin. An origin request policy adds more values to the origin request without putting them in the cache key. It only works together with a cache policy. With no origin request policy, the origin gets what's in the cache key and nothing more, plus the path, the body and the headers CloudFront always adds.</p>
-        <p>A cache policy can include specific headers but never all headers. Cookies and query strings can be none, all, a list, or all except a list. When a cache policy caches Gzip or Brotli objects, CloudFront puts a normalized <code>Accept-Encoding</code> in the key and the origin request, and listing <code>Accept-Encoding</code> in an origin request policy has no effect. If the minimum, default and maximum TTL are all 0, caching is off. Each policy holds up to 10 headers, 10 cookies and 10 query strings.</p>
-        <p>The managed CachingOptimized policy keeps all query strings out of the cache key. Without an origin request policy that adds them, your origin never sees <code>?page=2</code>.</p>
+        <p>Everything in the cache key, set by the cache policy, is also sent to the origin. An origin request policy adds more values to the origin request without putting them in the cache key. It only works together with a cache policy. With no origin request policy, the origin gets what’s in the cache key and nothing more, plus the path, the body and the headers CloudFront always adds.</p>
+        <p>A cache policy can include specific headers but never all headers. Cookies and query strings can be none, all, a list, or all except a list. When a cache policy caches Gzip or Brotli objects, CloudFront puts a normalized <code translate="no">Accept-Encoding</code> in the key and the origin request, and listing <code translate="no">Accept-Encoding</code> in an origin request policy has no effect. If the minimum, default and maximum TTL are all 0, caching is off. Each policy holds up to 10 headers, 10 cookies and 10 query strings.</p>
+        <p>The managed CachingOptimized policy keeps all query strings out of the cache key. Without an origin request policy that adds them, your origin never sees <code translate="no">?page=2</code>.</p>
 
         <h3 id="cf-host">The Host header</h3>
         <p class="rule-ids">Rules H1, H2, O4, O7</p>
-        <p>If <code>Host</code> isn't forwarded, CloudFront sets it to the origin's domain name. You can't cache based on <code>Host</code> for S3 origins. API Gateway, Lambda function URL and Lambda Web Function origins expect <code>Host</code> to be their own domain, and AWS says forwarding the viewer's <code>Host</code> "can prevent them from working". That's why the managed AllViewerExceptHostHeader policy exists: it forwards all viewer headers except <code>Host</code>, and CloudFront adds a new one with the origin's domain.</p>
-        <p>S3 REST endpoints also find the bucket by <code>Host</code>, so the tester warns when the viewer's <code>Host</code> reaches an S3 origin. That warning is marked Inferred.</p>
+        <p>If <code translate="no">Host</code> isn’t forwarded, CloudFront sets it to the origin’s domain name. You can’t cache based on <code translate="no">Host</code> for S3 origins. API Gateway, Lambda function URL and Lambda Web Function origins expect <code translate="no">Host</code> to be their own domain, and AWS says forwarding the viewer’s <code translate="no">Host</code> "can prevent them from working". That’s why the managed AllViewerExceptHostHeader policy exists: it forwards all viewer headers except <code translate="no">Host</code>, and CloudFront adds a new one with the origin’s domain.</p>
+        <p>S3 REST endpoints also find the bucket by <code translate="no">Host</code>, so the tester warns when the viewer’s <code translate="no">Host</code> reaches an S3 origin. That warning is marked Inferred.</p>
 
         <h3 id="cf-lambda">Lambda function URLs, OAC and x-amz-content-sha256</h3>
         <p class="rule-ids">Rules O1 to O3, O5, H13, H14</p>
-        <p>For OAC in front of a Lambda function URL, the function URL's auth type must be <code>AWS_IAM</code>. For <code>PUT</code> and <code>POST</code>, the viewer must compute the SHA256 of the body and send it in <code>x-amz-content-sha256</code>, because Lambda doesn't accept unsigned payloads. Without it, the request fails.</p>
-        <p>You can't fix that in a policy. Creating an origin request policy that lists <code>x-amz-content-sha256</code> fails with "The parameter Headers contains x-amz-content-sha256 that is not allowed". AWS docs don't list this, but it has been observed, so the tester treats it as an error and warns about other <code>X-Amz-*</code> names. The hash has to come from the client.</p>
-        <p>Lambda Web Function origins are different: they need an origin request policy without <code>Host</code> (otherwise 404), support only the <code>always-amz-auth</code> signing behavior, and sign bodies as <code>UNSIGNED-PAYLOAD</code>, so viewers don't need the hash there.</p>
+        <p>For OAC in front of a Lambda function URL, the function URL’s auth type must be <code translate="no">AWS_IAM</code>. For <code translate="no">PUT</code> and <code translate="no">POST</code>, the viewer must compute the SHA256 of the body and send it in <code translate="no">x-amz-content-sha256</code>, because Lambda doesn’t accept unsigned payloads. Without it, the request fails.</p>
+        <p>You can’t fix that in a policy. Creating an origin request policy that lists <code translate="no">x-amz-content-sha256</code> fails with "The parameter Headers contains x-amz-content-sha256 that is not allowed". AWS docs don’t list this, but it has been observed, so the tester treats it as an error and warns about other <code translate="no">X-Amz-*</code> names. The hash has to come from the client.</p>
+        <p>Lambda Web Function origins are different: they need an origin request policy without <code translate="no">Host</code> (otherwise 404), support only the <code translate="no">always-amz-auth</code> signing behavior, and sign bodies as <code translate="no">UNSIGNED-PAYLOAD</code>, so viewers don’t need the hash there.</p>
 
         <h3 id="cf-authorization">Authorization</h3>
         <p class="rule-ids">Rules H5 to H8</p>
-        <p>If you don't configure it, CloudFront removes <code>Authorization</code> from GET and HEAD requests, and from OPTIONS when OPTIONS responses are cached. It keeps it for DELETE, PATCH, POST and PUT. To forward it, put it in the cache policy, add it by name in an origin request policy, or forward all viewer headers. If it's forwarded but not in the cache key, CloudFront can serve the same cached response to authorized and unauthorized viewers.</p>
-        <p>Older versions of AWS's page said you couldn't add <code>Authorization</code> individually in an origin request policy. The current page allows it. With OAC set to "Do not override authorization header", the viewer's <code>Authorization</code> must be in the cache policy of every behavior using that origin. With the recommended "Sign requests" setting, CloudFront signs every origin request itself.</p>
+        <p>If you don’t configure it, CloudFront removes <code translate="no">Authorization</code> from GET and HEAD requests, and from OPTIONS when OPTIONS responses are cached. It keeps it for DELETE, PATCH, POST and PUT. To forward it, put it in the cache policy, add it by name in an origin request policy, or forward all viewer headers. If it’s forwarded but not in the cache key, CloudFront can serve the same cached response to authorized and unauthorized viewers.</p>
+        <p>Older versions of AWS’s page said you couldn’t add <code translate="no">Authorization</code> individually in an origin request policy. The current page allows it. With OAC set to "Do not override authorization header", the viewer’s <code translate="no">Authorization</code> must be in the cache policy of every behavior using that origin. With the recommended "Sign requests" setting, CloudFront signs every origin request itself.</p>
 
         <h3 id="cf-headers">Headers CloudFront adds or refuses</h3>
         <p class="rule-ids">Rules H3, H4, H9 to H12</p>
-        <p>CloudFront always adds <code>X-Amz-Cf-Id</code> and adds or appends <code>X-Forwarded-For</code>. If <code>User-Agent</code> isn't forwarded, it becomes <code>Amazon CloudFront</code>. It can also add CloudFront headers for device type, viewer location, header order and TLS details. <code>CloudFront-Viewer-Address</code>, <code>-ASN</code>, <code>-ISP</code> and the TLS headers can go only in an origin request policy, not a cache policy.</p>
-        <p>You can't cache on <code>Cache-Control</code>, <code>Connection</code>, <code>Content-Length</code>, <code>Cookie</code>, <code>Max-Forwards</code>, <code>Pragma</code>, the <code>Proxy-*</code> headers, <code>Request-Range</code>, <code>TE</code>, <code>Trailer</code>, <code>Transfer-Encoding</code>, <code>Upgrade</code>, <code>X-Amz-Cf-Id</code>, <code>X-Edge-*</code>, <code>X-Forwarded-Proto</code> or <code>X-Real-IP</code>.</p>
+        <p>CloudFront always adds <code translate="no">X-Amz-Cf-Id</code> and adds or appends <code translate="no">X-Forwarded-For</code>. If <code translate="no">User-Agent</code> isn’t forwarded, it becomes <code translate="no">Amazon CloudFront</code>. It can also add CloudFront headers for device type, viewer location, header order and TLS details. <code translate="no">CloudFront-Viewer-Address</code>, <code translate="no">-ASN</code>, <code translate="no">-ISP</code> and the TLS headers can go only in an origin request policy, not a cache policy.</p>
+        <p>You can’t cache on <code translate="no">Cache-Control</code>, <code translate="no">Connection</code>, <code translate="no">Content-Length</code>, <code translate="no">Cookie</code>, <code translate="no">Max-Forwards</code>, <code translate="no">Pragma</code>, the <code translate="no">Proxy-*</code> headers, <code translate="no">Request-Range</code>, <code translate="no">TE</code>, <code translate="no">Trailer</code>, <code translate="no">Transfer-Encoding</code>, <code translate="no">Upgrade</code>, <code translate="no">X-Amz-Cf-Id</code>, <code translate="no">X-Edge-*</code>, <code translate="no">X-Forwarded-Proto</code> or <code translate="no">X-Real-IP</code>.</p>
 
         <h3 id="cf-s3">S3 origins</h3>
         <p class="rule-ids">Rules O6, O8, O9</p>
-        <p>OAC works with a regular S3 bucket endpoint, not a website endpoint; website endpoints are custom origins. OAC supports SSE-KMS and <code>PUT</code> and <code>DELETE</code>. S3 doesn't process cookies, so forwarding them only lowers the cache hit ratio. The managed AllViewer, AllViewerAndCloudFrontHeaders-2022-06, AllViewerExceptHostHeader and Elemental-MediaTailor-PersonalizedManifests policies don't forward <code>response-content-type</code>, <code>response-content-disposition</code> or <code>response-content-encoding</code> to S3.</p>
+        <p>OAC works with a regular S3 bucket endpoint, not a website endpoint; website endpoints are custom origins. OAC supports SSE-KMS and <code translate="no">PUT</code> and <code translate="no">DELETE</code>. S3 doesn’t process cookies, so forwarding them only lowers the cache hit ratio. The managed AllViewer, AllViewerAndCloudFrontHeaders-2022-06, AllViewerExceptHostHeader and Elemental-MediaTailor-PersonalizedManifests policies don’t forward <code translate="no">response-content-type</code>, <code translate="no">response-content-disposition</code> or <code translate="no">response-content-encoding</code> to S3.</p>
 
         <h3 id="cf-legacy">Legacy cache settings</h3>
         <p class="rule-ids">Rule L1</p>
-        <p>A behavior can still use legacy settings (<code>ForwardedValues</code> and TTLs on the behavior) instead of policies. AWS recommends cache and origin request policies. The tester doesn't model legacy behaviors; it labels them when you load a distribution config.</p>
+        <p>A behavior can still use legacy settings (<code translate="no">ForwardedValues</code> and TTLs on the behavior) instead of policies. AWS recommends cache and origin request policies. The tester doesn’t model legacy behaviors; it labels them when you load a distribution config.</p>
 
         <h3 id="cf-managed">AWS managed policies</h3>
         <!--@render cf-managed-tables-->

@@ -1,9 +1,7 @@
-// Marks the "On this page" link for the section being read.
-// The links work without JavaScript; this only adds aria-current.
+// Marks the current link in each section nav: the page's "On this page" row (.subnav)
+// and the explainer's rail (.toc). The links work without JavaScript; this only adds aria-current.
 
-export function wireSubnav(): void {
-  const nav = document.querySelector<HTMLElement>(".subnav");
-  if (!nav || !("IntersectionObserver" in window)) return;
+function wire(nav: HTMLElement): void {
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
   const targets = links
     .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
@@ -25,13 +23,16 @@ export function wireSubnav(): void {
     const list = current?.closest("ol");
     if (current && list && list.scrollWidth > list.clientWidth) {
       // Keep the current link visible when the list scrolls sideways on small screens.
-      {
-        const left = current.offsetLeft - 16;
-        if (left < list.scrollLeft || left + current.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = left;
-      }
+      const left = current.offsetLeft - 16;
+      if (left < list.scrollLeft || left + current.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = left;
     }
   };
   const observer = new IntersectionObserver(update, { rootMargin: "-30% 0px -69% 0px" });
   for (const { target } of targets) observer.observe(target);
   update();
+}
+
+export function wireSubnav(): void {
+  if (!("IntersectionObserver" in window)) return;
+  document.querySelectorAll<HTMLElement>(".subnav, .toc").forEach(wire);
 }

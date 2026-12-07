@@ -2,6 +2,7 @@
 // through `<!--@render header ...-->` and `<!--@render footer-->` markers.
 
 import { BRAND_URL, CONTACT_EMAIL } from "../../site.config.ts";
+import { icon } from "./icons.ts";
 
 const NAV = [
   { href: "/", label: "Tools", key: "home" },
@@ -22,9 +23,9 @@ export function header(active: string): string {
 <header class="site-header">
   <div class="wrap site-header-inner">
     <div class="lockup">
-      <a class="lockup-brand" href="${BRAND_HOME}">${MARK}<span>UtilLayer</span></a>
+      <a class="lockup-brand" href="${BRAND_HOME}" translate="no">${MARK}<span>UtilLayer</span></a>
       <span class="lockup-divider" aria-hidden="true"></span>
-      <a class="lockup-product" href="/">Cloud tools</a>
+      <a class="lockup-product" href="/" translate="no">Cloud tools</a>
     </div>
     <nav aria-label="Main"><ul class="nav">${links}</ul></nav>
   </div>
@@ -34,18 +35,28 @@ export function header(active: string): string {
 export function footer(): string {
   return `<footer class="site-footer">
   <div class="wrap site-footer-inner">
-    <div class="footer-credit">
-      <a class="credit" href="${BRAND_HOME}">${MARK}<span>A UtilLayer product</span></a>
-      <p class="footer-lead">Free AWS fix-it tools. Everything runs in your browser and nothing you paste is sent anywhere.</p>
+    <div class="footer-about">
+      <a class="lockup-brand" href="${BRAND_HOME}" translate="no">${MARK}<span>UtilLayer</span></a>
+      <p class="footer-lead">Free tools for AWS errors. They run in your browser, and nothing you paste is sent anywhere.</p>
     </div>
-    <nav aria-label="Footer">
-      <ul class="footer-links">
-        <li><a href="/">All tools</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li>
-      </ul>
+    <nav class="footer-nav" aria-label="Footer">
+      <div class="footer-group">
+        <h2 class="footer-heading">Cloud tools</h2>
+        <ul>
+          <li><a href="/">All tools</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-group">
+        <h2 class="footer-heading">Contact</h2>
+        <ul>
+          <li><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></li>
+          <li><a href="${BRAND_HOME}" translate="no">utillayer.com${icon("arrow-up-right")}</a></li>
+        </ul>
+      </div>
     </nav>
+    <p class="footer-legal"><a href="${BRAND_HOME}">A <span translate="no">UtilLayer</span> product</a>. No accounts, cookies or analytics.</p>
   </div>
 </footer>`;
 }
