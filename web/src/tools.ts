@@ -33,4 +33,11 @@ export const TOOLS: ToolEntry[] = [
     summary: "See which behavior a request hits and what reaches your origin.",
     live: true,
   },
+  {
+    slug: "s3-access-denied",
+    name: "S3 Access Denied (403) explainer",
+    problem: "AccessDenied when calling the GetObject operation",
+    summary: "Paste the error to see which policy said no, or paste your policies to see why S3 refuses the request.",
+    live: true,
+  },
 ];

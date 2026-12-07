@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 Access Denied (403): AccessDenied when calling GetObject, explained</title>
+  <meta name="description" content="Paste an S3 AccessDenied error to see which policy refused it, or paste your identity and bucket policies to find out why S3 returns 403. Bucket ARN vs object ARN, 403 instead of 404, KMS, Block Public Access and cross-account rules.">
+  <link rel="canonical" href="https://cloud.utillayer.com/s3-access-denied/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="S3 Access Denied (403) explainer">
+  <meta property="og:description" content="Which policy said no, and how to fix it. Runs in your browser.">
+  <meta property="og:url" content="https://cloud.utillayer.com/s3-access-denied/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/tools/s3-access-denied/page.ts"></script>
+</head>
+<body>
+<!--@render header tool-->
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> S3 Access Denied</p>
+      <h1>S3 Access Denied (403): "AccessDenied when calling the GetObject operation"</h1>
+      <p class="lead">S3 returns 403 when a policy denies the request explicitly or when nothing allows it. Newer error messages say which kind of policy said no, so paste yours and read it. If the message is the old generic "Access Denied", paste your policies instead. The usual causes are the bucket ARN where an object ARN belongs, a missing <code>s3:ListBucket</code> (which turns a 404 into a 403), SSE-KMS permissions, and cross-account rules where both sides must allow.</p>
+    </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#decode">Decode the error</a></li>
+        <li><a href="#evaluate">Check your policies</a></li>
+        <li><a href="#s3-messages">How it works</a></li>
+      </ol>
+    </nav>
+
+    <noscript>
+      <div class="callout callout-warn"><p>The decoder and the policy checker need JavaScript. The worked examples below and the explanations work without it.</p></div>
+    </noscript>
+
+    <section class="tool-section" id="decode" aria-labelledby="decode-title">
+      <div class="section-head">
+        <h2 id="decode-title">Which policy said no?</h2>
+        <p>Paste the error from the AWS CLI, an SDK, CloudTrail or the XML body. The caller ARN, action, resource and policy type are read for you.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="s3-decode-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>The error</legend>
+            <div class="field">
+              <label for="s3-error">Error message</label>
+              <textarea id="s3-error" rows="9" spellcheck="false" autocomplete="off" wrap="soft"><!--@render s3-example-error--></textarea>
+              <p class="hint">Works with the old generic message too. <button type="button" class="link-btn js-only" id="s3-error-example">Load the example</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="s3-decode-output" aria-live="polite"><!--@render s3-decode-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="evaluate" aria-labelledby="evaluate-title">
+      <div class="section-head">
+        <h2 id="evaluate-title">Would these policies allow it?</h2>
+        <p>Paste the identity policy of the caller and the bucket policy. The tool checks Effect, Action, Resource and Principal, lets an explicit deny win, and applies the same-account and cross-account rules. It does not evaluate <code>Condition</code> blocks: a statement with one is shown as "can't tell". Organization policies, permissions boundaries and VPC endpoint policies are not evaluated either.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="s3-eval-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>The request</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="s3-action">Action</label>
+                <input id="s3-action" type="text" value="<!--@render s3-example action-->" autocomplete="off" spellcheck="false" placeholder="s3:GetObject">
+              </div>
+              <div class="field">
+                <label for="s3-owner">Bucket owner account</label>
+                <input id="s3-owner" type="text" inputmode="numeric" value="<!--@render s3-example bucketOwnerAccount-->" autocomplete="off" spellcheck="false" placeholder="123456789012">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s3-resource">Resource ARN</label>
+              <input id="s3-resource" type="text" value="<!--@render s3-example resource-->" autocomplete="off" spellcheck="false" placeholder="arn:aws:s3:::my-bucket/key">
+              <p class="hint">An object ARN for object actions, the bucket ARN for <code>s3:ListBucket</code>.</p>
+            </div>
+            <div class="field">
+              <label for="s3-principal">Caller ARN</label>
+              <input id="s3-principal" type="text" value="<!--@render s3-example principalArn-->" autocomplete="off" spellcheck="false" placeholder="arn:aws:iam::123456789012:role/MyRole" aria-describedby="s3-principal-hint">
+              <p class="hint" id="s3-principal-hint">The ARN from the error, or <code>aws sts get-caller-identity</code>. A role session ARN (<code>assumed-role/Name/session</code>) is fine.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="s3-anon"> The request is anonymous (unsigned)</label>
+          </fieldset>
+          <fieldset>
+            <legend>Policies</legend>
+            <div class="field">
+              <label for="s3-identity">Identity policy of the caller <span class="opt">JSON</span></label>
+              <textarea id="s3-identity" rows="9" spellcheck="false" autocomplete="off" wrap="off"><!--@render s3-example identityPolicy--></textarea>
+            </div>
+            <div class="field">
+              <label for="s3-bucket">Bucket policy <span class="opt">JSON, leave empty if none</span></label>
+              <textarea id="s3-bucket" rows="7" spellcheck="false" autocomplete="off" wrap="off"><!--@render s3-example bucketPolicy--></textarea>
+              <p class="hint">Leaving a policy empty means "not provided": the tool says "can't tell" if that policy could change the answer.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Encryption and public access <span class="opt">optional</span></legend>
+            <div class="field">
+              <label for="s3-sse">Object encryption</label>
+              <select id="s3-sse"><option value="none" selected>SSE-S3 or none</option><option value="kms">SSE-KMS with a customer managed key</option><option value="managed">SSE-KMS with the AWS managed key (aws/s3)</option></select>
+            </div>
+            <div class="field" id="s3-kms-field" hidden>
+              <label for="s3-kms-policy">KMS key policy <span class="opt">JSON</span></label>
+              <textarea id="s3-kms-policy" rows="6" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+              <p class="hint">The key is assumed to be in the bucket owner's account.</p>
+            </div>
+            <label class="check"><input type="checkbox" id="s3-bpa-restrict"> Block Public Access: <code>RestrictPublicBuckets</code> is on</label>
+          </fieldset>
+          <p class="hint"><button type="button" class="link-btn js-only" id="s3-eval-example">Load the example</button></p>
+        </form>
+        <div class="gen-out" id="s3-eval-output" aria-live="polite"><!--@render s3-eval-output--></div>
+      </div>
+    </section>
+
+    <section class="explainer" aria-labelledby="s3-explainer-title">
+      <aside class="toc" aria-label="Explainer sections">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#s3-messages">Reading the error message</a></li>
+          <li><a href="#s3-evaluation">Same account vs cross account</a></li>
+          <li><a href="#s3-arns">Bucket ARN vs object ARN</a></li>
+          <li><a href="#s3-404">403 instead of 404</a></li>
+          <li><a href="#s3-kms">SSE-KMS</a></li>
+          <li><a href="#s3-bpa">Block Public Access</a></li>
+          <li><a href="#s3-acls">Object Ownership and ACLs</a></li>
+          <li><a href="#s3-other">Requester Pays and presigned URLs</a></li>
+          <li><a href="#s3-sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <h2 id="s3-explainer-title">Why S3 returns Access Denied, explained</h2>
+        <p class="checked">Rules checked against the Amazon S3 and IAM user guides on December 7, 2026. Facts and their sources are listed in the project's <code>docs/s3-access-denied-facts.md</code>.</p>
+
+        <h3 id="s3-messages">Reading the error message</h3>
+        <p class="rule-ids">Rules M1 to M11</p>
+        <p>For requests inside one account or one AWS Organization, S3 says which kind of policy refused. The format is <code>User ARN is not authorized to perform ACTION on "RESOURCE" because CONTEXT</code>. An explicit deny reads <code>with an explicit deny in a TYPE policy</code>. An implicit deny, where nothing allowed it, reads <code>because no TYPE policy allows the ACTION action</code>. The types are identity-based, resource-based (bucket and access point policies), service control, resource control, permissions boundary, session and VPC endpoint.</p>
+        <p>Explicit denies from service control policies, resource control policies, identity-based policies, session policies and permissions boundaries also give the policy ARN. If several policy types deny, or one request fails for several reasons, the message names only one. Cross-account requests from outside your organization, directory buckets, and VPC endpoint denials get the generic <code>Access Denied</code> with no detail.</p>
+        <p>Two Block Public Access settings reuse the resource-based wording: <code>IgnorePublicAcls</code> shows up as "no resource-based policy allows", and <code>RestrictPublicBuckets</code> as "an explicit deny in a resource-based policy". Block Public Access also has its own messages, such as "public ACLs are prevented by the BlockPublicAcls setting", and a blocked SSE-C upload has one more.</p>
+
+        <h3 id="s3-evaluation">Same account vs cross account</h3>
+        <p class="rule-ids">Rules E1 to E11</p>
+        <ul>
+          <li>An explicit <code>Deny</code> in any applicable policy always wins. No <code>Allow</code> anywhere is an implicit deny.</li>
+          <li>Same account: an <code>Allow</code> in the identity policy or the bucket policy is enough, as long as nothing denies.</li>
+          <li>Cross account: the caller's identity policy and the bucket policy must both allow. The bucket policy is evaluated in the bucket's account and the identity policy in the caller's account.</li>
+          <li>A bucket policy <code>Principal</code> of <code>arn:aws:iam::ACCOUNT:root</code>, or just the account ID, delegates to the account: the role's own identity policy must still allow the action. It does not name the role.</li>
+          <li><code>"Principal": "*"</code> and <code>{"AWS": "*"}</code> are the same. A wildcard can't match part of a principal ARN.</li>
+          <li>Bucket policy <code>Allow</code> statements apply only to objects owned by the bucket owner's account. <code>Deny</code> statements apply to every object.</li>
+          <li>With no bucket policy, the bucket allows the owner account's identities (which still need their own allow) and denies everyone else and anonymous requests.</li>
+        </ul>
+        <p>The checker does not evaluate <code>Condition</code> blocks or policy variables, and does not model SCPs, RCPs, permissions boundaries, session policies, VPC endpoint policies or ACLs. When a statement has a condition, it says "can't tell" instead of guessing. That choice is the tool's own and is marked Inferred.</p>
+
+        <h3 id="s3-arns">Bucket ARN vs object ARN</h3>
+        <p class="rule-ids">Rules R1 to R3, R5</p>
+        <p>Bucket actions such as <code>s3:ListBucket</code> need the bucket ARN, <code>arn:aws:s3:::my-bucket</code>. Object actions such as <code>s3:GetObject</code> and <code>s3:PutObject</code> need an object ARN, <code>arn:aws:s3:::my-bucket/*</code>, and the slash after the bucket name is required. A policy that allows <code>s3:GetObject</code> on the bucket ARN, or <code>s3:ListBucket</code> on <code>my-bucket/*</code>, matches nothing. <code>ListObjectsV2</code> and <code>HeadBucket</code> both need <code>s3:ListBucket</code>, and <code>HeadObject</code> needs <code>s3:GetObject</code>. A request that sends an <code>x-amz-expected-bucket-owner</code> that doesn't match the bucket's owner also gets 403.</p>
+
+        <h3 id="s3-404">403 instead of 404</h3>
+        <p class="rule-ids">Rules R3, R4</p>
+        <p>When you <code>GetObject</code> a key that doesn't exist, S3 returns 404 Not Found if you have <code>s3:ListBucket</code> on the bucket and 403 Access Denied if you don't. A 403 on a key you believe exists can therefore be a typo in the key, or the wrong bucket or region, hidden by a missing <code>s3:ListBucket</code>. The checker reports this when it finds no <code>s3:ListBucket</code> for the caller.</p>
+
+        <h3 id="s3-kms">SSE-KMS</h3>
+        <p class="rule-ids">Rules K1 to K6</p>
+        <p>SSE-S3 and SSE-C need no extra permissions. With SSE-KMS and a customer managed key, uploads need <code>kms:GenerateDataKey</code> and downloads and multipart uploads need <code>kms:Decrypt</code> on the key, and the key policy must allow the caller. With the AWS managed key <code>aws/s3</code>, the caller must be in the account that owns the key.</p>
+        <p>AWS documents the key policy requirement. That a key policy naming only the account root also needs an identity policy allowance, and that another account needs both, comes from the general KMS rules and is marked Inferred here. The checker matches KMS statements in the identity policy by action only, because it doesn't ask for the key ARN.</p>
+
+        <h3 id="s3-bpa">Block Public Access</h3>
+        <p class="rule-ids">Rules B1 to B3</p>
+        <p>The four settings can be applied to an access point, a bucket and an account, and the most restrictive combination applies. New buckets have all four on since April 2023. <code>RestrictPublicBuckets</code> limits a bucket that has a public policy to AWS service principals and authorized users in the bucket owner's account, so it blocks every cross-account caller and every anonymous request, however the policy is written.</p>
+
+        <h3 id="s3-acls">Object Ownership and ACLs</h3>
+        <p class="rule-ids">Rules A1 to A3</p>
+        <p>With <strong>Bucket owner enforced</strong>, the default, ACLs are disabled and don't cause 403s. With <strong>Bucket owner preferred</strong> or <strong>Object writer</strong>, an object written by another account belongs to that account, so your bucket policy <code>Allow</code> doesn't reach it. ACLs can only grant; they never override an explicit deny. The recommended fix is to disable ACLs after moving ACL permissions into the bucket policy. Others are to copy the object back into the bucket or have the writer re-upload with <code>bucket-owner-full-control</code>.</p>
+
+        <h3 id="s3-other">Requester Pays and presigned URLs</h3>
+        <p class="rule-ids">Rules Q1, P1 to P3, L1</p>
+        <p>A Requester Pays bucket returns 403 unless the request says the requester pays: <code>--request-payer requester</code> on the CLI or the <code>x-amz-request-payer: requester</code> header in an SDK.</p>
+        <p>A presigned URL carries the permissions of whoever signed it, so it fails when that principal can't do the action or a bucket policy denies it. It also stops at its expiry or when the signing credentials expire, whichever comes first. A URL signed with a role session ends with the session even if you asked for 7 days. S3 checks the expiry when the request arrives. AWS doesn't quote the expired-URL message in these pages, so reading <code>Request has expired</code> that way is marked Inferred. With Object Lock, a permanent delete of a protected object version also returns 403.</p>
+
+        <h3 id="s3-sources">Sources</h3>
+        <ul class="sources">
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html">Troubleshoot access denied (403 Forbidden) errors in Amazon S3</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html">How Amazon S3 works with IAM</a></li>
+          <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html">IAM: Cross-account policy evaluation logic</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html">S3 API reference: GetObject</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html">Download and upload objects with presigned URLs</a></li>
+        </ul>
+        <p>Found something wrong or out of date? Write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

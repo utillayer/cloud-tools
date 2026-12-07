@@ -8,6 +8,8 @@ UtilLayer's free AWS fix-it tools at `https://cloud.utillayer.com`. Each tool an
 |---|---|
 | `/` | Collection home: what this is, the list of tools, by UtilLayer |
 | `/github-oidc-aws/` | Tool 1: GitHub Actions OIDC trust lab |
+| `/cloudfront-behavior/` | Tool 3 |
+| `/s3-access-denied/` | Tool 4: S3 Access Denied explainer |
 | `/about/`, `/privacy/` | Who builds it; "nothing you paste leaves your browser, no analytics, no cookies" |
 | `/404.html` | Not found |
 
@@ -77,6 +79,18 @@ Part A, path matching: the user lists cache behaviors in order (path pattern, or
 Part B, what reaches the origin: the user picks the cache policy and origin request policy (AWS managed ones by name, or custom lists of headers, cookies and query strings) and the origin type (S3 with OAC, Lambda function URL with OAC, custom origin). The tool shows what is in the cache key, what is forwarded, and warns about known traps (forwarding Host to S3 or Lambda URLs, headers CloudFront does not allow in an origin request policy, Authorization handling, query strings dropped by CachingOptimized).
 
 Part C, explainer: static, crawlable sections for each trap, with sources.
+
+## Tool 4: S3 Access Denied explainer (`/s3-access-denied/`)
+
+Target searches: "S3 Access Denied (403)"; "AccessDenied when calling the GetObject operation"; "because no identity-based policy allows the s3:GetObject action"; "with an explicit deny in a resource-based policy"; "S3 403 instead of 404".
+
+Facts: `docs/s3-access-denied-facts.md` (AWS documentation only, with IDs; inferences are marked).
+
+Part A, decode an error: the user pastes an AccessDenied message (CLI text or XML). The tool extracts the principal ARN, action, resource, the named policy type and whether the deny is explicit or implicit, then explains it in plain language with ordered fix steps that cite fact IDs. Unknown or generic "Access Denied" messages get a checklist ordered by likelihood.
+
+Part B, evaluate policies: the user gives the action, resource, principal ARN, bucket owner account, and optionally the identity policy, bucket policy, KMS key policy, whether SSE-KMS is used, whether Block Public Access restricts public buckets, and whether the caller is anonymous. The tool evaluates Effect, Action/NotAction, Resource/NotResource, Principal (account, ARN, `*`) and wildcards. Explicit deny wins. Same account: an allow in either policy is enough. Cross account: both must allow. It evaluates no conditions: a statement with a Condition (or a policy variable) is reported as "depends on conditions, can't tell". Detectors: bucket ARN vs object ARN, missing `s3:ListBucket` (403 instead of 404), missing KMS permissions, account root vs role principal, wildcard in a Principal ARN.
+
+Part C, explainer: static, crawlable sections for each cause with fact links and sources. Everything runs in the browser.
 
 ## Non-goals for now
 

@@ -26,6 +26,7 @@ import {
   renderPaths,
   renderPolicy,
 } from "./tools/cloudfront-behavior/render.ts";
+import { EXAMPLE_ERROR as S3_ERROR, EXAMPLE_EVAL as S3_EVAL, renderDecode as renderS3Decode, renderEval as renderS3Eval } from "./tools/s3-access-denied/render.ts";
 import { buildTrustPolicy, policyJson } from "./tools/github-oidc-aws/policy.ts";
 import { EXAMPLE_STATE, renderGenerator, renderRow } from "./tools/github-oidc-aws/render.ts";
 
@@ -75,6 +76,11 @@ export const renderers: Record<string, (arg: string) => string> = {
   "cf-policy-output": () => renderPolicy(CF_POLICY),
   "cf-checked": () => MANAGED_CHECKED_ON,
   "cf-managed-tables": () => managedPolicyTables(),
+
+  "s3-example-error": () => esc(S3_ERROR),
+  "s3-decode-output": () => renderS3Decode(S3_ERROR),
+  "s3-example": (field) => esc(String(S3_EVAL[field as keyof typeof S3_EVAL] ?? "")),
+  "s3-eval-output": () => renderS3Eval(S3_EVAL),
 
   "oidc-rows": () => EXAMPLE_STATE.rows.map(renderRow).join(""),
   "oidc-output": () => renderGenerator(EXAMPLE_STATE).html,
