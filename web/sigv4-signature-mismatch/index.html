@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignatureDoesNotMatch: The request signature we calculated does not match the signature you provided</title>
+  <meta name="description" content="Paste the S3 SignatureDoesNotMatch error, a presigned URL or your own canonical request. See which part of the SigV4 signature differs: clock, region, path encoding, headers, host or payload hash. Runs in your browser, never asks for a secret key.">
+  <link rel="canonical" href="https://cloud.utillayer.com/sigv4-signature-mismatch/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="SignatureDoesNotMatch decoder">
+  <meta property="og:description" content="Which part of the SigV4 signature differs, and how to fix it. Runs in your browser.">
+  <meta property="og:url" content="https://cloud.utillayer.com/sigv4-signature-mismatch/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/tools/sigv4-signature-mismatch/page.ts"></script>
+</head>
+<body>
+<!--@render header tool-->
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> SignatureDoesNotMatch</p>
+      <h1>SignatureDoesNotMatch: The request signature we calculated does not match the signature you provided</h1>
+      <p class="lead">S3 builds the signature again from the request it received. If it gets a different answer, it returns 403 and, often, the exact string it signed. Paste the error, a presigned URL, or the canonical request your own signer built, and see which part differs: the clock, the Region in the credential scope, path encoding, a header added after signing, a host rewritten by a proxy, or the payload hash. Everything runs in this page. <strong>This tool never asks for a secret key and never needs one. Don't paste one.</strong></p>
+    </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#decode">Decode the error</a></li>
+        <li><a href="#presigned">Check a presigned URL</a></li>
+        <li><a href="#compare">Compare canonical requests</a></li>
+        <li><a href="#sig-canonical">How it works</a></li>
+      </ol>
+    </nav>
+
+    <noscript>
+      <div class="callout callout-warn"><p>The decoder, the URL checker and the comparison need JavaScript. The worked examples below and the explanations work without it.</p></div>
+    </noscript>
+
+    <section class="tool-section" id="decode" aria-labelledby="decode-title">
+      <div class="section-head">
+        <h2 id="decode-title">What did S3 sign?</h2>
+        <p>Paste the XML error body (or the CLI text). The access key ID, string to sign and canonical request are read for you. If only the <code>StringToSignBytes</code> and <code>CanonicalRequestBytes</code> hex fields are there, they are decoded.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="sig-decode-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>The error</legend>
+            <div class="field">
+              <label for="sig-error">Error response</label>
+              <textarea id="sig-error" rows="12" spellcheck="false" autocomplete="off" wrap="soft"><!--@render sig-example-error--></textarea>
+              <p class="hint">Paste access key IDs freely, they are not secret. Never paste a secret access key. <button type="button" class="link-btn js-only" id="sig-error-example">Load the example</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="sig-decode-output" aria-live="polite"><!--@render sig-decode-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="presigned" aria-labelledby="presigned-title">
+      <div class="section-head">
+        <h2 id="presigned-title">Is this presigned URL valid?</h2>
+        <p>Paste the whole URL. The tool reads the algorithm, credential, date, expiry, signed headers and host and flags what can't work: expired, wrong Region, expiry over 7 days, mismatched dates, a temporary key with no session token. It can't check the signature itself, because that needs the secret key. A presigned URL grants access, so paste only one you are happy to expire or have already revoked.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="sig-url-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>The URL</legend>
+            <div class="field">
+              <label for="sig-url">Presigned URL</label>
+              <textarea id="sig-url" rows="9" spellcheck="false" autocomplete="off" wrap="soft"><!--@render sig-example-url--></textarea>
+              <p class="hint">Line breaks are ignored. <button type="button" class="link-btn js-only" id="sig-url-example">Load the example</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="sig-url-output" aria-live="polite"><!--@render sig-url-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">Where does your canonical request differ?</h2>
+        <p>Optional. Paste the canonical request your own signer built (most SDKs can log it). It is compared with the one from the error in the first box above, part by part: method, path, query, headers, signed headers and payload hash.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="sig-compare-form" class="panel form" novalidate>
+          <fieldset>
+            <legend>Your canonical request</legend>
+            <div class="field">
+              <label for="sig-yours">Canonical request from your signer</label>
+              <textarea id="sig-yours" rows="12" spellcheck="false" autocomplete="off" wrap="off"><!--@render sig-example-yours--></textarea>
+              <p class="hint">Six parts, with a blank line after the headers. <button type="button" class="link-btn js-only" id="sig-yours-example">Load the example</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="sig-compare-output" aria-live="polite"><!--@render sig-compare-output--></div>
+      </div>
+    </section>
+
+    <section class="explainer" aria-labelledby="sig-explainer-title">
+      <aside class="toc" aria-label="Explainer sections">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#sig-canonical">The canonical request</a></li>
+          <li><a href="#sig-string">String to sign and credential scope</a></li>
+          <li><a href="#sig-presigned">Presigned URLs</a></li>
+          <li><a href="#sig-errors">The S3 error response</a></li>
+          <li><a href="#sig-causes">Common causes</a></li>
+          <li><a href="#sig-sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <h2 id="sig-explainer-title">Why SignatureDoesNotMatch happens, explained</h2>
+        <p class="checked">Rules checked against the AWS IAM and S3 documentation on December 7, 2026. Some S3 pages could not be re-read that day, and the rules from them are marked Inferred. Facts and sources are listed in the project's <code>docs/sigv4-facts.md</code>.</p>
+
+        <h3 id="sig-canonical">The canonical request</h3>
+        <p class="rule-ids">Rules C1 to C11</p>
+        <p>The signer writes the request in a fixed form with six parts on separate lines: the HTTP method, the URI-encoded path, the sorted and encoded query string, the headers (lowercase names, trimmed values, sorted), the list of signed header names, and the hash of the body. S3 does the same with the request it received. The signature matches only if every character agrees.</p>
+        <ul>
+          <li>URI encoding: everything except <code>A-Z a-z 0-9 - . _ ~</code> is percent-encoded with uppercase hex. A space is <code>%20</code>, never <code>+</code>. The <code>/</code> in an object key is not encoded. S3 encodes the path once. Most other services encode it twice, which is marked Inferred here.</li>
+          <li>Query: names and values are encoded, then sorted by name. <code>?acl</code> becomes <code>acl=</code>.</li>
+          <li>Headers: <code>host</code> and every <code>x-amz-*</code> header you send must be signed, including <code>x-amz-security-token</code> for temporary credentials. If a <code>Content-Type</code> is present it must be signed too. Don't sign headers proxies change, such as <code>user-agent</code>, <code>connection</code> or <code>x-amzn-trace-id</code>.</li>
+          <li>Payload: lowercase hex SHA-256 of the body. For S3, <code>x-amz-content-sha256</code> is required and carries it. <code>UNSIGNED-PAYLOAD</code> goes in the canonical request and in that header, as the same value.</li>
+        </ul>
+
+        <h3 id="sig-string">String to sign and credential scope</h3>
+        <p class="rule-ids">Rules T1 to T5</p>
+        <p>The string to sign has four lines: the algorithm (<code>AWS4-HMAC-SHA256</code>), the request time in UTC as <code>YYYYMMDDTHHMMSSZ</code>, the credential scope, and the hash of the canonical request. The scope is <code>YYYYMMDD/region/service/aws4_request</code>. Its date must match the request date, and it locks the signature to one Region and one service. A key derived from the secret access key, the date, Region and service then signs this string. Only your signer holds the secret, so this page never needs it.</p>
+
+        <h3 id="sig-presigned">Presigned URLs</h3>
+        <p class="rule-ids">Rules P1 to P9</p>
+        <p>A presigned URL carries the signing data in its query: <code>X-Amz-Algorithm</code>, <code>X-Amz-Credential</code>, <code>X-Amz-Date</code>, <code>X-Amz-Expires</code>, <code>X-Amz-SignedHeaders</code> and <code>X-Amz-Signature</code>, plus <code>X-Amz-Security-Token</code> with temporary credentials. The maximum expiry is 7 days (604800 seconds), and the S3 console allows 1 minute to 12 hours. A URL signed with a role session stops working when the session ends, even if you asked for longer. S3 checks the expiry when the request arrives. Any header listed in <code>X-Amz-SignedHeaders</code> besides <code>host</code> must be sent with the signed value.</p>
+
+        <h3 id="sig-errors">The S3 error response</h3>
+        <p class="rule-ids">Rules E1 to E4</p>
+        <p>The XML body of a <code>SignatureDoesNotMatch</code> error usually has <code>AWSAccessKeyId</code>, <code>StringToSign</code>, <code>SignatureProvided</code>, <code>CanonicalRequest</code> and the same two as hex bytes (<code>StringToSignBytes</code>, <code>CanonicalRequestBytes</code>). The canonical request in the error is what S3 built from the request that arrived, so it is the version to compare your signer's output against. <code>RequestTimeTooSkewed</code> is a separate error for a request more than 15 minutes off S3's clock. These details are marked Inferred because the error reference page could not be re-read on the checking date.</p>
+
+        <h3 id="sig-causes">Common causes</h3>
+        <p class="rule-ids">Rules X1 to X8</p>
+        <ul>
+          <li><strong>Clock skew.</strong> Sync the signing machine with NTP. Sign again on every retry. (X1)</li>
+          <li><strong>A proxy changed something.</strong> Proxies can edit headers or the query string. Test without the proxy. (X2)</li>
+          <li><strong>Wrong Region in the scope.</strong> A scope is valid for one Region. Sign for the bucket's Region and call that Region's endpoint. (X3)</li>
+          <li><strong>A header added or changed after signing.</strong> <code>Content-Type</code> is the usual one. Sign it and send exactly that value. (X4)</li>
+          <li><strong>The Host header changed.</strong> CloudFront, a gateway or a custom domain that sends another Host to S3 breaks the signature. (X5)</li>
+          <li><strong>Path encoding.</strong> Space as <code>%20</code>, uppercase hex, unicode as UTF-8 bytes, once for S3. (X6)</li>
+          <li><strong>Virtual-hosted vs path-style.</strong> The host and the path differ between the two, so use the same style to sign and to send. (X7)</li>
+          <li><strong>Wrong secret key.</strong> The signer holds a secret that does not belong to the access key ID. (X8)</li>
+        </ul>
+
+        <h3 id="sig-sources">Sources</h3>
+        <ul class="sources">
+          <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/create-signed-request.html">Create a signed AWS API request</a></li>
+          <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-signing-elements.html">Elements of an AWS API request signature</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html">Download and upload objects with presigned URLs</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html">S3 API reference: Authenticating requests using query parameters (SigV4)</a></li>
+          <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html">S3 API reference: Error responses</a></li>
+        </ul>
+        <p>Found something wrong or out of date? Write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>

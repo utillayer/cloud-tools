@@ -92,6 +92,20 @@ Part B, evaluate policies: the user gives the action, resource, principal ARN, b
 
 Part C, explainer: static, crawlable sections for each cause with fact links and sources. Everything runs in the browser.
 
+## Tool 5: SignatureDoesNotMatch decoder (`/sigv4-signature-mismatch/`)
+
+Target searches: "SignatureDoesNotMatch: The request signature we calculated does not match the signature you provided"; "S3 presigned URL SignatureDoesNotMatch"; "SigV4 canonical request mismatch"; "RequestTimeTooSkewed".
+
+Facts: `docs/sigv4-facts.md` (AWS documentation only, with IDs; inferences are marked). The tool never asks for or handles a secret key, and the page says so.
+
+Part A, decode an error: the user pastes the S3 XML error (or CLI text). The tool extracts the access key ID, `StringToSign` and `CanonicalRequest` (decoding the `...Bytes` hex forms when only those are present), explains the string to sign (algorithm, date, credential scope, hash) and the canonical request, and lists likely causes with fact IDs.
+
+Part B, check a presigned URL: the user pastes the URL. The tool reads algorithm, credential (key ID, date, region, service, terminator), `X-Amz-Date`, `X-Amz-Expires`, signed headers and token presence, and reports findings: expired (against the current time), region in the scope vs the host, expiry over 604800, credential date vs `X-Amz-Date`, `ASIA` key without `X-Amz-Security-Token`, host not signed, host style (virtual-hosted, path-style, other), and extra signed headers that must be sent unchanged.
+
+Part C, diff canonical requests (optional): the user pastes the canonical request their signer built. The tool splits both into method, path, query, headers, signed headers and payload hash, and names each differing part with a likely cause and fix (path encoding, header added or changed, host changed, payload hash, query order).
+
+Part D, explainer: static, crawlable sections for the signing steps and each cause, with fact links and sources. Everything runs in the browser.
+
 ## Non-goals for now
 
 No accounts, no saving, no analytics, no ads.

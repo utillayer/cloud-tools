@@ -40,4 +40,11 @@ export const TOOLS: ToolEntry[] = [
     summary: "Paste the error to see which policy said no, or paste your policies to see why S3 refuses the request.",
     live: true,
   },
+  {
+    slug: "sigv4-signature-mismatch",
+    name: "SignatureDoesNotMatch decoder",
+    problem: "The request signature we calculated does not match the signature you provided",
+    summary: "Paste the S3 error, a presigned URL or your canonical request to see which part of the SigV4 signature differs.",
+    live: true,
+  },
 ];
