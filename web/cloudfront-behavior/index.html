@@ -24,11 +24,11 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> CloudFront behaviors</p>
       <h1>CloudFront path pattern not matching? Test behavior order and what reaches your origin</h1>
       <p class="lead">CloudFront uses the first cache behavior whose path pattern matches, so a broad pattern above a narrow one wins.</p>
-      <p class="intro">List your behaviors in order and test real paths. Then check what your cache and origin request policies send. The usual traps are forwarding the viewer’s <code translate="no">Host</code> to S3 or a Lambda function URL, <code translate="no">x-amz-content-sha256</code> in an origin request policy, and a 403 from a Lambda function URL with OAC.</p>
+      <p class="intro">List your behaviors in order and test real paths. Then check what your cache and origin request policies send. The usual traps are forwarding the viewer’s <code translate="no">Host</code> header to S3 or a Lambda function URL, a missing payload hash on POST requests to a Lambda function URL, and a 403 from a Lambda function URL with OAC.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">
@@ -55,7 +55,7 @@
             <legend>Cache behaviors, in order</legend>
             <div class="brow-head" aria-hidden="true"><span></span><span>Path pattern</span><span>Origin</span></div>
             <ol class="brows" id="cf-rows"><!--@render cf-rows--></ol>
-            <button type="button" class="btn btn-quiet js-only" id="cf-add-row">Add behavior</button>
+            <button type="button" class="btn btn-tertiary js-only" id="cf-add-row"><!--@render icon plus-->Add behavior</button>
             <div class="field default-row">
               <label for="cf-default-origin">Default behavior (*) origin</label>
               <input id="cf-default-origin" type="text" value="site" autocomplete="off" spellcheck="false">
@@ -74,7 +74,7 @@
             <div class="field">
               <label for="cf-config-json">Paste the JSON output</label>
               <textarea id="cf-config-json" rows="6" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="cf-config-hint"></textarea>
-              <p class="hint" id="cf-config-hint">Run <code translate="no">aws cloudfront get-distribution-config --id DISTRIBUTION_ID</code>. The JSON is read on this page and never uploaded.</p>
+              <div class="hint" id="cf-config-hint"><p>Run this command and paste its output. This page reads the JSON and never uploads it.</p><code class="code-line" translate="no">aws cloudfront get-distribution-config --id DISTRIBUTION_ID</code></div>
             </div>
             <button type="button" class="btn" id="cf-load">Load behaviors</button>
             <div id="cf-config-status" class="config-status" aria-live="polite"></div>

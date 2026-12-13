@@ -2,6 +2,7 @@
 // build time, so the static page shows the same output JavaScript produces.
 
 import { codeBlock, esc, richText } from "../../shared/html.ts";
+import { icon } from "../../shared/icons.ts";
 import type { CheckResult, ConditionResult, StatementResult, Tri } from "./checker.ts";
 import { buildCli, buildTerraform, buildTrustPolicy, buildWorkflow, policyJson } from "./policy.ts";
 import {
@@ -190,7 +191,7 @@ export function renderRow(row: SubjectRow, index: number): string {
   <input id="row-name-${index}" data-row-name type="text" value="${esc(name)}" placeholder="${placeholder}" autocomplete="off" spellcheck="false"${
     row.kind === "pull_request" ? ' disabled aria-describedby="row-pr-hint"' : ` aria-describedby="err-row-${index}"`
   }>
-  <button type="button" class="btn-icon" data-row-remove aria-label="Remove row ${index + 1}">Remove</button>
+  <button type="button" class="btn-icon" data-row-remove aria-label="Remove row ${index + 1}" title="Remove row">${icon("x")}</button>
   <p class="field-error" id="err-row-${index}" data-error-for="row-${index}"></p>
 </li>`;
 }

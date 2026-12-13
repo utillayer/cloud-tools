@@ -3,7 +3,7 @@
 
 import { footer, header } from "./shared/layout.ts";
 import { codeBlock, esc } from "./shared/html.ts";
-import { icon } from "./shared/icons.ts";
+import { icon, type IconName } from "./shared/icons.ts";
 import { TOOLS } from "./tools.ts";
 import {
   CATALOG_CHECKED_ON,
@@ -42,6 +42,7 @@ function titleWithArrow(name: string): string {
 export const renderers: Record<string, (arg: string) => string> = {
   header: (active) => header(active),
   footer: () => footer(),
+  icon: (name) => icon(name as IconName),
 
   "tool-list": () => {
     const live = TOOLS.filter((t) => t.live);

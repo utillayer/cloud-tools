@@ -20,12 +20,28 @@
   src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
 }
 
+/* Edge fades on sideways-scrolling rows (section nav, explainer contents). Registered so a
+   scroll-driven animation can interpolate them. */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* Product-local values derived from the tokens (no new colours or sizes). */
 :root {
   --text-code: 0.90625rem; /* 14.5px, code blocks (design-system.md, Code blocks) */
   --subnav-height: 3rem;
   --z-subnav: var(--z-header);
   --pad-inline: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  --scroll-fade: 3.5rem;
+  /* Edge cue on code that scrolls sideways: a soft graphite shade, not a content shadow. */
+  --scroll-shade: color-mix(in srgb, var(--color-ink) 16%, transparent);
 }
 
 /* ---------------------------------------------------------------- Base */
@@ -142,11 +158,12 @@ samp {
 
 /* Inline code: sunk background, no border. */
 code {
-  font-size: 0.9em;
-  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+  padding: 0.08em 0.32em;
   border-radius: var(--radius-control);
   background: var(--color-surface-sunk);
-  overflow-wrap: anywhere;
+  /* Break a long token only when it cannot fit a line on its own, never mid-word by default. */
+  overflow-wrap: break-word;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -359,12 +376,23 @@ html:not(.js) .copy {
   background: var(--color-accent);
 }
 
+/* Small screens keep the full lockup. The product name already links to the tool index,
+   so the header's "Tools" link steps aside to make room. */
 @media (max-width: 479px) {
-  .site-header .lockup-brand span {
-    display: none;
+  .lockup {
+    gap: var(--space-2);
+  }
+  .lockup a {
+    font-size: var(--text-sm);
+  }
+  .lockup-brand {
+    gap: 6px;
   }
   .nav {
     gap: var(--space-4);
+  }
+  .nav li:first-child {
+    display: none;
   }
 }
 
@@ -483,6 +511,50 @@ html:not(.js) .copy {
   line-height: 1.05;
 }
 
+/* Two-tone heading: the second clause steps back in graphite. */
+.h1-quiet {
+  color: var(--color-ink-3);
+}
+
+/* Tool pages: the h1 carries the AWS error for search, so it is set calmer and the error
+   string becomes a distinct mono element that may break at its colons. */
+.tool-head h1 {
+  max-width: 30ch;
+  font-size: var(--text-h1-long);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.tool-head h1:has(.h1-err) {
+  color: var(--color-ink-2);
+}
+
+.h1-err {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 759px) {
+  .h1-err {
+    font-size: 0.76em;
+  }
+}
+
+/* 404: the status code is the page's one large moment. */
+.status-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-display);
+  font-weight: var(--weight-ui);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
 .lead {
   margin-top: var(--space-6);
   max-width: 44ch;
@@ -494,8 +566,13 @@ html:not(.js) .copy {
 
 .intro {
   margin-top: var(--space-4);
-  max-width: var(--reading-width);
-  color: var(--color-ink-2);
+  max-width: 60ch;
+  color: var(--color-ink-3);
+}
+
+.tool-head .lead {
+  margin-top: var(--space-8);
+  color: var(--color-ink);
 }
 
 .page-head > .callout {
@@ -553,8 +630,14 @@ html:not(.js) .copy {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-3);
+  overflow-wrap: break-word;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.index-row:hover .index-problem {
   color: var(--color-ink-2);
-  overflow-wrap: anywhere;
 }
 
 .index-title {
@@ -739,10 +822,45 @@ html:not(.js) .copy {
   white-space: nowrap;
 }
 
+/* Sideways-scrolling rows fade at the edge that has more to show. Without scroll-driven
+   animation support the right edge always fades. */
 .subnav ol,
 .toc ol {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  --fade-end: var(--scroll-fade);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+
+@supports (animation-timeline: scroll()) {
+  .subnav ol,
+  .toc ol {
+    --fade-end: 0px;
+    animation: edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes edge-fade {
+  0% {
+    --fade-start: 0px;
+    --fade-end: var(--scroll-fade);
+  }
+  12% {
+    --fade-start: var(--scroll-fade);
+  }
+  88% {
+    --fade-end: var(--scroll-fade);
+  }
+  100% {
+    --fade-start: var(--scroll-fade);
+    --fade-end: 0px;
+  }
+}
+
+@media (max-width: 759px) {
+  .subnav ol {
+    gap: var(--space-6);
+  }
 }
 
 .subnav ol::-webkit-scrollbar {
@@ -826,22 +944,38 @@ html:not(.js) .copy {
   outline: none;
 }
 
+/* Form in columns 1 to 5, result in 6 to 12. The divider is its own grid item in the gap,
+   so it runs the full row height while the result column sticks beside a long form. */
 @media (min-width: 960px) {
   .gen-grid,
   .check-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
+    column-gap: calc(var(--grid-gap) * 1.5);
+  }
+  .gen-grid::before,
+  .check-grid::before {
+    content: "";
+    grid-column: 6;
+    grid-row: 1;
+    align-self: stretch;
+    width: var(--border-hairline);
+    margin-left: calc(var(--grid-gap) * -0.75);
+    background: var(--color-rule);
   }
   .gen-grid > .form,
   .check-grid > .form {
     grid-column: 1 / 6;
+    grid-row: 1;
   }
   .gen-out,
   .check-out {
     grid-column: 6 / 13;
-    padding-left: var(--grid-gap);
-    border-left: var(--border-hairline) solid var(--color-rule);
-    min-height: 100%;
+    grid-row: 1;
+  }
+  .gen-out[data-fits],
+  .check-out[data-fits] {
+    position: sticky;
+    top: calc(var(--subnav-height) + var(--space-6));
   }
 }
 
@@ -849,6 +983,7 @@ html:not(.js) .copy {
 
 .form {
   min-width: 0;
+  container-type: inline-size;
   display: grid;
   gap: var(--space-10);
   align-content: start;
@@ -1003,6 +1138,27 @@ input:disabled {
   margin-top: var(--space-2);
 }
 
+/* Code inside helper text is set in mono without a chip, so short hints stay calm. */
+.hint code:not(.code-line) {
+  padding: 0;
+  background: none;
+  color: var(--color-ink-2);
+}
+
+/* A command inside helper text: its own line, wraps at spaces. */
+.code-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--space-2);
+  padding: 6px 10px;
+  border-radius: var(--radius-panel);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
 .field-error {
   font-size: var(--text-sm);
   line-height: 1.45;
@@ -1092,7 +1248,7 @@ input:disabled {
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) var(--target);
   gap: var(--space-2);
   align-items: center;
 }
@@ -1125,8 +1281,18 @@ input:disabled {
   grid-column: 2 / -1;
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-4);
   margin-top: calc(var(--space-1) * -1);
+}
+
+@container (min-width: 27rem) {
+  .brow,
+  .brow-head {
+    grid-template-columns: 1.5rem minmax(0, 1.4fr) minmax(0, 1fr) calc(var(--target) * 3);
+  }
+  .brow-actions {
+    grid-column: auto;
+    margin-top: 0;
+  }
 }
 
 .brows + .btn,
@@ -1272,9 +1438,39 @@ details.config > .btn {
     transform var(--duration) var(--ease-out);
 }
 
-.btn:hover {
-  background: var(--color-ink);
-  color: var(--color-page);
+/* Secondary: a tonal cobalt fill. Reads as a button next to fields without competing
+   with the one solid primary per view. */
+.btn:not(.btn-primary, .btn-quiet, .btn-tertiary) {
+  border-color: transparent;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
+
+.btn:not(.btn-primary, .btn-quiet, .btn-tertiary):hover {
+  background: color-mix(in srgb, var(--color-accent-soft), var(--color-accent) 16%);
+  color: var(--color-accent-soft-ink);
+}
+
+/* Tertiary: cobalt text with a leading icon, a hover wash, 44px tall. For "Add row". */
+.btn.btn-tertiary {
+  gap: 6px;
+  min-height: var(--target);
+  padding: 0 10px;
+  margin-left: -10px;
+  border-color: transparent;
+  background: none;
+  color: var(--color-accent);
+}
+
+.btn.btn-tertiary .icon {
+  margin: 0;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.btn.btn-tertiary:hover {
+  background: color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+  color: var(--color-accent-hover);
 }
 
 .btn.btn-primary {
@@ -1304,7 +1500,8 @@ details.config > .btn {
   transform: none;
 }
 
-/* Quiet: text buttons for Add row, Clear, Load the example, Copy, Remove. */
+/* Quiet: text buttons for Clear, Load the example, Copy. Row actions (.btn-icon) are
+   44px square icon buttons with a hover wash. */
 .btn.btn-quiet,
 .link-btn,
 .btn-icon,
@@ -1367,15 +1564,41 @@ details.config > .btn {
   inset: -12px -4px;
 }
 
-.btn-icon,
 .copy,
 .btn-sm {
   font-size: var(--text-sm);
 }
 
+.btn-icon {
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  text-decoration: none;
+}
+
+.btn-icon .icon {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.btn-icon:hover {
+  background: var(--color-surface-sunk);
+}
+
+.btn-remove:hover,
+[data-row-remove]:hover {
+  color: var(--color-error-text);
+}
+
+.btn-icon:disabled {
+  opacity: 0.3;
+}
+
 .btn-icon:disabled:hover {
+  background: none;
   color: var(--color-ink-2);
-  text-decoration-color: transparent;
 }
 
 .copy.is-copied {
@@ -1410,10 +1633,19 @@ figure.code {
   white-space: nowrap;
 }
 
+/* Code that is wider than its block scrolls sideways. A soft shade on the edge that hides
+   more code says so (background-attachment: local covers it once the edge is reached). */
 figure.code pre {
   margin: 0;
   padding: var(--space-4) var(--space-5);
   overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--color-surface-sunk) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface-sunk) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shade), transparent) left / 0.875rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shade), transparent) right / 0.875rem 100% no-repeat scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-strong) transparent;
   font-size: var(--text-code);
   line-height: 1.65;
   tab-size: 2;
@@ -1449,16 +1681,24 @@ figure.code pre code {
 
 /* ---------------------------------------------------------------- Status messages */
 
+/* Status: a strong 3px left rule carries the state. Verdicts and callouts get a restrained
+   tint; findings in a list (.diag, .note) sit on the page with the rule alone, so a stack of
+   them reads as a list, not as cards. */
 .verdict,
 .callout,
 .diag,
 .note {
-  padding: 14px 18px 14px 20px;
+  padding: 2px 0 2px 18px;
   border-left: 3px solid var(--status-border);
-  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
-  background: var(--status-bg);
   color: var(--color-ink);
   min-width: 0;
+}
+
+.verdict,
+.callout {
+  padding: 16px 20px 16px 20px;
+  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
+  background: color-mix(in srgb, var(--status-bg) 55%, var(--color-page));
 }
 
 .verdict-allowed,
@@ -1495,7 +1735,7 @@ figure.code pre code {
 }
 
 .verdict-title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--weight-heading);
   letter-spacing: var(--tracking-heading);
   line-height: var(--leading-heading);
@@ -1527,10 +1767,6 @@ figure.code pre code {
   margin-top: var(--space-2);
 }
 
-.diag figure.code {
-  background: var(--color-page);
-}
-
 .diag figure.code + figure.code,
 .diag p + figure.code {
   margin-top: var(--space-3);
@@ -1538,7 +1774,7 @@ figure.code pre code {
 
 .diags {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .diags:empty {
@@ -1561,11 +1797,7 @@ figure.code pre code {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: var(--space-2);
-}
-
-.note {
-  padding-block: 10px;
+  gap: var(--space-4);
 }
 
 .note-level {
@@ -1601,24 +1833,28 @@ figure.code pre code {
   color: var(--color-warning-text);
 }
 
-/* Fact links and markers: mono metadata, no background. */
+/* Source links: a quiet footnote after a finding. "Source", or "Sources 1 2" when a finding
+   cites more than one explainer section. Rule IDs live in the title and accessible name. */
 .facts {
-  display: inline;
-  white-space: normal;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-left: 0.4em;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-ui);
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
+.facts-lead,
 .fact {
-  display: inline-block;
-  margin-left: 0.5em;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.4;
   color: var(--color-ink-3);
-  white-space: nowrap;
 }
 
 a.fact {
   color: var(--color-accent);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .inferred,
@@ -2391,6 +2627,10 @@ noscript > .callout {
   .note {
     border: 1px solid CanvasText;
     border-left-width: 3px;
+  }
+  .btn,
+  .btn-icon {
+    border: 1px solid ButtonText;
   }
   .subnav a[aria-current="true"],
   [role="tab"][aria-selected="true"],

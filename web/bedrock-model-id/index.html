@@ -24,11 +24,11 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> Bedrock model IDs</p>
-      <h1>Fix <span class="h1-err">"Invocation of model ID … with on-demand throughput isn’t supported"</span> in Amazon Bedrock</h1>
+      <h1>Fix <span class="h1-err" translate="no">“Invocation of model ID … with on-demand throughput isn’t supported”</span> in Amazon Bedrock</h1>
       <p class="lead">For most newer models, Bedrock wants an inference profile ID instead of the bare model ID.</p>
-      <p class="intro">Paste the model ID, the <code translate="no">us.</code>, <code translate="no">eu.</code>, <code translate="no">apac.</code> or <code translate="no">global.</code> profile ID, an ARN, or the whole error. That includes "The provided model identifier is invalid" and <code translate="no">AccessDeniedException</code> on <code translate="no">bedrock:InvokeModel</code>. You get the ID that works from your Region, the Regions the request can run in, and the IAM policy for it.</p>
+      <p class="intro">Paste a model ID, an inference profile ID, an ARN or the whole error. It also reads “The provided model identifier is invalid” and access denied errors on <code translate="no">bedrock:InvokeModel</code>. You get the ID that works from your Region, the Regions the request can run in, and the IAM policy for it.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">

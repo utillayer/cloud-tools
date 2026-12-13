@@ -44,15 +44,29 @@ export function codeBlock({ label, code, id, lang, note }: CodeBlockOptions): st
 }
 
 /**
- * Small links from a finding to the explainer section that states the rule.
- * `anchorFor` maps a fact ID (like "RT-8") to an element ID on the page.
+ * Links from a finding to the explainer section that states the rule, set as a quiet
+ * "Source" footnote. Rule IDs (like "RT-8") stay in the tooltip and the accessible name.
+ * `anchorFor` maps a fact ID to an element ID on the page.
  */
 export function factRefs(ids: string[], anchorFor: (id: string) => string | undefined): string {
   const unique = [...new Set(ids)].filter(Boolean);
   if (unique.length === 0) return "";
-  const links = unique.map((id) => {
+  const byAnchor = new Map<string, string[]>();
+  const loose: string[] = [];
+  for (const id of unique) {
     const anchor = anchorFor(id);
-    return anchor ? `<a class="fact" href="#${esc(anchor)}">${esc(id)}</a>` : `<span class="fact">${esc(id)}</span>`;
+    if (anchor) byAnchor.set(anchor, [...(byAnchor.get(anchor) ?? []), id]);
+    else loose.push(id);
+  }
+  const list = (xs: string[]) => (xs.length === 1 ? `rule ${xs[0]}` : `rules ${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+  const groups = [...byAnchor];
+  const links = groups.map(([anchor, group], i) => {
+    const text = groups.length === 1 ? "Source" : String(i + 1);
+    // The accessible name starts with the visible text (label in name, WCAG 2.5.3).
+    const name = `${groups.length === 1 ? "Source" : `Source ${text}`}: ${list(group)}, explained below`;
+    return `<a class="fact" href="#${esc(anchor)}" title="${esc(name)}" aria-label="${esc(name)}">${text}</a>`;
   });
-  return `<span class="facts"><span class="sr-only">Rules: </span>${links.join("")}</span>`;
+  const lead = groups.length > 1 ? `<span class="facts-lead">Sources</span>` : "";
+  const rest = loose.length ? `<span class="fact fact-plain">${esc(list(loose).replace(/^r/, "R"))}</span>` : "";
+  return `<span class="facts">${lead}${links.join("")}${rest}</span>`;
 }

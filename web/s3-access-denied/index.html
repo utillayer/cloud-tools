@@ -24,11 +24,11 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> S3 Access Denied</p>
-      <h1>S3 Access Denied (403): "AccessDenied when calling the GetObject operation"</h1>
+      <h1>S3 Access Denied (403): <span class="h1-err" translate="no">“AccessDenied when calling the GetObject operation”</span></h1>
       <p class="lead">S3 returns 403 when a policy denies the request or when nothing allows it.</p>
-      <p class="intro">Newer error messages name the kind of policy that refused, so paste yours and the tool reads it. If you only have the old generic "Access Denied", paste your policies instead. The usual causes are a bucket ARN where an object ARN belongs, a missing <code translate="no">s3:ListBucket</code> (which turns a 404 into a 403), SSE-KMS permissions, and cross-account access where both sides must allow.</p>
+      <p class="intro">Newer error messages name the kind of policy that refused, so paste yours and the tool reads it. If you only have the old generic “Access Denied”, paste your policies instead. The usual causes are a bucket ARN where an object ARN belongs, a missing ListBucket permission (which turns a 404 into a 403), SSE-KMS permissions, and cross-account access where both sides must allow.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">
@@ -66,7 +66,7 @@
     <section class="tool-section" id="evaluate" aria-labelledby="evaluate-title">
       <div class="section-head">
         <h2 id="evaluate-title">Would these policies allow it?</h2>
-        <p>Paste the identity policy of the caller and the bucket policy. The tool checks Effect, Action, Resource and Principal, lets an explicit deny win, and applies the same-account and cross-account rules. It does not evaluate <code translate="no">Condition</code> blocks: a statement with one is shown as "can’t tell". Organization policies, permissions boundaries and VPC endpoint policies are not evaluated either.</p>
+        <p>Paste the identity policy of the caller and the bucket policy. The tool checks Effect, Action, Resource and Principal, lets an explicit deny win, and applies the same-account and cross-account rules. It does not evaluate <code translate="no">Condition</code> blocks: a statement with one is shown as “can’t tell”. Organization policies, permissions boundaries and VPC endpoint policies are not evaluated either.</p>
       </div>
       <div class="gen-grid">
         <form id="s3-eval-form" class="form" novalidate>
@@ -103,7 +103,7 @@
             <div class="field">
               <label for="s3-bucket">Bucket policy <span class="opt">JSON, leave empty if none</span></label>
               <textarea id="s3-bucket" rows="7" spellcheck="false" autocomplete="off" wrap="off"><!--@render s3-example bucketPolicy--></textarea>
-              <p class="hint">Leaving a policy empty means "not provided": the tool says "can’t tell" if that policy could change the answer.</p>
+              <p class="hint">Leaving a policy empty means “not provided”: the tool says “can’t tell” if that policy could change the answer.</p>
             </div>
           </fieldset>
           <fieldset>
@@ -162,7 +162,7 @@
           <li>Bucket policy <code translate="no">Allow</code> statements apply only to objects owned by the bucket owner’s account. <code translate="no">Deny</code> statements apply to every object.</li>
           <li>With no bucket policy, the bucket allows the owner account’s identities (which still need their own allow) and denies everyone else and anonymous requests.</li>
         </ul>
-        <p>The checker does not evaluate <code translate="no">Condition</code> blocks or policy variables, and does not model SCPs, RCPs, permissions boundaries, session policies, VPC endpoint policies or ACLs. When a statement has a condition, it says "can’t tell" instead of guessing. That choice is the tool’s own and is marked Inferred.</p>
+        <p>The checker does not evaluate <code translate="no">Condition</code> blocks or policy variables, and does not model SCPs, RCPs, permissions boundaries, session policies, VPC endpoint policies or ACLs. When a statement has a condition, it says “can’t tell” instead of guessing. That choice is the tool’s own and is marked Inferred.</p>
 
         <h3 id="s3-arns">Bucket ARN vs object ARN</h3>
         <p class="rule-ids">Rules R1 to R3, R5</p>

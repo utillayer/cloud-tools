@@ -2,6 +2,7 @@
 // time (prerendered worked example) and in the browser. No DOM access here.
 
 import { esc, factRefs } from "../../shared/html.ts";
+import { icon } from "../../shared/icons.ts";
 import type { ParsedDistribution } from "./distribution-config.ts";
 import { findShadowed, resolveBehavior, validatePattern } from "./paths.ts";
 import {
@@ -83,9 +84,9 @@ export function behaviorRowHtml(row: BehaviorRow, index: number, count: number):
   <label class="sr-only" for="b-origin-${index}">Behavior ${index + 1} origin</label>
   <input id="b-origin-${index}" data-brow-origin type="text" value="${esc(row.origin)}" placeholder="origin" autocomplete="off" spellcheck="false">
   <span class="brow-actions">
-    <button type="button" class="btn-icon" data-brow-up aria-label="Move behavior ${index + 1} up"${index === 0 ? " disabled" : ""}>Up</button>
-    <button type="button" class="btn-icon" data-brow-down aria-label="Move behavior ${index + 1} down"${index === count - 1 ? " disabled" : ""}>Down</button>
-    <button type="button" class="btn-icon btn-remove" data-brow-remove aria-label="Remove behavior ${index + 1}">Remove</button>
+    <button type="button" class="btn-icon" data-brow-up aria-label="Move behavior ${index + 1} up" title="Move up"${index === 0 ? " disabled" : ""}>${icon("arrow-up")}</button>
+    <button type="button" class="btn-icon" data-brow-down aria-label="Move behavior ${index + 1} down" title="Move down"${index === count - 1 ? " disabled" : ""}>${icon("arrow-down")}</button>
+    <button type="button" class="btn-icon btn-remove" data-brow-remove aria-label="Remove behavior ${index + 1}" title="Remove behavior">${icon("x")}</button>
   </span>
 </li>`;
 }

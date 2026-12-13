@@ -24,11 +24,11 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> GitHub Actions OIDC</p>
-      <h1>Fix <span class="h1-err">"Not authorized to perform sts:<wbr>AssumeRole<wbr>WithWebIdentity"</span> in GitHub Actions</h1>
-      <p class="lead">This error almost always means the role’s trust policy doesn’t match the <code translate="no">sub</code> claim GitHub sends.</p>
-      <p class="intro">Since July 15, 2026, new repositories send an immutable subject with numeric IDs, like <code translate="no">repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code>. A <code translate="no">token.actions.githubusercontent.com:sub</code> condition written for the old format won’t match it.</p>
+      <h1>Fix <span class="h1-err" translate="no">“Not authorized to perform sts:<wbr>AssumeRole<wbr>WithWeb<wbr>Identity”</span> in GitHub Actions</h1>
+      <p class="lead">This error almost always means the role’s trust policy doesn’t match the subject claim GitHub sends.</p>
+      <p class="intro">Since July 15, 2026, new repositories send an immutable subject that includes the numeric owner and repository IDs. A <code translate="no">sub</code> condition written for the old format won’t match it.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">
@@ -78,7 +78,8 @@
               </div>
             </div>
             <div class="hint" id="ids-hint">
-              <p>The immutable format needs both IDs. Find them with <code translate="no">gh api repos/OWNER/REPO --jq '.id, .owner.id'</code> (repository ID first).</p>
+              <p>The immutable format needs both IDs. This command prints them, repository ID first:</p>
+              <code class="code-line" translate="no">gh api repos/OWNER/REPO --jq '.id, .owner.id'</code>
             </div>
             <div class="fetch js-only">
               <button type="button" class="btn" id="fetch-ids">Fetch IDs</button>
@@ -92,7 +93,7 @@
             <ul class="rows" id="rows"><!--@render oidc-rows--></ul>
             <p class="field-error" data-error-for="rows"></p>
             <p class="hint" id="row-pr-hint">Pull request runs all get the same subject, so that row has no name. Branch and tag names accept <code translate="no">*</code> as a wildcard.</p>
-            <button type="button" class="btn btn-quiet js-only" id="add-row">Add row</button>
+            <button type="button" class="btn btn-tertiary js-only" id="add-row"><!--@render icon plus-->Add row</button>
           </fieldset>
 
           <fieldset>
@@ -143,12 +144,12 @@
         <form id="check-form" class="form" novalidate>
           <div class="field">
             <label for="check-policy">Trust policy JSON</label>
-            <p class="hint" id="policy-hint">From the IAM console under Trust relationships, or <code translate="no">aws iam get-role --role-name NAME</code>. Either shape works.</p>
+            <div class="hint" id="policy-hint"><p>Copy it from Trust relationships in the IAM console, or paste the output of this command. Either shape works.</p><code class="code-line" translate="no">aws iam get-role --role-name NAME</code></div>
             <textarea id="check-policy" rows="13" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="policy-hint"></textarea>
           </div>
           <div class="field">
             <label for="check-sub">The sub GitHub sent</label>
-            <p class="hint" id="sub-hint">In CloudTrail, open the <code translate="no">AssumeRoleWithWebIdentity</code> event in the region of the STS endpoint your workflow used. The value is <code translate="no">userIdentity.userName</code>. Failed attempts show it too, with <code translate="no">errorCode: AccessDenied</code>.</p>
+            <p class="hint" id="sub-hint">In CloudTrail, open the <code translate="no">AssumeRoleWithWebIdentity</code> event in the region of the STS endpoint your workflow used. The value is <code translate="no">userIdentity.userName</code>. Failed attempts are logged too, with the error code AccessDenied.</p>
             <input id="check-sub" type="text" autocomplete="off" spellcheck="false" aria-describedby="sub-hint" placeholder="repo:OWNER/REPO:ref:refs/heads/main">
           </div>
           <div class="field">

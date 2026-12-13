@@ -24,9 +24,9 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> SignatureDoesNotMatch</p>
-      <h1>Signature<wbr>Does<wbr>Not<wbr>Match: The request signature we calculated does not match the signature you provided</h1>
+      <h1><span class="h1-err" translate="no">Signature<wbr>Does<wbr>Not<wbr>Match</span>: The request signature we calculated does not match the signature you provided</h1>
       <p class="lead">S3 rebuilds the signature from the request it received. When its answer differs from yours, it returns 403 and often the exact string it signed.</p>
       <p class="intro">Paste the error, a presigned URL or the canonical request your signer built to see which part differs: the clock, the Region in the credential scope, path encoding, a header added after signing, a host rewritten by a proxy, or the payload hash.</p>
       <div class="callout callout-info" role="note"><p class="callout-title">No secret key needed</p><p>This tool never asks for a secret access key and doesn’t need one. Don’t paste one. Everything runs in this page.</p></div>

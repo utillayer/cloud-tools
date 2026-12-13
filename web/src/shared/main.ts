@@ -4,6 +4,23 @@ import { wireSubnav } from "./subnav.ts";
 
 document.documentElement.classList.add("js");
 wireSubnav();
+wireStickyResults();
+
+/**
+ * Result columns stay in view beside a long form on wide screens (CSS: [data-fits]),
+ * but only while the whole result fits in the viewport, so nothing is ever cut off.
+ */
+function wireStickyResults(): void {
+  const outs = [...document.querySelectorAll<HTMLElement>(".gen-out, .check-out")];
+  if (outs.length === 0 || !("ResizeObserver" in window)) return;
+  const update = (): void => {
+    const room = window.innerHeight - 96; // section nav plus breathing room above and below
+    for (const out of outs) out.toggleAttribute("data-fits", out.offsetHeight <= room);
+  };
+  const observer = new ResizeObserver(update);
+  for (const out of outs) observer.observe(out);
+  window.addEventListener("resize", update, { passive: true });
+}
 
 let live: HTMLElement | null = null;
 
