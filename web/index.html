@@ -18,6 +18,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <script type="module" src="/src/shared/main.ts"></script>
+  <script type="module" src="/src/home.ts"></script>
 </head>
 <body>
 <!--@render header home-->
@@ -28,6 +29,15 @@
       <h1>Free tools for AWS errors <span class="h1-quiet">you’d otherwise search for an hour</span></h1>
       <p class="lead">Paste the error or the config. Each tool finds the value or policy that’s wrong and shows the fix.</p>
     </header>
+
+    <section class="router js-only" aria-labelledby="router-title">
+      <form id="router-form" class="router-form" novalidate>
+        <label id="router-title" for="router-input" class="router-label">Paste any AWS error</label>
+        <textarea id="router-input" rows="3" spellcheck="false" autocomplete="off" wrap="soft" placeholder="An error occurred (AccessDenied) when calling the GetObject operation: …"></textarea>
+        <p class="hint">It's checked on this page and points you to the tool for it. Nothing is uploaded.</p>
+        <div id="router-result" class="router-result" aria-live="polite"></div>
+      </form>
+    </section>
 
     <section class="home-tools" aria-labelledby="tools-title">
       <h2 id="tools-title" class="section-label">Tools, one error each</h2>
