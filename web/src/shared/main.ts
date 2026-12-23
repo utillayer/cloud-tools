@@ -6,6 +6,7 @@ document.documentElement.classList.add("js");
 wireSubnav();
 wireStickyResults();
 wireScrollOnPaste();
+wireFolds();
 
 /**
  * Result columns stay in view beside a long form on wide screens (CSS: [data-fits]),
@@ -41,6 +42,25 @@ function wireScrollOnPaste(): void {
       out.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }, 120);
   });
+}
+
+/**
+ * Explainer sections fold (details.fold). A link to a heading inside one, from the
+ * guide menu or a shared URL, opens it first so the jump lands on visible text.
+ */
+function wireFolds(): void {
+  const open = (): void => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    const fold = target?.closest<HTMLDetailsElement>("details.fold");
+    if (fold && !fold.open) {
+      fold.open = true;
+      target?.scrollIntoView({ block: "start" });
+    }
+  };
+  window.addEventListener("hashchange", open);
+  open();
 }
 
 let live: HTMLElement | null = null;

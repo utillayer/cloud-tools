@@ -2607,6 +2607,80 @@ tbody th {
   margin-top: var(--space-2);
 }
 
+/* Explainer sections fold: the heading is the button. Quick fixes and Sources stay
+   plain. The text stays in the page, so it is still indexed and found by find-in-page. */
+.prose > details.fold {
+  margin-top: 0;
+  border-top: var(--border-hairline) solid var(--color-rule);
+}
+
+.prose > * + details.fold:not(details.fold + details.fold) {
+  margin-top: var(--space-12);
+}
+
+.prose > details.fold:last-of-type {
+  border-bottom: var(--border-hairline) solid var(--color-rule);
+}
+
+.prose > details.fold + :not(details.fold) {
+  margin-top: var(--space-12);
+}
+
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .fold > summary h3 {
+  margin-top: 0;
+  font-size: var(--text-lg);
+  transition: color var(--duration-fast, 120ms) ease-out;
+}
+
+.fold > summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--color-ink-3);
+}
+
+.fold[open] > summary::after {
+  content: "\2212";
+}
+
+.fold > summary:hover h3 {
+  color: var(--color-accent);
+}
+
+.fold > summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.fold > :not(summary) + * {
+  margin-top: var(--space-4);
+}
+
+.fold[open] {
+  padding-bottom: var(--space-8);
+}
+
+.fold > summary + .rule-ids {
+  margin-top: 0;
+}
+
 .rule-ids,
 .checked {
   font-family: var(--font-mono);
