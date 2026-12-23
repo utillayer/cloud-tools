@@ -10,6 +10,7 @@ UtilLayer's free AWS fix-it tools at `https://cloud.utillayer.com`. Each tool an
 | `/github-oidc-aws/` | Tool 1: GitHub Actions OIDC trust lab |
 | `/cloudfront-behavior/` | Tool 3 |
 | `/s3-access-denied/` | Tool 4: S3 Access Denied explainer |
+| `/eks-unauthorized/` | Tool 6: EKS Unauthorized fixer |
 | `/about/`, `/privacy/` | Who builds it; "nothing you paste leaves your browser, no analytics, no cookies" |
 | `/404.html` | Not found |
 
@@ -115,6 +116,33 @@ Part B, check a presigned URL: the user pastes the URL. The tool reads algorithm
 Part C, diff canonical requests (optional): the user pastes the canonical request their signer built. The tool splits both into method, path, query, headers, signed headers and payload hash, and names each differing part with a likely cause and fix (path encoding, header added or changed, host changed, payload hash, query order).
 
 Part D, explainer: static, crawlable sections for the signing steps and each cause, with fact links and sources. Everything runs in the browser.
+
+## Tool 6: EKS Unauthorized fixer (`/eks-unauthorized/`)
+
+Target searches: "error: You must be logged in to the server (Unauthorized)"; "the server has asked for the client to provide credentials"; "exec plugin: invalid apiVersion client.authentication.k8s.io/v1alpha1"; "could not get token: AccessDenied"; "eks access entry vs aws-auth"; "eks sso role aws-auth unauthorized".
+
+Facts: `docs/eks-auth-facts.md` (AWS and Kubernetes documentation, with IDs; inferences are marked and the page labels them **Inferred** too).
+
+The core lesson the page teaches: `Unauthorized` (401) means the cluster did not accept who you are; `Forbidden` (403) means it accepted you but RBAC or an access policy did not allow the action ([M3], [M4]). They have different fixes.
+
+Part A, read the error (share part `decode`): the user pastes kubectl or AWS CLI output. The tool classifies it and explains it with ordered next steps that cite fact IDs:
+- 401 class ([M1], [M6]): `You must be logged in to the server (Unauthorized)`, `the server has asked for the client to provide credentials`, `couldn't get current server API group list ... Unauthorized`, `the server doesn't have a resource type` ([Q7]). Steps: check who you are (`aws sts get-caller-identity`, [T6]), compare with the cluster creator and mappings ([M2], [B1], [B4]), then Part B.
+- 403 class ([M4], [M5]): `Error from server (Forbidden)` with `User "X" cannot VERB resource "R"`. Extract the username, verb, resource, API group and namespace. Steps: access policy scope or RBAC ([P1] to [P8]), and the [P8] note that `kubectl auth can-i --list` hides access policy permissions.
+- Token or credentials ([T5], [M1]): `could not get token: AccessDenied`, `getting credentials: exec: executable aws failed with exit code`, expired credentials wording. Steps: fix the AWS credentials or profile first; this happens before the cluster is reached.
+- Kubeconfig ([M7], [T10], [T12]): `invalid apiVersion "client.authentication.k8s.io/v1alpha1"`. Steps: update the AWS CLI and rerun `aws eks update-kubeconfig`.
+- IAM ([M8]): `AccessDeniedException ... DescribeCluster`. Extract the ARN and cluster. Steps: add `eks:DescribeCluster` to the identity; this is IAM, not Kubernetes.
+- `configmaps "aws-auth" not found` ([C13]); network errors such as `dial tcp ... i/o timeout` are "not an auth error" ([M10]); anything else gets the 401 checklist ordered by likelihood.
+
+Part B, find the missing mapping (share part `mapping`): inputs are the caller ARN (output of `aws sts get-caller-identity`, or just the ARN), the cluster's authentication mode (`CONFIG_MAP`, `API_AND_CONFIG_MAP`, `API`, or "I don't know"), optionally the access entry principal ARNs (one per line, or the JSON from `aws eks list-access-entries`), optionally the `aws-auth` ConfigMap (YAML or JSON from `kubectl get configmap aws-auth -n kube-system -o yaml`), and the access the person needs (view, edit, admin in some namespaces, cluster admin) with namespaces. The tool:
+- Normalizes the caller: an `sts` assumed-role ARN becomes the `iam` role ARN by account and role name ([E3], [C6]); notes the role may have a path the session ARN hides ([E3] Inferred) and that IAM Identity Center roles (`AWSReservedSSO_`) live under `/aws-reserved/sso.amazonaws.com/` ([C5]).
+- Says which sources the mode reads ([N2], [N8]) and checks each: a matching access entry (path allowed, [E4]), a matching `aws-auth` `mapRoles` or `mapUsers` entry (path not allowed, [C4]), and in `API_AND_CONFIG_MAP` that an access entry wins over `aws-auth` for the same principal ([N7]). Unknown mode checks both and says so ([N3]).
+- Detects traps: an `aws-auth` `rolearn` with a path ([C4], [Q1]); an assumed-role ARN pasted as a principal ([E2]); a service-linked role ([E5]); groups or usernames with reserved prefixes in access entries ([E8], [E10]); `{{SessionName}}` in `username` or `groups` ([C8]); a mapping whose groups are not `system:masters` and so need a binding that EKS does not check ([E10]); an entry that authenticates but grants nothing ([P11]); an `aws-auth` entry on an `API` mode cluster, which has no effect ([N8]).
+- Writes the fix for the mode: `aws eks create-access-entry` and `aws eks associate-access-policy` with the chosen policy and scope ([E11], [P2], [P5]); or an `aws-auth` `mapRoles` snippet and the `eksctl create iamidentitymapping` command ([C3], [C12]); for `CONFIG_MAP` clusters, recommends switching to `API_AND_CONFIG_MAP` first ([N4], [N5], [B6]) and warns that it can't be undone. It reminds that someone who still has access (or the cluster creator, [B1], [B4]) must run the fix, and that access entry changes take a few seconds ([N10]).
+- The ConfigMap parser handles only the `aws-auth` shape: `data.mapRoles` and `data.mapUsers` as YAML block strings (or JSON strings), list items with `rolearn` or `userarn`, `username`, `groups`. Anything it can't read is reported line by line and never guessed.
+
+Part C, check the kubeconfig (share part `kubeconfig`): the user pastes the `users` block (or the whole file). The tool reads each `exec` user: `apiVersion` ([T10], [M7]), `command`, `args` (`--region`, `--cluster-name`, `--role`/`--role-arn`), and `env` entries such as `AWS_PROFILE` ([T7], [T8]). It lists them so the person can compare with the identity and cluster they meant, flags `v1alpha1`, a missing `--cluster-name`, and a cluster name or Region that differs from the one typed in Part B. If the paste contains `token:`, `client-key-data:`, `client-certificate-data:` or `password:`, it shows a warning to remove them and never displays their values.
+
+Part D, explainer: static, crawlable sections: 401 vs 403; access entries vs `aws-auth` and the three modes; the cluster creator; the path and SSO role trap; the token; what this tool does not cover (IRSA, Pod Identity, nodes, [X1] to [X3]); sources. Everything runs in the browser, and nothing pasted is sent anywhere.
 
 ## Non-goals for now
 

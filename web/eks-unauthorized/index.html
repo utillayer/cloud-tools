@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EKS “You must be logged in to the server (Unauthorized)”: find the missing access entry or aws-auth mapping</title>
+  <meta name="description" content="Paste the kubectl error to see whether it is a login problem (Unauthorized) or a permissions problem (Forbidden). Then find the missing EKS access entry or aws-auth mapping, including the IAM Identity Center path trap, and check your kubeconfig.">
+  <link rel="canonical" href="https://cloud.utillayer.com/eks-unauthorized/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilLayer Cloud Tools">
+  <meta property="og:title" content="EKS Unauthorized fixer">
+  <meta property="og:description" content="Why kubectl says Unauthorized on EKS, and the access entry or aws-auth fix. Runs in your browser.">
+  <meta property="og:url" content="https://cloud.utillayer.com/eks-unauthorized/">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/tools/eks-unauthorized/page.ts"></script>
+</head>
+<body>
+<!--@render header tool-->
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head tool-head">
+      <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> EKS Unauthorized</p>
+      <h1>EKS Unauthorized: <span class="h1-err" translate="no">“You must be logged in to the server (Unauthorized)”</span></h1>
+      <p class="lead">Unauthorized means the cluster did not accept who you are. Forbidden means it did, and then said no.</p>
+      <p class="intro">They have different fixes, so start by pasting your error. For Unauthorized the cause is usually a missing mapping from your IAM role to a Kubernetes user: no access entry, an <code translate="no">aws-auth</code> entry with a path in it, or a role session ARN where the role belongs. The tool finds which, and writes the commands.</p>
+    </header>
+
+    <nav class="subnav" aria-label="On this page">
+      <ol>
+        <li><a href="#decode">Read the error</a></li>
+        <li><a href="#mapping">Find the missing mapping</a></li>
+        <li><a href="#kubeconfig">Check your kubeconfig</a></li>
+        <li><a href="#eks-401-403">How it works</a></li>
+      </ol>
+    </nav>
+
+    <noscript>
+      <div class="callout callout-warn"><p>The error reader, the mapping checker and the kubeconfig checker need JavaScript. The worked examples below and the explanations work without it.</p></div>
+    </noscript>
+
+    <section class="tool-section" id="decode" aria-labelledby="decode-title">
+      <div class="section-head">
+        <h2 id="decode-title">Is it a login or a permissions problem?</h2>
+        <p>Paste the output from kubectl or the AWS CLI. The tool says which kind of error it is, reads the username, action and resource from a Forbidden message, and lists what to do in order.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="eks-decode-form" class="form" novalidate>
+          <fieldset>
+            <legend>The error</legend>
+            <div class="field">
+              <label for="eks-error">Error message</label>
+              <textarea id="eks-error" rows="7" spellcheck="false" autocomplete="off" wrap="soft"><!--@render eks-example-error--></textarea>
+              <p class="hint">Unknown messages get a checklist. <button type="button" class="link-btn js-only" id="eks-error-example">Load the example</button> <button type="button" class="link-btn js-only" id="eks-error-forbidden">Try a Forbidden error</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="eks-decode-output" aria-live="polite"><!--@render eks-decode-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="mapping" aria-labelledby="mapping-title">
+      <div class="section-head">
+        <h2 id="mapping-title">Which mapping is missing?</h2>
+        <p>Give the identity you use and, if you have them, the cluster’s access entries and <code translate="no">aws-auth</code> ConfigMap. The tool turns your role session into the role ARN, checks the sources your cluster’s authentication mode reads, looks for the common traps and writes the fix. Someone who still has access may need to run the commands that read the cluster.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="eks-mapping-form" class="form" novalidate>
+          <fieldset>
+            <legend>Who you are</legend>
+            <div class="field">
+              <label for="eks-caller">Caller ARN</label>
+              <textarea id="eks-caller" rows="5" spellcheck="false" autocomplete="off" wrap="off"><!--@render eks-example caller--></textarea>
+              <p class="hint">The output of <code translate="no">aws sts get-caller-identity</code>, or just the <code translate="no">Arn</code>. A role session ARN is fine.</p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The cluster</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="eks-cluster">Cluster name <span class="opt">optional</span></label>
+                <input id="eks-cluster" type="text" value="<!--@render eks-example cluster-->" autocomplete="off" spellcheck="false" placeholder="my-cluster">
+              </div>
+              <div class="field">
+                <label for="eks-region">Region <span class="opt">optional</span></label>
+                <input id="eks-region" type="text" value="<!--@render eks-example region-->" autocomplete="off" spellcheck="false" placeholder="us-east-1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="eks-mode">Authentication mode</label>
+              <select id="eks-mode"><!--@render eks-mode-options--></select>
+              <p class="hint">In the console, or <code translate="no">aws eks describe-cluster --name NAME --query cluster.accessConfig</code> <span class="inferred">Inferred</span></p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The access you need</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="eks-access">Access</label>
+                <select id="eks-access"><!--@render eks-access-options--></select>
+              </div>
+              <div class="field">
+                <label for="eks-namespaces">Namespaces <span class="opt">empty means all</span></label>
+                <input id="eks-namespaces" type="text" value="<!--@render eks-example namespaces-->" autocomplete="off" spellcheck="false" placeholder="dev, test-*">
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What the cluster has <span class="opt">optional</span></legend>
+            <div class="field">
+              <label for="eks-entries">Access entries</label>
+              <textarea id="eks-entries" rows="6" spellcheck="false" autocomplete="off" wrap="off"><!--@render eks-example accessEntries--></textarea>
+              <p class="hint">One ARN per line, or the JSON from <code translate="no">aws eks list-access-entries --cluster-name NAME</code>.</p>
+            </div>
+            <div class="field">
+              <label for="eks-awsauth">The aws-auth ConfigMap <span class="opt">YAML or JSON</span></label>
+              <textarea id="eks-awsauth" rows="12" spellcheck="false" autocomplete="off" wrap="off"><!--@render eks-example awsAuth--></textarea>
+              <p class="hint"><code translate="no">kubectl get configmap aws-auth -n kube-system -o yaml</code> (or <code translate="no">-o json</code>), or just the <code translate="no">mapRoles</code> list. Lines it can’t read are listed, never guessed. <button type="button" class="link-btn js-only" id="eks-mapping-example">Load the example</button></p>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="eks-mapping-output" aria-live="polite"><!--@render eks-mapping-output--></div>
+      </div>
+    </section>
+
+    <section class="tool-section" id="kubeconfig" aria-labelledby="kubeconfig-title">
+      <div class="section-head">
+        <h2 id="kubeconfig-title">Does your kubeconfig sign in as who you meant?</h2>
+        <p>Paste the <code translate="no">users</code> block, or the whole file. The tool reads each <code translate="no">exec</code> user and lists the API version, Region, cluster name, role and profile so you can compare them. Tokens, keys and passwords are never shown: if your paste has any, you get a warning to remove them.</p>
+      </div>
+      <div class="gen-grid">
+        <form id="eks-kube-form" class="form" novalidate>
+          <fieldset>
+            <legend>Your kubeconfig</legend>
+            <div class="field">
+              <label for="eks-kube-text">users block or whole file</label>
+              <textarea id="eks-kube-text" rows="16" spellcheck="false" autocomplete="off" wrap="off"><!--@render eks-example-kube--></textarea>
+              <p class="hint"><button type="button" class="link-btn js-only" id="eks-kube-example">Load the example</button></p>
+            </div>
+            <div class="field-pair">
+              <div class="field">
+                <label for="eks-kube-cluster">Cluster you meant <span class="opt">optional</span></label>
+                <input id="eks-kube-cluster" type="text" value="" autocomplete="off" spellcheck="false" placeholder="Same as above">
+              </div>
+              <div class="field">
+                <label for="eks-kube-region">Region you meant <span class="opt">optional</span></label>
+                <input id="eks-kube-region" type="text" value="" autocomplete="off" spellcheck="false" placeholder="Same as above">
+              </div>
+            </div>
+          </fieldset>
+        </form>
+        <div class="gen-out" id="eks-kube-output" aria-live="polite"><!--@render eks-kube-output--></div>
+      </div>
+    </section>
+
+    <section class="explainer" aria-labelledby="eks-explainer-title">
+      <aside class="toc" aria-label="Explainer sections">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#eks-401-403">Unauthorized vs Forbidden</a></li>
+          <li><a href="#eks-modes">Access entries, aws-auth and the three modes</a></li>
+          <li><a href="#eks-policies">Access policies</a></li>
+          <li><a href="#eks-creator">The cluster creator</a></li>
+          <li><a href="#eks-path">The path and SSO role trap</a></li>
+          <li><a href="#eks-token">The token</a></li>
+          <li><a href="#eks-scope">What this tool does not cover</a></li>
+          <li><a href="#eks-sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <h2 id="eks-explainer-title">Why EKS says Unauthorized, explained</h2>
+        <p class="checked">Rules checked against the Amazon EKS, IAM and Kubernetes documentation on December 23, 2026. Facts and their sources are listed in the project’s <code translate="no">docs/eks-auth-facts.md</code>.</p>
+
+        <h3 id="eks-401-403">Unauthorized vs Forbidden</h3>
+        <p class="rule-ids">Rules M1 to M6, M9, M10, Q7</p>
+        <p>Kubernetes rejects a request it can’t authenticate with HTTP 401, and authentication comes before authorization. When every authorizer has no opinion or denies, it answers 403, because access is denied by default. So <code translate="no">Unauthorized</code> is an identity problem: the cluster did not accept who you are. <code translate="no">Forbidden</code> means authentication worked, and RBAC or an EKS access policy did not allow the action. Mapping your role in more places will not fix a Forbidden, and more RBAC will not fix an Unauthorized.</p>
+        <p>The EKS troubleshooting guide lists <code translate="no">could not get token: AccessDenied</code>, <code translate="no">You must be logged in to the server (Unauthorized)</code> and <code translate="no">the server doesn't have a resource type "svc"</code> together. It gives three causes: the cluster was created by a different IAM principal than the one kubectl uses; on a cluster with access entries, there is no entry for the principal, or it has no groups or no proper access policy; on a cluster without them, there is no <code translate="no">aws-auth</code> entry, or it maps to groups that no role binds. That the kubectl wording is a 401, and that the <code translate="no">Error from server (Forbidden)</code>, <code translate="no">the server has asked for the client to provide credentials</code> and <code translate="no">couldn't get current server API group list</code> messages are the 403 and 401 cases, is the tool’s reading and is marked Inferred. Network errors such as <code translate="no">dial tcp ... i/o timeout</code> are called “not an auth error” only when there is no 401 or 403 wording, also Inferred.</p>
+
+        <h3 id="eks-modes">Access entries, aws-auth and the three modes</h3>
+        <p class="rule-ids">Rules N1 to N11, E1, E6 to E14, C1 to C3, C7 to C13, Q2 to Q5</p>
+        <p>A cluster has one authentication mode. <code translate="no">CONFIG_MAP</code> uses only the <code translate="no">aws-auth</code> ConfigMap. <code translate="no">API_AND_CONFIG_MAP</code> uses both, and they hold separate entries: adding an access entry from the CLI does not touch <code translate="no">aws-auth</code>. <code translate="no">API</code> uses only access entries and never reads <code translate="no">aws-auth</code>, so an entry there has no effect. If one role is in both in <code translate="no">API_AND_CONFIG_MAP</code>, the access entry wins.</p>
+        <p>The default depends on how the cluster was made: the console gives <code translate="no">API_AND_CONFIG_MAP</code>, and the API, SDKs and CloudFormation give <code translate="no">CONFIG_MAP</code>. AWS doesn’t say what other tools default to, so the tool asks you. The mode can only move forward, from <code translate="no">CONFIG_MAP</code> to <code translate="no">API_AND_CONFIG_MAP</code> to <code translate="no">API</code>; AWS says access entries can’t be turned off once enabled, and going back is Inferred from that wording. The change is <code translate="no">aws eks update-cluster-config --name my-cluster --access-config authenticationMode=API_AND_CONFIG_MAP</code>. Access entries need a minimum platform version on Kubernetes 1.28 to 1.30, and a new or changed entry can take a few seconds to apply.</p>
+        <p>An access entry holds one IAM role or user ARN, and the ARN can’t change. Its <code translate="no">kubernetesGroups</code> are names of <code translate="no">Group</code> subjects in bindings, and EKS does not check that a binding exists, so a group with no binding grants nothing and gives no error. Usernames and groups can’t start with <code translate="no">system:</code>, <code translate="no">eks:</code>, <code translate="no">aws:</code>, <code translate="no">amazon:</code> or <code translate="no">iam:</code>; AWS states the group rule only in the migration guide. If a principal is deleted and recreated with the same ARN, its access entry stops working, because EKS stores the role or user ID. Entries for node roles are created by EKS, so don’t make them by hand or remove the <code translate="no">aws-auth</code> ones early. Entries in <code translate="no">aws-auth</code> are not copied when access entries are turned on.</p>
+        <p>In <code translate="no">aws-auth</code>, roles go under <code translate="no">data.mapRoles</code> and users under <code translate="no">data.mapUsers</code>, with <code translate="no">rolearn</code> or <code translate="no">userarn</code>, <code translate="no">username</code> and <code translate="no">groups</code>. IAM groups can’t be added. <code translate="no">{{SessionName}}</code> in a username or group is chosen by whoever assumes the role, so use it only if you trust every one of them. A badly formatted <code translate="no">aws-auth</code> can cost you access to the cluster, so AWS suggests <code translate="no">eksctl create iamidentitymapping</code> over hand editing. If the ConfigMap is missing the error is <code translate="no">configmaps "aws-auth" not found</code>.</p>
+
+        <h3 id="eks-policies">Access policies</h3>
+        <p class="rule-ids">Rules P1 to P11</p>
+        <p>Access policies carry Kubernetes permissions and attach only to access entries of type <code translate="no">STANDARD</code>, never to <code translate="no">aws-auth</code> entries. The ones to use are <code translate="no">AmazonEKSClusterAdminPolicy</code>, <code translate="no">AmazonEKSAdminPolicy</code>, <code translate="no">AmazonEKSEditPolicy</code> and <code translate="no">AmazonEKSViewPolicy</code>. Their permissions are similar to the Kubernetes <code translate="no">cluster-admin</code>, <code translate="no">admin</code>, <code translate="no">edit</code> and <code translate="no">view</code> roles, which AWS does not say makes them identical. The scope is <code translate="no">cluster</code> or a list of namespaces, with <code translate="no">*</code> wildcards, and EKS does not check that the namespaces exist. Several sources add up: policies plus any role bound to the entry’s groups.</p>
+        <p><code translate="no">kubectl auth can-i --list</code> does not show access policy permissions, so an empty list is not proof of a denial. <code translate="no">kubectl --as</code> forces Kubernetes RBAC and skips access policies. A principal with only access policies can’t create <code translate="no">RoleBinding</code> or <code translate="no">ClusterRoleBinding</code> objects that grant permissions unless the policy includes <code translate="no">escalate</code> and <code translate="no">bind</code>, as the cluster admin policy does. An entry with no policy and no groups still logs in but gets only API discovery permissions, so you move from Unauthorized to Forbidden. That reading is Inferred.</p>
+
+        <h3 id="eks-creator">The cluster creator</h3>
+        <p class="rule-ids">Rules B1 to B6</p>
+        <p>On a cluster that uses the ConfigMap method, the IAM principal that creates the cluster is given <code translate="no">system:masters</code> automatically. It does not appear in <code translate="no">aws-auth</code> or anywhere visible, so write down who created the cluster. On newer clusters, <code translate="no">bootstrapClusterCreatorAdminPermissions</code> (default <code translate="no">true</code>) makes the creator an admin access entry. If the creator assumed a role, assume that same role to connect: <code translate="no">aws eks update-kubeconfig --name NAME --role-arn ROLE_ARN</code>. That the admin belongs to the underlying role, not the session, is Inferred.</p>
+        <p>Access entries let you recover without Kubernetes API access, but only if the mode includes the EKS API. On a <code translate="no">CONFIG_MAP</code> cluster the first step is the mode change above, which needs permission to update the cluster configuration (the exact permission name is Inferred).</p>
+
+        <h3 id="eks-path">The path and SSO role trap</h3>
+        <p class="rule-ids">Rules E2 to E5, C4 to C6, Q1</p>
+        <p><code translate="no">aws sts get-caller-identity</code> shows a session ARN, <code translate="no">arn:aws:sts::111122223333:assumed-role/ROLE/SESSION</code>. Access entries can’t use it. Take the account and role name and build <code translate="no">arn:aws:iam::111122223333:role/ROLE</code>. That conversion, and the fact that a session ARN hides the role’s path, are Inferred from the documented ARN shapes.</p>
+        <p>This is where the two systems differ. An access entry may include a path in the role ARN. An <code translate="no">aws-auth</code> <code translate="no">rolearn</code> may not: use <code translate="no">arn:aws:iam::111122223333:role/role-name</code>, not <code translate="no">.../role/my-team/developers/role-name</code>. IAM Identity Center roles start with <code translate="no">AWSReservedSSO_</code> and live on the path <code translate="no">/aws-reserved/sso.amazonaws.com/</code>. Combining the two rules, an <code translate="no">aws-auth</code> entry for an SSO role must drop the path, and the ARN you copy from IAM will not work as is. That combination is Inferred. Whether an access entry wants the path for an SSO role was not tested, so copy the ARN from the IAM console or <code translate="no">aws iam get-role</code>. Access entries also don’t support service-linked roles.</p>
+
+        <h3 id="eks-token">The token</h3>
+        <p class="rule-ids">Rules T1 to T13, M7, M8, Q6</p>
+        <p>kubectl runs <code translate="no">aws eks get-token</code>, which signs with the same credentials <code translate="no">aws sts get-caller-identity</code> shows. The token is <code translate="no">k8s-aws-v1.</code> followed by a base64 URL-safe, pre-signed STS <code translate="no">GetCallerIdentity</code> request with the cluster name in the <code translate="no">x-k8s-aws-id</code> header. The authenticator says it is valid for 15 minutes. A token fails when its signing credentials are invalid or expired, or when the signing identity is not mapped. A token for the wrong cluster name or Region failing is Inferred from how it is built.</p>
+        <p><code translate="no">update-kubeconfig</code> writes an <code translate="no">exec</code> block with <code translate="no">apiVersion: client.authentication.k8s.io/v1beta1</code>, <code translate="no">command: aws</code> and args <code translate="no">--region</code>, <code translate="no">eks</code>, <code translate="no">get-token</code>, <code translate="no">--cluster-name</code>, plus <code translate="no">--role</code> when a role was given. Kubernetes supports only <code translate="no">v1</code> and <code translate="no">v1beta1</code>, so <code translate="no">invalid apiVersion "client.authentication.k8s.io/v1alpha1"</code> is a kubeconfig problem; updating the AWS CLI (2.12.3 or later) and regenerating is the Inferred fix. A wrong profile or Region in that block is also Inferred to sign as the wrong identity. <code translate="no">kubectl auth whoami</code> shows your mapped username and groups, but only once login works. <code translate="no">AccessDeniedException ... DescribeCluster</code> is an IAM problem: add <code translate="no">eks:DescribeCluster</code>. CloudShell, opened with Connect on the cluster page, is a handy second identity to test from.</p>
+
+        <h3 id="eks-scope">What this tool does not cover</h3>
+        <p class="rule-ids">Rules X1 to X3</p>
+        <p>IRSA and EKS Pod Identity let pods call AWS; they are not about a person logging in to the Kubernetes API. Nodes failing to join with Unauthorized in the kubelet logs, users signing in through an external OIDC provider, and stale Kubernetes service account tokens need other steps. Nothing you paste on this page is sent anywhere.</p>
+
+        <h3 id="eks-sources">Sources</h3>
+        <ul class="sources">
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html">Troubleshoot problems with Amazon EKS clusters and nodes</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html">Grant IAM users access to Kubernetes with EKS access entries</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/setting-up-access-entries.html">Change authentication mode to use access entries</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/creating-access-entries.html">Create access entries</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html">Associate access policies with access entries</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/access-policy-permissions.html">Review access policy permissions</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/auth-configmap.html">Grant IAM users access to Kubernetes with a ConfigMap</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/migrating-access-entries.html">Migrating existing aws-auth ConfigMap entries to access entries</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html">Connect kubectl to an EKS cluster by creating a kubeconfig file</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/security-iam-troubleshoot.html">Troubleshooting IAM</a></li>
+          <li><a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_CreateAccessEntry.html">EKS API reference: CreateAccessEntry</a></li>
+          <li><a href="https://docs.aws.amazon.com/cli/latest/reference/eks/get-token.html">AWS CLI: aws eks get-token</a></li>
+          <li><a href="https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html">AWS CLI: aws eks update-kubeconfig</a></li>
+          <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html">IAM identifiers</a></li>
+          <li><a href="https://github.com/kubernetes-sigs/aws-iam-authenticator">aws-iam-authenticator README</a></li>
+          <li><a href="https://kubernetes.io/docs/reference/access-authn-authz/authentication/">Kubernetes: Authenticating</a></li>
+          <li><a href="https://kubernetes.io/docs/reference/access-authn-authz/authorization/">Kubernetes: Authorization</a></li>
+        </ul>
+        <p>The rules and their sources are in <a href="https://github.com/utillayer/cloud-tools/blob/main/docs/eks-auth-facts.md">the facts file on GitHub</a>. Found something wrong or out of date? <a href="https://github.com/utillayer/cloud-tools/issues/new?template=fact.yml">Open an issue</a> or write to <a href="mailto:ping@utillayer.com">ping@utillayer.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!--@render footer-->
+</body>
+</html>
