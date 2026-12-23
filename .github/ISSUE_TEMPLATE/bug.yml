@@ -1,0 +1,18 @@
+name: Something is broken
+description: A page errors, looks wrong or doesn't respond.
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://cloud.utillayer.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did and what happened
+      description: Browser and device help. Remove account IDs and secrets from anything you paste.
+    validations:
+      required: true

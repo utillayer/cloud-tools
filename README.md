@@ -1,6 +1,18 @@
 # Cloud tools
 
-UtilLayer's free AWS fix-it tools at https://cloud.utillayer.com. A static site: every page is prerendered HTML, and the tools run entirely in the browser.
+Free, open-source tools for AWS errors that are hard to search for, live at https://cloud.utillayer.com. Each tool starts from an error message and ends with the policy, ID or setting that fixes it. Everything runs in your browser: nothing you paste is uploaded.
+
+| Tool | Error it fixes |
+| --- | --- |
+| [GitHub Actions OIDC trust lab](https://cloud.utillayer.com/github-oidc-aws/) | `Not authorized to perform sts:AssumeRoleWithWebIdentity` |
+| [Bedrock model ID resolver](https://cloud.utillayer.com/bedrock-model-id/) | `Invocation of model ID ... with on-demand throughput isn't supported` |
+| [CloudFront path and header tester](https://cloud.utillayer.com/cloudfront-behavior/) | A path or header that doesn't reach the origin you expect |
+| [S3 Access Denied explainer](https://cloud.utillayer.com/s3-access-denied/) | `AccessDenied when calling the GetObject operation` |
+| [SignatureDoesNotMatch decoder](https://cloud.utillayer.com/sigv4-signature-mismatch/) | `The request signature we calculated does not match the signature you provided` |
+
+Every rule a tool applies is written down in a facts file in [`docs/`](docs/), with a link to the AWS or GitHub page it comes from. If a tool is wrong or out of date, please [open an issue](https://github.com/utillayer/cloud-tools/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Made by [UtilLayer](https://utillayer.com), an independent software studio in Bhaktapur, Nepal.
 
 ## Layout
 
@@ -12,7 +24,7 @@ UtilLayer's free AWS fix-it tools at https://cloud.utillayer.com. A static site:
   - `web/src/shared/`: layout, HTML helpers, copy buttons.
   - `web/public/`: `robots.txt` and `favicon.svg`, copied as is.
 - `docs/`: the spec and the facts files every tool rule traces to.
-- `infra/`, `scripts/`: hosting and deployment.
+- `infra/`, `scripts/`: hosting and deployment of the live site (S3 and CloudFront with Terraform and Terragrunt). The AWS profile and account they use are the maintainer's; read them as a reference.
 
 ## Commands
 
@@ -31,3 +43,7 @@ Inside `web/`: `npm run dev`, `npm run test`, `npm run typecheck`, `npm run prev
 - Nothing a user pastes is sent anywhere. The only network call is the optional GitHub API lookup for public repository IDs.
 - No analytics, cookies, third-party scripts or fonts. No inline scripts or styles, so the CSP can stay strict.
 - Every rule a tool applies traces to its facts file in `docs/`.
+
+## License
+
+MIT. The Geist fonts in `web/src/fonts/` are under the SIL Open Font License (`web/src/fonts/OFL.txt`).
