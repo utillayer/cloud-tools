@@ -981,6 +981,11 @@ html:not(.js) .copy {
   margin-top: var(--section-md);
 }
 
+/* The first tool sits close under the section nav, so the input is on the first screen. */
+.subnav ~ .tool-section:first-of-type {
+  margin-top: var(--space-10);
+}
+
 .tool-section + .tool-section::before {
   content: "";
   height: var(--border-strong);
