@@ -27,6 +27,15 @@ import {
   renderPaths,
   renderPolicy,
 } from "./tools/cloudfront-behavior/render.ts";
+import {
+  EXAMPLE_ERROR as EKS_ERROR,
+  EXAMPLE_KUBECONFIG as EKS_KUBE,
+  EXAMPLE_MAPPING as EKS_MAP,
+  renderDecode as renderEksDecode,
+  renderKubeconfig as renderEksKube,
+  renderMapping as renderEksMapping,
+} from "./tools/eks-unauthorized/render.ts";
+import { ACCESS_LABEL as EKS_ACCESS_LABEL } from "./tools/eks-unauthorized/commands.ts";
 import { EXAMPLE_ERROR as S3_ERROR, EXAMPLE_EVAL as S3_EVAL, renderDecode as renderS3Decode, renderEval as renderS3Eval } from "./tools/s3-access-denied/render.ts";
 import { EXAMPLE_CANONICAL as SIG_CANONICAL, EXAMPLE_ERROR as SIG_ERROR, EXAMPLE_URL as SIG_URL, EXAMPLE_YOURS as SIG_YOURS, renderCompare as renderSigCompare, renderDecode as renderSigDecode, renderPresigned as renderSigPresigned } from "./tools/sigv4-signature-mismatch/render.ts";
 import { buildTrustPolicy, policyJson } from "./tools/github-oidc-aws/policy.ts";
@@ -90,6 +99,28 @@ export const renderers: Record<string, (arg: string) => string> = {
   "s3-decode-output": () => renderS3Decode(S3_ERROR),
   "s3-example": (field) => esc(String(S3_EVAL[field as keyof typeof S3_EVAL] ?? "")),
   "s3-eval-output": () => renderS3Eval(S3_EVAL),
+
+  "eks-example-error": () => esc(EKS_ERROR),
+  "eks-decode-output": () => renderEksDecode(EKS_ERROR),
+  "eks-example": (field) => esc(String(EKS_MAP[field as keyof typeof EKS_MAP] ?? "")),
+  "eks-mode-options": () =>
+    (
+      [
+        ["CONFIG_MAP", "CONFIG_MAP (aws-auth only)"],
+        ["API_AND_CONFIG_MAP", "API_AND_CONFIG_MAP (both)"],
+        ["API", "API (access entries only)"],
+        ["unknown", "I don’t know"],
+      ] as const
+    )
+      .map(([v, l]) => `<option value="${v}"${v === EKS_MAP.mode ? " selected" : ""}>${esc(l)}</option>`)
+      .join(""),
+  "eks-access-options": () =>
+    Object.entries(EKS_ACCESS_LABEL)
+      .map(([v, l]) => `<option value="${v}"${v === EKS_MAP.access ? " selected" : ""}>${esc(l)}</option>`)
+      .join(""),
+  "eks-mapping-output": () => renderEksMapping(EKS_MAP),
+  "eks-example-kube": () => esc(EKS_KUBE.text),
+  "eks-kube-output": () => renderEksKube(EKS_KUBE, EKS_MAP),
 
   "sig-example-error": () => esc(SIG_ERROR),
   "sig-decode-output": () => renderSigDecode(SIG_ERROR),

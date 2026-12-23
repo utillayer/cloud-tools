@@ -9,6 +9,7 @@ Free, open-source tools for AWS errors that are hard to search for, live at http
 | [CloudFront path and header tester](https://cloud.utillayer.com/cloudfront-behavior/) | A path or header that doesn't reach the origin you expect |
 | [S3 Access Denied explainer](https://cloud.utillayer.com/s3-access-denied/) | `AccessDenied when calling the GetObject operation` |
 | [SignatureDoesNotMatch decoder](https://cloud.utillayer.com/sigv4-signature-mismatch/) | `The request signature we calculated does not match the signature you provided` |
+| [EKS Unauthorized fixer](https://cloud.utillayer.com/eks-unauthorized/) | `error: You must be logged in to the server (Unauthorized)` |
 
 Every rule a tool applies is written down in a facts file in [`docs/`](docs/), with a link to the AWS or GitHub page it comes from. If a tool is wrong or out of date, please [open an issue](https://github.com/utillayer/cloud-tools/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md).
 

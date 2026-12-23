@@ -47,4 +47,11 @@ export const TOOLS: ToolEntry[] = [
     summary: "Paste the S3 error, a presigned URL or your canonical request to find the part of the SigV4 signature that differs.",
     live: true,
   },
+  {
+    slug: "eks-unauthorized",
+    name: "EKS Unauthorized fixer",
+    problem: "error: You must be logged in to the server (Unauthorized)",
+    summary: "Paste the kubectl error to learn whether it is a login or a permissions problem, find the missing access entry or aws-auth mapping, and get the fix.",
+    live: true,
+  },
 ];
