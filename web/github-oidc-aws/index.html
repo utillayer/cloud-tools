@@ -27,15 +27,14 @@
     <header class="page-head tool-head">
       <p class="crumb"><a href="/">Cloud tools</a> <span aria-hidden="true">/</span> GitHub Actions OIDC</p>
       <h1>Fix <span class="h1-err" translate="no">“Not authorized to perform sts:<wbr>AssumeRole<wbr>WithWeb<wbr>Identity”</span> in GitHub Actions</h1>
-      <p class="lead">This error almost always means the role’s trust policy doesn’t match the subject claim GitHub sends.</p>
-      <p class="intro">Since July 15, 2026, new repositories send an immutable subject that includes the numeric owner and repository IDs. A <code translate="no">sub</code> condition written for the old format won’t match it.</p>
+      <p class="lead">The role’s trust policy doesn’t match the subject GitHub sends. Repositories created since July 15, 2026 send a new one with numeric IDs in it.</p>
     </header>
 
     <nav class="subnav" aria-label="On this page">
       <ol>
         <li><a href="#generate">Generate a trust policy</a></li>
         <li><a href="#check">Check why AWS refuses</a></li>
-        <li><a href="#explainer">What changed</a></li>
+        <li><a href="#oidc-quick">Quick fixes</a></li>
       </ol>
     </nav>
 
@@ -46,7 +45,6 @@
     <section class="tool-section" id="generate" aria-labelledby="generate-title">
       <div class="section-head">
         <h2 id="generate-title">Generate a trust policy</h2>
-        <p>Fill in your repository and account. The output updates as you type. The values shown are GitHub’s documented example.</p>
       </div>
 
       <div class="gen-grid">
@@ -92,7 +90,7 @@
             <legend>What may assume the role</legend>
             <ul class="rows" id="rows"><!--@render oidc-rows--></ul>
             <p class="field-error" data-error-for="rows"></p>
-            <p class="hint" id="row-pr-hint">Pull request runs all get the same subject, so that row has no name. Branch and tag names accept <code translate="no">*</code> as a wildcard.</p>
+            <p class="hint" id="row-pr-hint">Pull request rows need no name. Branch and tag names accept <code translate="no">*</code>.</p>
             <button type="button" class="btn btn-tertiary js-only" id="add-row"><!--@render icon plus-->Add row</button>
           </fieldset>
 
@@ -103,7 +101,7 @@
               <label><input type="radio" name="format" value="classic"> Classic</label>
               <label><input type="radio" name="format" value="immutable"> Immutable</label>
             </div>
-            <p class="hint" id="format-hint">Picked for you until you choose: both when the IDs are filled in, classic otherwise. Listing both keeps the role working before and after a repository switches format.</p>
+            <p class="hint" id="format-hint">Both keeps the role working before and after a repository switches format.</p>
             <p class="field-error" data-error-for="format"></p>
           </fieldset>
 
@@ -136,20 +134,20 @@
 
     <section class="tool-section" id="check" aria-labelledby="check-title">
       <div class="section-head">
-        <h2 id="check-title">Check why AWS refuses your role</h2>
-        <p>Paste the role’s trust policy and the <code translate="no">sub</code> GitHub sent. The check runs on this page, so nothing is uploaded.</p>
+        <h2 id="check-title">Check why AWS refuses</h2>
+        <p>Paste the trust policy and the <code translate="no">sub</code> GitHub sent to see which condition fails.</p>
       </div>
 
       <div class="check-grid">
         <form id="check-form" class="form" novalidate>
           <div class="field">
             <label for="check-policy">Trust policy JSON</label>
-            <div class="hint" id="policy-hint"><p>Copy it from Trust relationships in the IAM console, or paste the output of this command. Either shape works.</p><code class="code-line" translate="no">aws iam get-role --role-name NAME</code></div>
-            <textarea id="check-policy" rows="13" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="policy-hint"></textarea>
+            <div class="hint" id="policy-hint"><p>From Trust relationships in the IAM console, or:</p><code class="code-line" translate="no">aws iam get-role --role-name NAME</code></div>
+            <textarea id="check-policy" rows="9" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="policy-hint"></textarea>
           </div>
           <div class="field">
             <label for="check-sub">The sub GitHub sent</label>
-            <p class="hint" id="sub-hint">In CloudTrail, open the <code translate="no">AssumeRoleWithWebIdentity</code> event in the region of the STS endpoint your workflow used. The value is <code translate="no">userIdentity.userName</code>. Failed attempts are logged too, with the error code AccessDenied.</p>
+            <p class="hint" id="sub-hint"><code translate="no">userIdentity.userName</code> of the CloudTrail <code translate="no">AssumeRoleWithWebIdentity</code> event. Failed attempts are logged too.</p>
             <input id="check-sub" type="text" autocomplete="off" spellcheck="false" aria-describedby="sub-hint" placeholder="repo:OWNER/REPO:ref:refs/heads/main">
           </div>
           <div class="field">
@@ -187,6 +185,7 @@
       <aside class="toc" aria-label="Explainer sections">
         <p class="toc-title">In this guide</p>
         <ol>
+          <li><a href="#oidc-quick">Quick fixes</a></li>
           <li><a href="#what-changed">What changed</a></li>
           <li><a href="#who">Who is affected</a></li>
           <li><a href="#find-sub">Find what GitHub sends</a></li>
@@ -200,40 +199,62 @@
       <div class="prose">
         <h2 id="explainer-title">GitHub’s immutable subject claims, explained</h2>
 
-        <h3 id="what-changed">What changed</h3>
-        <p>GitHub Actions OIDC tokens identify the job in the <code translate="no">sub</code> claim. The classic format names the repository: <code translate="no">repo:octo-org/octo-repo:ref:refs/heads/main</code>. The immutable format adds the numeric owner and repository IDs to that part, joined with <code translate="no">@</code>:</p>
-        <p class="sub-example"><code translate="no">repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code></p>
-        <p>Only the repository part changes. The job context after it stays the same. The delimiter is <code translate="no">@</code>: an earlier announcement used <code translate="no">-</code>, and GitHub changed it on June 10, 2026. A trust pinned to the IDs can’t be taken over by a renamed or recreated organization or repository that reuses the name.</p>
-
-        <h3 id="who">Who is affected</h3>
+        <h3 id="oidc-quick">Quick fixes</h3>
         <ul>
-          <li>Repositories created after July 15, 2026 use the immutable format by default.</li>
-          <li>Repositories renamed or transferred after that date switch to it.</li>
-          <li>Older repositories keep the classic format unless the organization or repository opts in.</li>
-          <li>This applies to github.com, not GitHub Enterprise Server.</li>
+          <li><strong>New, renamed or transferred repository:</strong> add the immutable subject, <code translate="no">repo:OWNER@OWNER_ID/REPO@REPO_ID:...</code>, next to the classic one.</li>
+          <li><strong>Job with an environment:</strong> allow <code translate="no">repo:OWNER/REPO:environment:NAME</code>. The branch form does not match it.</li>
+          <li><strong>Pull request runs:</strong> allow <code translate="no">repo:OWNER/REPO:pull_request</code>.</li>
+          <li><strong>A <code translate="no">*</code> in the subject:</strong> use <code translate="no">StringLike</code>, not <code translate="no">StringEquals</code>.</li>
+          <li><strong>Audience:</strong> <code translate="no">aws-actions/configure-aws-credentials</code> asks for <code translate="no">sts.amazonaws.com</code>.</li>
+          <li><strong>Not sure what GitHub sent:</strong> read <code translate="no">userIdentity.userName</code> on the <code translate="no">AssumeRoleWithWebIdentity</code> event in CloudTrail.</li>
         </ul>
-        <p>The setting lives in the REST API at <code translate="no">/orgs/{org}/actions/oidc/customization/sub</code> and <code translate="no">/repos/{owner}/{repo}/actions/oidc/customization/sub</code>, as the boolean <code translate="no">use_immutable_subject</code>. The repository-level PUT also needs <code translate="no">use_default</code>, and the repository GET returns <code translate="no">sub_claim_prefix</code>. With the immutable format, the IDs always stay in the repository part, even with a custom <code translate="no">include_claim_keys</code> template. They can’t be removed.</p>
 
-        <h3 id="find-sub">How to find what GitHub sends</h3>
-        <p>AWS CloudTrail records the subject on every attempt. Open the <code translate="no">AssumeRoleWithWebIdentity</code> event and read <code translate="no">userIdentity.userName</code>. Look in the region of the STS endpoint the action called. Refused attempts are logged too, with <code translate="no">errorCode: AccessDenied</code>.</p>
-        <p>To get the IDs for the immutable form, run <code translate="no">gh api repos/OWNER/REPO --jq '.id, .owner.id'</code>, or read the <code translate="no">id</code> and <code translate="no">owner.id</code> fields of <code translate="no">https://api.github.com/repos/OWNER/REPO</code>. Public repositories need no login. The token itself also carries <code translate="no">repository_id</code> and <code translate="no">repository_owner_id</code> claims.</p>
+        <details class="fold">
+          <summary><h3 id="what-changed">What changed</h3></summary>
+          <p>GitHub Actions OIDC tokens identify the job in the <code translate="no">sub</code> claim. The classic format names the repository: <code translate="no">repo:octo-org/octo-repo:ref:refs/heads/main</code>. The immutable format adds the numeric owner and repository IDs to that part, joined with <code translate="no">@</code>:</p>
+          <p class="sub-example"><code translate="no">repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main</code></p>
+          <p>Only the repository part changes. The job context after it stays the same. The delimiter is <code translate="no">@</code>: an earlier announcement used <code translate="no">-</code>, and GitHub changed it on June 10, 2026. A trust pinned to the IDs can’t be taken over by a renamed or recreated organization or repository that reuses the name.</p>
+        </details>
 
-        <h3 id="migration">A safe migration policy that accepts both formats</h3>
-        <p>A condition with a list of values matches if any one of them matches. Listing the classic and the immutable subject keeps the role working before and after the switch, and you can drop the classic one later.</p>
-        <!--@render oidc-migration-policy-->
-        <p>Use <code translate="no">StringEquals</code> for exact values and <code translate="no">StringLike</code> when a value contains <code translate="no">*</code> or <code translate="no">?</code>. If you need a wildcard, pin the numeric owner ID instead of wildcarding it, for example <code translate="no">repo:my-org@123456/*</code>. That way a renamed or recreated organization or repository can’t take over the trust. Keep the audience check: <code translate="no">aws-actions/configure-aws-credentials</code> requests <code translate="no">sts.amazonaws.com</code>.</p>
+        <details class="fold">
+          <summary><h3 id="who">Who is affected</h3></summary>
+          <ul>
+            <li>Repositories created after July 15, 2026 use the immutable format by default.</li>
+            <li>Repositories renamed or transferred after that date switch to it.</li>
+            <li>Older repositories keep the classic format unless the organization or repository opts in.</li>
+            <li>This applies to github.com, not GitHub Enterprise Server.</li>
+          </ul>
+          <p>The setting lives in the REST API at <code translate="no">/orgs/{org}/actions/oidc/customization/sub</code> and <code translate="no">/repos/{owner}/{repo}/actions/oidc/customization/sub</code>, as the boolean <code translate="no">use_immutable_subject</code>. The repository-level PUT also needs <code translate="no">use_default</code>, and the repository GET returns <code translate="no">sub_claim_prefix</code>. With the immutable format, the IDs always stay in the repository part, even with a custom <code translate="no">include_claim_keys</code> template. They can’t be removed.</p>
+        </details>
 
-        <h3 id="environment">The <code translate="no">environment:</code> gotcha</h3>
-        <p>A job that sets <code translate="no">environment:</code> gets the environment form of the subject, not the branch form, even when it runs on <code translate="no">main</code>:</p>
-        <ul>
-          <li>Without an environment: <code translate="no">repo:octo-org/octo-repo:ref:refs/heads/main</code></li>
-          <li>With <code translate="no">environment: production</code>: <code translate="no">repo:octo-org/octo-repo:environment:production</code></li>
-        </ul>
-        <p>So a policy that only allows <code translate="no">ref:refs/heads/main</code> refuses the environment job. This is the most common mismatch after the format change. Either add the environment value to the policy or remove <code translate="no">environment:</code> from the job.</p>
+        <details class="fold">
+          <summary><h3 id="find-sub">How to find what GitHub sends</h3></summary>
+          <p>AWS CloudTrail records the subject on every attempt. Open the <code translate="no">AssumeRoleWithWebIdentity</code> event and read <code translate="no">userIdentity.userName</code>. Look in the region of the STS endpoint the action called. Refused attempts are logged too, with <code translate="no">errorCode: AccessDenied</code>.</p>
+          <p>To get the IDs for the immutable form, run <code translate="no">gh api repos/OWNER/REPO --jq '.id, .owner.id'</code>, or read the <code translate="no">id</code> and <code translate="no">owner.id</code> fields of <code translate="no">https://api.github.com/repos/OWNER/REPO</code>. Public repositories need no login. The token itself also carries <code translate="no">repository_id</code> and <code translate="no">repository_owner_id</code> claims.</p>
+        </details>
 
-        <h3 id="other-clouds">Azure and Google Cloud</h3>
-        <p>The same subject reaches every cloud. In Azure, a federated credential’s subject is matched as an exact string, for example <code translate="no">repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch</code>. The default audience of <code translate="no">azure/login</code> is <code translate="no">api://AzureADTokenExchange</code>.</p>
-        <p>In Google Cloud workload identity federation, the attribute condition compares the subject directly: <code translate="no">assertion.sub=='repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch'</code>. Update both when a repository moves to the immutable format.</p>
+        <details class="fold">
+          <summary><h3 id="migration">A safe migration policy that accepts both formats</h3></summary>
+          <p>A condition with a list of values matches if any one of them matches. Listing the classic and the immutable subject keeps the role working before and after the switch, and you can drop the classic one later.</p>
+          <!--@render oidc-migration-policy-->
+          <p>Use <code translate="no">StringEquals</code> for exact values and <code translate="no">StringLike</code> when a value contains <code translate="no">*</code> or <code translate="no">?</code>. If you need a wildcard, pin the numeric owner ID instead of wildcarding it, for example <code translate="no">repo:my-org@123456/*</code>. That way a renamed or recreated organization or repository can’t take over the trust. Keep the audience check: <code translate="no">aws-actions/configure-aws-credentials</code> requests <code translate="no">sts.amazonaws.com</code>.</p>
+        </details>
+
+        <details class="fold">
+          <summary><h3 id="environment">The <code translate="no">environment:</code> gotcha</h3></summary>
+          <p>A job that sets <code translate="no">environment:</code> gets the environment form of the subject, not the branch form, even when it runs on <code translate="no">main</code>:</p>
+          <ul>
+            <li>Without an environment: <code translate="no">repo:octo-org/octo-repo:ref:refs/heads/main</code></li>
+            <li>With <code translate="no">environment: production</code>: <code translate="no">repo:octo-org/octo-repo:environment:production</code></li>
+          </ul>
+          <p>So a policy that only allows <code translate="no">ref:refs/heads/main</code> refuses the environment job. This is the most common mismatch after the format change. Either add the environment value to the policy or remove <code translate="no">environment:</code> from the job.</p>
+        </details>
+
+        <details class="fold">
+          <summary><h3 id="other-clouds">Azure and Google Cloud</h3></summary>
+          <p>The same subject reaches every cloud. In Azure, a federated credential’s subject is matched as an exact string, for example <code translate="no">repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch</code>. The default audience of <code translate="no">azure/login</code> is <code translate="no">api://AzureADTokenExchange</code>.</p>
+          <p>In Google Cloud workload identity federation, the attribute condition compares the subject directly: <code translate="no">assertion.sub=='repo:octo-org@123456/octo-repo@456789:ref:refs/heads/demo-branch'</code>. Update both when a repository moves to the immutable format.</p>
+        </details>
 
         <h3 id="sources">Sources</h3>
         <p>Every rule this tool applies comes from these pages, checked on December 6, 2026.</p>
