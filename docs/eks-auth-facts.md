@@ -165,7 +165,7 @@ Exact strings people search for:
 - `eks access entry vs aws-auth`
 - `eks sso role aws-auth unauthorized aws-reserved`
 
-(The `Unable to connect to the server: getting credentials: exec: executable aws failed...` search string is from my own list of common searches, not from the docs; it is a search target only, not a fact.)
+(The `Unable to connect to the server: getting credentials: exec: executable aws failed...` search string is from the project’s list of common searches, not from the docs; it is a search target only, not a fact.)
 
 ## Sources
 
