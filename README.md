@@ -13,7 +13,7 @@ Free, open-source tools for AWS errors that are hard to search for, live at http
 
 Every rule a tool applies is written down in a facts file in [`docs/`](docs/), with a link to the AWS or GitHub page it comes from. If a tool is wrong or out of date, please [open an issue](https://github.com/utillayer/cloud-tools/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Made by [UtilLayer](https://utillayer.com), an independent software studio in Bhaktapur, Nepal.
+Made by [UtilLayer](https://utillayer.com), an independent software studio.
 
 ## Layout
 
