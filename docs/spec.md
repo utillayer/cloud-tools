@@ -16,6 +16,10 @@ UtilLayer's free AWS fix-it tools at `https://cloud.utillayer.com`. Each tool an
 
 Every page is prerendered HTML with real, readable content (crawlers and no-JS readers get the full explanation); JavaScript adds the interactive parts. Each page has a title, meta description, canonical URL, Open Graph tags, and is listed in `sitemap.xml`. `robots.txt` allows everything and points to the sitemap.
 
+### Paste any AWS error (home page)
+
+The home page has one box above the tool list (`web/src/home.ts`, rules in `web/src/shared/error-router.ts`). It matches the pasted text against each tool's error patterns, first match wins (SignatureDoesNotMatch before S3 AccessDenied, because S3 returns both), and links to the tool. Tools with a box for the raw error open with it filled in, through the share-link fragment; the Bedrock resolver gets only the model ID or ARN pulled from the error. Tools that work from a policy or config (OIDC check, CloudFront paths) open at the right section. Unmatched errors get "No tool covers this error yet" and a link to request one. Nothing is sent anywhere; the box is hidden without JavaScript.
+
 ### Share links
 
 Every part of every tool has a "Copy link to this result" button at the end of its form (`web/src/shared/share.ts`, codec in `share-codec.ts`).

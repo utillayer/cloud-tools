@@ -588,6 +588,85 @@ html:not(.js) .copy {
   color: var(--color-ink-3);
 }
 
+/* ---------------------------------------------------------------- Home: paste any error */
+
+/* One box above the tool index. The match is a large accent link; no box, no card. */
+.router {
+  margin-top: var(--space-12);
+  max-width: 46rem;
+}
+
+.router-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.router-label {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.router-result:empty {
+  display: none;
+}
+
+.router-result {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-top: var(--space-4);
+}
+
+.router-go {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3em;
+  min-height: 44px;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-heading);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.router-go-lead {
+  color: var(--color-ink-2);
+  font-weight: 500;
+}
+
+.router-go-name {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.router-go-arrow {
+  display: inline-block; /* keeps the name's underline off the arrow */
+  transition: transform 160ms ease-out;
+}
+
+.router-form textarea {
+  min-height: 0;
+  height: calc(3lh + var(--space-6));
+}
+
+.router-go:hover .router-go-arrow {
+  transform: translateX(3px);
+}
+
+.router-why {
+  max-width: 60ch;
+  color: var(--color-ink);
+}
+
+.router-none {
+  color: var(--color-ink-2);
+}
+
 /* ---------------------------------------------------------------- Home: tool index */
 
 .home-tools {
