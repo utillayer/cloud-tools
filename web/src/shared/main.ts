@@ -5,6 +5,8 @@ import { wireSubnav } from "./subnav.ts";
 document.documentElement.classList.add("js");
 wireSubnav();
 wireStickyResults();
+wireScrollOnPaste();
+wireFolds();
 
 /**
  * Result columns stay in view beside a long form on wide screens (CSS: [data-fits]),
@@ -20,6 +22,45 @@ function wireStickyResults(): void {
   const observer = new ResizeObserver(update);
   for (const out of outs) observer.observe(out);
   window.addEventListener("resize", update, { passive: true });
+}
+
+/**
+ * On narrow screens the result sits below the form. After a paste into a form
+ * marked [data-scroll-on-paste], bring the result into view so the answer is the
+ * next thing you see. Typing never scrolls, and wide screens show both side by side.
+ */
+function wireScrollOnPaste(): void {
+  const narrow = window.matchMedia("(max-width: 959px)");
+  document.addEventListener("paste", (event) => {
+    if (!narrow.matches) return;
+    const form = (event.target as Element | null)?.closest<HTMLFormElement>("form[data-scroll-on-paste]");
+    const out = form?.parentElement?.querySelector<HTMLElement>(".gen-out, .check-out");
+    if (!out) return;
+    // Wait for the tool to render the result from the pasted text.
+    window.setTimeout(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      out.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }, 120);
+  });
+}
+
+/**
+ * Explainer sections fold (details.fold). A link to a heading inside one, from the
+ * guide menu or a shared URL, opens it first so the jump lands on visible text.
+ */
+function wireFolds(): void {
+  const open = (): void => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    const fold = target?.closest<HTMLDetailsElement>("details.fold");
+    if (fold && !fold.open) {
+      fold.open = true;
+      target?.scrollIntoView({ block: "start" });
+    }
+  };
+  window.addEventListener("hashchange", open);
+  open();
 }
 
 let live: HTMLElement | null = null;
