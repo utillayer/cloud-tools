@@ -2,6 +2,7 @@
 // reads the forms and writes HTML. Nothing pasted leaves the page.
 
 import "../../shared/main.ts";
+import { wireShare } from "../../shared/share.ts";
 import { EXAMPLE_ERROR, EXAMPLE_EVAL, renderDecode, renderEval, type EvalFormState } from "./render.ts";
 
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -90,3 +91,9 @@ if (form && evalOut) {
   });
   updateEval();
 }
+
+const sel = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+void wireShare([
+  { id: "decode", form: sel<HTMLFormElement>("#s3-decode-form"), section: sel("#decode"), apply: updateDecode },
+  { id: "evaluate", form: sel<HTMLFormElement>("#s3-eval-form"), section: sel("#evaluate"), apply: updateEval },
+]);

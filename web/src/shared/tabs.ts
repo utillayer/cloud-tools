@@ -86,3 +86,13 @@ export function wireTabs(): void {
   });
   refreshTabs();
 }
+
+/** The selected tab of one tab set, for share links. */
+export function selectedTab(key: string): string | undefined {
+  return active.get(key);
+}
+
+/** Selects a tab by id (applied on the next refreshTabs). */
+export function selectTab(key: string, id: string): void {
+  if (/^tab-[a-z0-9-]+$/.test(id)) active.set(key, id);
+}

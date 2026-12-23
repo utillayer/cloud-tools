@@ -2,6 +2,7 @@
 // this reads the forms and writes HTML. Nothing pasted leaves the page.
 
 import "../../shared/main.ts";
+import { wireShare } from "../../shared/share.ts";
 import { parseError } from "./error.ts";
 import { EXAMPLE_ERROR, EXAMPLE_URL, EXAMPLE_YOURS, renderCompare, renderDecode, renderPresigned } from "./render.ts";
 
@@ -32,11 +33,29 @@ const yoursBox = $<HTMLTextAreaElement>("#sig-yours");
 const updateCompare = bind("#sig-yours", "#sig-compare-output", () => renderCompare(parseError(errorBox?.value ?? "").canonicalRequest, yoursBox?.value ?? ""), "#sig-yours-example", () => {
   if (yoursBox) yoursBox.value = EXAMPLE_YOURS;
 });
-bind("#sig-error", "#sig-decode-output", () => renderDecode(errorBox?.value ?? ""), "#sig-error-example", () => {
+const updateDecode = bind("#sig-error", "#sig-decode-output", () => renderDecode(errorBox?.value ?? ""), "#sig-error-example", () => {
   if (errorBox) errorBox.value = EXAMPLE_ERROR;
 });
 errorBox?.addEventListener("input", updateCompare);
 $("#sig-error-example")?.addEventListener("click", updateCompare);
-bind("#sig-url", "#sig-url-output", () => renderPresigned(urlBox?.value ?? ""), "#sig-url-example", () => {
+const updateUrl = bind("#sig-url", "#sig-url-output", () => renderPresigned(urlBox?.value ?? ""), "#sig-url-example", () => {
   if (urlBox) urlBox.value = EXAMPLE_URL;
 });
+
+const sel = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+void wireShare([
+  { id: "decode", form: sel<HTMLFormElement>("#sig-decode-form"), section: sel("#decode"), apply: () => { updateDecode(); updateCompare(); } },
+  { id: "presigned", form: sel<HTMLFormElement>("#sig-url-form"), section: sel("#presigned"), apply: updateUrl },
+  {
+    id: "compare",
+    form: sel<HTMLFormElement>("#sig-compare-form"),
+   
+    section: sel("#compare"),
+    // The comparison also reads the error pasted in the first part.
+    extra: {
+      get: () => errorBox?.value || undefined,
+      set: (v) => { if (typeof v === "string" && errorBox) errorBox.value = v; },
+    },
+    apply: () => { updateDecode(); updateCompare(); },
+  },
+]);

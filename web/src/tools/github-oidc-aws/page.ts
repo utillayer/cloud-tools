@@ -2,6 +2,7 @@
 // modules next to this file; this only reads the form and writes HTML.
 
 import { announce } from "../../shared/main.ts";
+import { wireShare } from "../../shared/share.ts";
 import { checkPolicy } from "./checker.ts";
 import { formatsFor, renderCheck, renderGenerator, renderRow, type GeneratorState } from "./render.ts";
 import type { SubjectRow } from "./subjects.ts";
@@ -337,4 +338,52 @@ if (checkForm && checkOut) {
     checkOut.innerHTML = $("#check-empty-template")?.innerHTML ?? "";
     $<HTMLTextAreaElement>("#check-policy")!.focus();
   });
+}
+
+// ---------------------------------------------------------------------------
+// Share links
+
+const KINDS = new Set(["branch", "tag", "environment", "pull_request"]);
+function toRow(v: unknown): SubjectRow | null {
+  const r = v as { kind?: unknown; name?: unknown } | null;
+  if (!r || typeof r.kind !== "string" || !KINDS.has(r.kind)) return null;
+  if (r.kind === "pull_request") return { kind: "pull_request" };
+  return { kind: r.kind as "branch" | "tag" | "environment", name: typeof r.name === "string" ? r.name : "" };
+}
+
+if (form && output && rowsList && checkForm && checkOut) {
+  void wireShare([
+    {
+      id: "generate",
+      form,
+     
+      section: $("#generate")!,
+      skip: "[data-row]",
+      extra: {
+        get: () => ({ rows: readRows(), formatTouched, tab: activeTab }),
+        set: (v) => {
+          const x = v as { rows?: unknown; formatTouched?: unknown; tab?: unknown };
+          if (Array.isArray(x.rows)) {
+            const rows = x.rows.slice(0, 50).map(toRow).filter((r): r is SubjectRow => r !== null);
+            rowsList.innerHTML = rows.map((r, i) => renderRow(r, i)).join("");
+          }
+          formatTouched = x.formatTouched === true;
+          if (typeof x.tab === "string" && /^[a-z0-9-]+$/.test(x.tab)) activeTab = x.tab;
+        },
+      },
+      apply: () => {
+        lastHtml = "";
+        updateGenerator();
+      },
+    },
+    {
+      id: "check",
+      form: checkForm,
+     
+      section: $("#check")!,
+      apply: () => {
+        if ($<HTMLTextAreaElement>("#check-policy")!.value.trim()) runCheck();
+      },
+    },
+  ]);
 }

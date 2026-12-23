@@ -15,6 +15,16 @@ UtilLayer's free AWS fix-it tools at `https://cloud.utillayer.com`. Each tool an
 
 Every page is prerendered HTML with real, readable content (crawlers and no-JS readers get the full explanation); JavaScript adds the interactive parts. Each page has a title, meta description, canonical URL, Open Graph tags, and is listed in `sitemap.xml`. `robots.txt` allows everything and points to the sitemap.
 
+### Share links
+
+Every part of every tool has a "Copy link to this result" button at the end of its form (`web/src/shared/share.ts`, codec in `share-codec.ts`).
+
+- The link is the page URL plus `#<part>=<payload>`. The payload is the part's form state as JSON, deflate-raw compressed and base64url encoded (`z…`), or plain base64url JSON (`j…`) in browsers without `CompressionStream`. Only fields that differ from the page defaults are stored.
+- The fragment is never sent to a server, so sharing keeps the "nothing you paste leaves your browser" rule. Nothing is written to the address bar until the person presses the button, so pasted policies don't land in history by accident.
+- Opening a link restores that part's fields, re-runs the tool and scrolls to it. Payloads over 400,000 characters, or that inflate past 1 MB, are rejected; a damaged link shows a message and leaves the defaults.
+- Tool-specific state goes in `extra`: OIDC subject rows, format choice and output tab; CloudFront behavior rows (the pasted distribution config is left out); the Bedrock output tab; the SigV4 error box for the comparison part.
+- Part names: `generate`, `check` (OIDC); `resolve` (Bedrock); `paths`, `origin` (CloudFront); `decode`, `evaluate` (S3); `decode`, `presigned`, `compare` (SigV4). Renaming one breaks links already shared.
+
 ## Tool 1: GitHub Actions OIDC trust lab (`/github-oidc-aws/`)
 
 Target searches: "Not authorized to perform sts:AssumeRoleWithWebIdentity" with GitHub Actions; "GitHub OIDC sub claim"; "GitHub immutable subject claims AWS"; "token.actions.githubusercontent.com:sub trust policy". The page H1 and the first paragraph use this wording naturally.

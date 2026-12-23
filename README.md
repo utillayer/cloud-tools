@@ -40,7 +40,7 @@ Inside `web/`: `npm run dev`, `npm run test`, `npm run typecheck`, `npm run prev
 
 ## Rules
 
-- Nothing a user pastes is sent anywhere. The only network call is the optional GitHub API lookup for public repository IDs.
+- Nothing a user pastes is sent anywhere. The only network call is the optional GitHub API lookup for public repository IDs. Share links carry state in the URL fragment, which browsers never send to a server.
 - No analytics, cookies, third-party scripts or fonts. No inline scripts or styles, so the CSP can stay strict.
 - Every rule a tool applies traces to its facts file in `docs/`.
 

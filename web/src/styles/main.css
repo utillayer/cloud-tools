@@ -2638,3 +2638,30 @@ noscript > .callout {
     text-decoration: underline;
   }
 }
+
+/* ---------------------------------------------------------------- Share link */
+
+/* "Copy link to this result" sits at the end of each form, under a hairline. */
+.share {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline) solid var(--color-rule);
+}
+
+.share-copy {
+  font-weight: 500;
+}
+
+.share-status:empty {
+  display: none;
+}
+
+.share-fallback {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}

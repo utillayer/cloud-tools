@@ -2,7 +2,8 @@
 // only. Logic lives in the pure modules; this reads the form and writes HTML.
 
 import "../../shared/main.ts";
-import { refreshTabs, wireTabs } from "../../shared/tabs.ts";
+import { wireShare } from "../../shared/share.ts";
+import { refreshTabs, selectTab, selectedTab, wireTabs } from "../../shared/tabs.ts";
 import { EXAMPLES, renderBedrock, type BedrockState } from "./render.ts";
 import type { Sdk } from "./index.ts";
 
@@ -70,4 +71,23 @@ if (form && output) {
     }
   });
   update();
+}
+
+if (form && output) {
+  void wireShare([
+    {
+      id: "resolve",
+      form,
+     
+      section: document.querySelector<HTMLElement>("#resolve")!,
+      extra: {
+        get: () => selectedTab("bedrock-out"),
+        set: (v) => { if (typeof v === "string") selectTab("bedrock-out", v); },
+      },
+      apply: () => {
+        last = "";
+        update();
+      },
+    },
+  ]);
 }

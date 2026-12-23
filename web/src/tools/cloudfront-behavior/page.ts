@@ -2,6 +2,7 @@
 // this reads the forms and writes HTML. Nothing pasted leaves the page.
 
 import { announce } from "../../shared/main.ts";
+import { wireShare } from "../../shared/share.ts";
 import { parseDistributionConfig, type ParsedDistribution } from "./distribution-config.ts";
 import { findManagedCachePolicy, findManagedOriginRequestPolicy } from "./policies.ts";
 import {
@@ -197,4 +198,30 @@ if (policyForm && policyOut) {
   policyForm.addEventListener("input", updatePolicy);
   policyForm.addEventListener("change", updatePolicy);
   updatePolicy();
+}
+
+// ---------------------------------------------------------------------------
+// Share links
+
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+if (pathsForm && pathsOut && rowsList && policyForm && policyOut) {
+  void wireShare([
+    {
+      id: "paths",
+      form: pathsForm,
+     
+      section: $("#paths")!,
+      // Rows are shared through `extra`; the pasted distribution config is left out.
+      skip: "[data-brow], #cf-config",
+      extra: {
+        get: () => readRows(),
+        set: (v) => {
+          if (!Array.isArray(v)) return;
+          writeRows(v.slice(0, 100).map((r: { pattern?: unknown; origin?: unknown }) => ({ pattern: str(r?.pattern), origin: str(r?.origin) })));
+        },
+      },
+      apply: updatePaths,
+    },
+    { id: "origin", form: policyForm, section: $("#origin")!, apply: updatePolicy },
+  ]);
 }
