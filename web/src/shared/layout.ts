@@ -46,6 +46,7 @@ export function footer(): string {
           <li><a href="/">All tools</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="https://github.com/utillayer/cloud-tools">Source code${icon("arrow-up-right")}</a></li>
         </ul>
       </div>
       <div class="footer-group">
