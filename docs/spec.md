@@ -16,6 +16,8 @@ UtilLayer's free AWS fix-it tools at `https://cloud.utillayer.com`. Each tool an
 
 Every page is prerendered HTML with real, readable content (crawlers and no-JS readers get the full explanation); JavaScript adds the interactive parts. Each page has a title, meta description, canonical URL, Open Graph tags, and is listed in `sitemap.xml`. `robots.txt` allows everything and points to the sitemap.
 
+Link preview images (1200 x 630) live in `web/public/og/`: one per tool, named after its slug, plus `home.png` for the home, about and privacy pages. `npm run og -w web` draws them from `web/src/tools.ts` with the site's fonts and colors in a local Chromium browser (`OG_BROWSER` sets its path). Run it again after changing a tool's name or problem, and commit the PNGs. A test fails if a live tool has no image or tags.
+
 ### Paste any AWS error (home page)
 
 The home page has one box above the tool list (`web/src/home.ts`, rules in `web/src/shared/error-router.ts`). It matches the pasted text against each tool's error patterns, first match wins (SignatureDoesNotMatch before S3 AccessDenied, because S3 returns both), and links to the tool. Tools with a box for the raw error open with it filled in, through the share-link fragment; the Bedrock resolver gets only the model ID or ARN pulled from the error. Tools that work from a policy or config (OIDC check, CloudFront paths) open at the right section. Unmatched errors get "No tool covers this error yet" and a link to request one. Nothing is sent anywhere; the box is hidden without JavaScript.
